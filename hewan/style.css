@@ -1,0 +1,720 @@
+/* ------------------------------------------------------------
+   Mengenal Hewan — Little Lab
+   Foto asli, nama Indonesia + Inggris, cara baca, satu fakta.
+   Dibuat besar-besar dan kontras supaya nyaman untuk balita.
+   Mode Dark / Light dan bahasa ID / EN.
+   Tanpa suara, tanpa iklan, jalan tanpa internet.
+   ------------------------------------------------------------ */
+:root,
+html[data-theme="dark"] {
+  --ink: #eaf1ff;
+  --soft: rgba(234, 241, 255, 0.82);
+  --muted: rgba(234, 241, 255, 0.64);
+  --faint: rgba(234, 241, 255, 0.44);
+  --glass: rgba(255, 255, 255, 0.075);
+  --glass-hi: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.15);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --accent: #ffd479;
+  --accent-ink: #2a1c00;
+  --accent-grad: linear-gradient(180deg, #ffe29a, #ffc94f);
+  --photo-bg: #0b1226;
+  --pill-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --tab-active-line: rgba(255, 255, 255, 0.6);
+  --tab-active-shadow: 0 10px 26px rgba(255, 190, 60, 0.22);
+  --animal-bg: rgba(255, 255, 255, 0.075);
+  --animal-bg-hover: rgba(255, 255, 255, 0.13);
+  --animal-line-hover: rgba(255, 212, 121, 0.35);
+  --card-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --chip-line: rgba(255, 255, 255, 0.13);
+  --chip-ink: rgba(234, 241, 255, 0.92);
+  --pron-bg: rgba(255, 212, 121, 0.10);
+  --pron-line: rgba(255, 212, 121, 0.30);
+  --overlay: rgba(4, 7, 18, 0.78);
+  --sheet-bg: rgba(10, 15, 36, 0.94);
+  --sheet-line: rgba(255, 255, 255, 0.16);
+  --sheet-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --close-bg: rgba(8, 12, 30, 0.64);
+  --close-bg-hover: rgba(255, 255, 255, 0.18);
+  --close-ink: #ffffff;
+  --close-line: rgba(255, 255, 255, 0.28);
+  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-bg-hover: rgba(255, 255, 255, 0.14);
+  --btn-active: rgba(255, 212, 121, 0.22);
+  --back-bg: rgba(255, 255, 255, 0.05);
+  --back-line: rgba(255, 255, 255, 0.10);
+  --back-hover: rgba(255, 255, 255, 0.10);
+  --back-ink-hover: #ffffff;
+  --focus: rgba(255, 212, 121, 0.9);
+  --credit-strong: rgba(234, 241, 255, 0.8);
+  --bg-1: rgba(255, 196, 90, 0.14);
+  --bg-2: rgba(72, 180, 150, 0.13);
+  --bg-3: rgba(64, 88, 190, 0.26);
+  --bg-base: #05081a;
+  --lang-shadow: 0 4px 12px rgba(230, 160, 30, 0.25);
+}
+
+html[data-theme="light"] {
+  --ink: #1b2440;
+  --soft: rgba(27, 36, 64, 0.82);
+  --muted: rgba(27, 36, 64, 0.66);
+  --faint: rgba(27, 36, 64, 0.52);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-hi: #ffffff;
+  --line: rgba(27, 36, 64, 0.10);
+  --line-strong: rgba(27, 36, 64, 0.16);
+  --accent: #ffd479;
+  --accent-ink: #2a1c00;
+  --accent-grad: linear-gradient(180deg, #ffe29a, #ffc94f);
+  --photo-bg: #e9e4d8;
+  --pill-shadow: 0 8px 22px rgba(40, 50, 90, 0.08);
+  --tab-active-line: rgba(170, 120, 20, 0.30);
+  --tab-active-shadow: 0 8px 20px rgba(230, 160, 30, 0.26);
+  --animal-bg: rgba(255, 255, 255, 0.80);
+  --animal-bg-hover: #ffffff;
+  --animal-line-hover: rgba(210, 150, 40, 0.45);
+  --card-shadow: 0 10px 24px rgba(40, 50, 90, 0.07);
+  --chip-bg: rgba(27, 36, 64, 0.06);
+  --chip-line: rgba(27, 36, 64, 0.10);
+  --chip-ink: #253055;
+  --pron-bg: rgba(255, 196, 80, 0.20);
+  --pron-line: rgba(190, 130, 20, 0.38);
+  --overlay: rgba(244, 240, 231, 0.74);
+  --sheet-bg: rgba(255, 253, 248, 0.98);
+  --sheet-line: rgba(27, 36, 64, 0.10);
+  --sheet-shadow: 0 30px 80px rgba(40, 50, 90, 0.22);
+  --close-bg: rgba(255, 255, 255, 0.86);
+  --close-bg-hover: #ffffff;
+  --close-ink: #1b2440;
+  --close-line: rgba(27, 36, 64, 0.14);
+  --btn-bg: rgba(27, 36, 64, 0.05);
+  --btn-bg-hover: rgba(27, 36, 64, 0.10);
+  --btn-active: rgba(255, 196, 80, 0.35);
+  --back-bg: rgba(255, 255, 255, 0.62);
+  --back-line: rgba(27, 36, 64, 0.09);
+  --back-hover: #ffffff;
+  --back-ink-hover: #1b2440;
+  --focus: #2563eb;
+  --credit-strong: #1b2440;
+  --bg-1: rgba(255, 200, 90, 0.40);
+  --bg-2: rgba(110, 205, 165, 0.32);
+  --bg-3: rgba(120, 150, 255, 0.24);
+  --bg-base: #f7f3ea;
+  --lang-shadow: 0 4px 12px rgba(230, 160, 30, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 620px at 8% 0%, var(--bg-1), transparent 62%),
+    radial-gradient(900px 640px at 96% 6%, var(--bg-2), transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, var(--bg-3), transparent 66%),
+    var(--bg-base);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease;
+}
+body.locked { overflow: hidden; }
+
+button { font: inherit; color: inherit; }
+
+/* bintang-bintang kecil di latar (hanya mode gelap) */
+.bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 16%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 26% 58%, rgba(255, 236, 200, 0.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 48% 76%, rgba(210, 225, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 60% 28%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 68% 86%, rgba(200, 215, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 76% 12%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 50%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 93% 22%, rgba(210, 225, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 8% 84%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 32% 94%, rgba(200, 215, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 96% 78%, rgba(255, 255, 255, 0.6), transparent 60%);
+  opacity: 0.75;
+}
+html[data-theme="light"] .bg { display: none; }
+
+.wrap {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding:
+    calc(16px + env(safe-area-inset-top))
+    calc(16px + env(safe-area-inset-right))
+    calc(28px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+}
+
+/* --- baris atas --- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--pill-shadow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-ico { font-size: 16px; line-height: 1; }
+
+.back {
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: var(--back-bg);
+  border: 1px solid var(--back-line);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.back:hover { color: var(--back-ink-hover); background: var(--back-hover); }
+
+/* --- baris petunjuk + tombol tema/bahasa --- */
+.subbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 8px 4px;
+}
+
+.lead {
+  flex: 1 1 140px;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(14.5px, 2.4vw, 17px);
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.toggles {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.round-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--pill-shadow);
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+.round-btn:hover { background: var(--glass-hi); }
+.round-btn:active { transform: scale(0.92); }
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--pill-shadow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.lang-btn {
+  min-width: 42px;
+  height: 34px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn:active { transform: scale(0.95); }
+.lang-btn.on {
+  background: var(--accent-grad);
+  color: var(--accent-ink);
+  box-shadow: var(--lang-shadow);
+}
+
+/* --- tab kelompok --- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 -2px 10px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.tab .ico { font-size: 18px; line-height: 1; }
+.tab:hover { background: var(--glass-hi); }
+.tab:active { transform: scale(0.96); }
+.tab[aria-selected="true"] {
+  background: var(--accent-grad);
+  color: var(--accent-ink);
+  border-color: var(--tab-active-line);
+  box-shadow: var(--tab-active-shadow);
+}
+
+/* --- grid kartu hewan --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.animal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 11px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--animal-bg);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: card-in 0.32s both;
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.animal .photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--photo-bg);
+}
+.animal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transition: transform 0.3s ease;
+}
+.animal .nm {
+  font-size: clamp(15px, 2vw, 17.5px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.animal .en {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .animal:hover {
+    background: var(--animal-bg-hover);
+    border-color: var(--animal-line-hover);
+    transform: translateY(-2px);
+  }
+  .animal:hover img { transform: scale(1.05); }
+}
+.animal:active { transform: scale(0.96); }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* fokus keyboard yang jelas */
+.tab:focus-visible,
+.animal:focus-visible,
+.navbtn:focus-visible,
+.close:focus-visible,
+.photo-btn:focus-visible,
+.back:focus-visible,
+.round-btn:focus-visible,
+.lang-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.credit {
+  margin: 30px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+.credit strong { color: var(--credit-strong); font-weight: 700; }
+
+/* --- kartu besar (detail) --- */
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    calc(12px + env(safe-area-inset-right))
+    calc(12px + env(safe-area-inset-bottom))
+    calc(12px + env(safe-area-inset-left));
+  background: var(--overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  overscroll-behavior: contain;
+}
+.detail[hidden] { display: none; }
+.detail.open { opacity: 1; }
+
+.sheet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(820px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 30px;
+  background: var(--sheet-bg);
+  border: 1px solid var(--sheet-line);
+  box-shadow: var(--sheet-shadow);
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  touch-action: pan-y;
+  transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.22s ease;
+}
+.detail.open .sheet { opacity: 1; transform: none; }
+.sheet:focus { outline: none; }
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--close-line);
+  background: var(--close-bg);
+  color: var(--close-ink);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+.close:hover { background: var(--close-bg-hover); }
+.close:active { transform: scale(0.92); }
+
+.photo-btn {
+  position: relative;
+  flex: 1.12 1 0;
+  min-width: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--photo-bg);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.photo-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.photo-btn img.swap { animation: img-in 0.32s ease; }
+.photo-btn img.pop { animation: img-pop 0.36s ease; }
+
+@keyframes img-in {
+  from { opacity: 0.25; transform: scale(1.03); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes img-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.045) rotate(-0.6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.spark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--fs, 20px);
+  line-height: 1;
+  pointer-events: none;
+  animation: spark 0.75s ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes spark {
+  0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px))) scale(var(--s, 1.1)) rotate(var(--r, 20deg));
+    opacity: 0;
+  }
+}
+
+.panel {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 42px 6px 4px 0;
+}
+
+.dname {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.dname .en {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* panduan cara baca (teks, bukan suara) */
+.pron {
+  margin: 0;
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 12px;
+  background: var(--pron-bg);
+  border: 1px dashed var(--pron-line);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.pron .pron-ico { font-size: 13px; }
+.pron .pron-word { font-weight: 700; color: var(--soft); }
+.pron .pron-guide { font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--chip-ink);
+  white-space: nowrap;
+}
+.chip-icon { font-size: 13px; }
+
+.fact {
+  margin: 2px 0 0;
+  font-size: clamp(15px, 2.2vw, 17.5px);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: 16px;
+  margin-top: 6px;
+}
+.navbtn {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--btn-bg);
+  color: var(--ink);
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+.navbtn:hover { background: var(--btn-bg-hover); }
+.navbtn:active { transform: scale(0.92); background: var(--btn-active); }
+
+.count {
+  min-width: 58px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hintline {
+  align-self: stretch;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* layar potret sempit: foto di atas, teks di bawah */
+@media (max-width: 759px) and (orientation: portrait) {
+  .sheet {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: min(540px, 100%);
+    padding: 12px 12px 14px;
+    border-radius: 28px;
+  }
+  .photo-btn { flex: 0 0 auto; width: 100%; }
+  .panel { padding: 0 4px 2px; gap: 9px; }
+  .dname { font-size: clamp(26px, 7.4vw, 34px); }
+  .nav { margin-top: 2px; }
+  .navbtn { width: 58px; height: 58px; font-size: 32px; }
+  .close { top: 20px; right: 20px; width: 48px; height: 48px; font-size: 20px; }
+}
+
+/* HP miring / layar pendek: kartu lebih ringkas */
+@media (max-height: 430px) and (orientation: landscape) {
+  .sheet { gap: 14px; padding: 10px 12px; border-radius: 24px; }
+  .close { top: 14px; right: 14px; width: 42px; height: 42px; font-size: 18px; }
+  .panel { gap: 6px; padding: 30px 0 0; }
+  .dname { font-size: clamp(20px, 4vw, 26px); }
+  .pron { padding: 2px 9px; font-size: 11.5px; border-radius: 10px; }
+  .chip { font-size: 11px; padding: 3px 8px; }
+  .fact { font-size: 13px; line-height: 1.4; }
+  .nav { margin-top: 2px; gap: 10px; }
+  .navbtn { width: 46px; height: 46px; font-size: 26px; padding-bottom: 3px; }
+  .hintline { display: none; }
+}
+
+/* tablet potret: 3 kolom supaya 6 hewan jadi 2 baris rapi */
+@media (min-width: 760px) and (max-width: 900px) and (orientation: portrait) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* layar sangat sempit (HP kecil): tetap 2 kolom */
+@media (max-width: 360px) {
+  .wrap {
+    padding-left: calc(12px + env(safe-area-inset-left));
+    padding-right: calc(12px + env(safe-area-inset-right));
+  }
+  .subbar { gap: 8px; margin-left: 0; margin-right: 0; }
+  .lead { font-size: 13.5px; }
+  .round-btn { width: 40px; height: 40px; font-size: 18px; }
+  .lang-btn { min-width: 38px; height: 32px; padding: 0 8px; font-size: 12px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .animal { padding: 6px 6px 9px; border-radius: 20px; }
+  .animal .photo { border-radius: 15px; }
+  .tab { padding: 10px 14px; font-size: 14px; }
+}
+
+/* hormati preferensi gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

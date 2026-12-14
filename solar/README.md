@@ -1,6 +1,6 @@
 # Tata Surya Kecil 🌞
 
-App pertama di **[Little Lab](../README.md)** — dibuat oleh **Besta**.
+App pertama di **[Little Lab](../README.md)** — dibuat untuk **Besta**.
 
 Simulasi tata surya sederhana untuk balita — terinspirasi dari
 [solarsystemscope.com](https://www.solarsystemscope.com/), tapi dibuat jauh lebih

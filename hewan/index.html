@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05081a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada mode terang/gelap dan bahasa Indonesia/English. Tanpa suara, tanpa iklan, jalan tanpa internet. Dibuat untuk Besta." />
+  <title>Mengenal Hewan · Little Lab</title>
+  <script>
+    // Pasang tema & bahasa sebelum render supaya tidak berkedip.
+    (function () {
+      try {
+        var l = localStorage.getItem('littlelab.lang');
+        var t = localStorage.getItem('littlelab.theme');
+        if (l === 'en' || l === 'id') document.documentElement.lang = l;
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand"><span class="brand-ico" aria-hidden="true">🐾</span> <span id="brandText">Mengenal Hewan</span></div>
+      <a class="back" href="../index.html">← <span>Little Lab</span></a>
+    </header>
+
+    <div class="subbar">
+      <p class="lead" id="lead">Ketuk hewan untuk melihat lebih dekat.</p>
+      <div class="toggles">
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">☀️</button>
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
+          <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Kelompok hewan"></nav>
+
+    <main class="grid" id="grid" role="tabpanel"></main>
+
+    <footer class="credit"><span id="creditLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></footer>
+  </div>
+
+  <!-- kartu besar: foto + nama + cara baca + fakta -->
+  <div class="detail" id="detail" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1">
+      <button class="close" id="dClose" type="button" aria-label="Tutup">✕</button>
+
+      <button class="photo-btn" id="dPhoto" type="button" aria-label="Ketuk foto untuk kejutan">
+        <img id="dImg" alt="" draggable="false" />
+        <span class="burst" id="burst" aria-hidden="true"></span>
+      </button>
+
+      <div class="panel">
+        <h2 class="dname" id="dName"><span id="dNameText">Kucing</span> <span class="en" id="dEn">(Cat)</span></h2>
+        <p class="pron" id="dPron"></p>
+        <div class="chips" id="dChips"></div>
+        <p class="fact" id="dFact"></p>
+        <div class="nav">
+          <button class="navbtn" id="dPrev" type="button" aria-label="Hewan sebelumnya">‹</button>
+          <span class="count" id="dCount">1 / 6</span>
+          <button class="navbtn" id="dNext" type="button" aria-label="Hewan berikutnya">›</button>
+        </div>
+        <p class="hintline" id="hintline">Geser foto atau ketuk panah untuk pindah hewan</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
