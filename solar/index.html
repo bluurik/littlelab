@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05081a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Tata Surya Kecil · simulasi untuk balita</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="Simulasi tata surya untuk balita"></canvas>
+
+  <div class="brand" aria-hidden="true"><span>🌞</span> Tata Surya</div>
+
+  <div class="hint" id="hint">Ketuk planet untuk mendengar namanya</div>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="card-photo" id="cardPhoto">
+      <img id="cardImg" alt="" />
+    </div>
+    <div class="card-text">
+      <h1><span id="cardName">Bumi</span> <span class="card-en" id="cardEn">(Earth)</span></h1>
+      <div class="chips" id="cardChips"></div>
+      <p id="cardFact">Bumi adalah rumah kita.</p>
+      <small>ketuk di mana saja untuk kembali</small>
+    </div>
+  </section>
+
+  <nav class="controls" aria-label="Kontrol">
+    <button id="btnPause" class="ctl" aria-label="Jeda atau lanjutkan">⏸</button>
+    <button id="btnSpeed" class="ctl" data-small aria-label="Ubah kecepatan">1×</button>
+    <button id="btnSound" class="ctl" aria-label="Suara">🔊</button>
+    <button id="btnReset" class="ctl" aria-label="Kembali ke tampilan awal">⟲</button>
+  </nav>
+
+  <div class="viewctl" role="group" aria-label="Tampilan dan zoom">
+    <button id="btnZoomIn" class="ctl" aria-label="Perbesar">＋</button>
+    <button id="btnZoomOut" class="ctl" aria-label="Perkecil">−</button>
+    <button id="btn3d" class="ctl" aria-label="Tampilan 3D" aria-pressed="true">3D</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

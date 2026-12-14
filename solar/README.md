@@ -1,0 +1,163 @@
+# Tata Surya Kecil 🌞
+
+App pertama di **[Little Lab](../README.md)** — dibuat oleh **Besta**.
+
+Simulasi tata surya sederhana untuk balita — terinspirasi dari
+[solarsystemscope.com](https://www.solarsystemscope.com/), tapi dibuat jauh lebih
+ramah anak: planet memakai **foto asli NASA/ESA**, langit berbintang, tampilan
+**3D yang bisa diputar dan di-zoom**, dan **ketuk planet untuk melihat foto besar +
+mendengar penjelasannya dalam bahasa Indonesia**. Nama planet ditulis dalam
+bahasa Indonesia dan Inggris, misalnya *Matahari (Sun)*.
+
+Tidak ada iklan, tidak ada skor, tidak ada "kalah", dan **tidak butuh internet** —
+foto planet disimpan di folder `img/`, sisanya digambar oleh kode.
+
+## Cara membuka
+
+1. Klik dua kali `solar/index.html` (terbuka di browser).
+2. Untuk tampilan penuh, tekan `F11` (Windows) atau `⌃⌘F` (Mac).
+
+Atau lewat server lokal:
+
+```bash
+cd learningbesta
+python3 -m http.server 8000
+# buka http://localhost:8000/solar/
+```
+
+## Cara main
+
+| Aksi | Hasil |
+| --- | --- |
+| Ketuk planet / Matahari / Bulan | planet membesar; kartu menampilkan **foto asli**, info singkat, dan suara |
+| Geser (drag) layar | memutar dan memiringkan pandangan 3D |
+| Cubit dua jari / roda mouse | zoom masuk & keluar |
+| Tombol ＋ / − di kanan | zoom masuk & keluar |
+| Tombol **3D** di kanan | berganti tampilan miring (3D) ↔ tampak atas (2D) |
+| Ketuk planet lain | langsung pindah ke planet itu |
+| Ketuk langit kosong | menutup kartu (atau muncul kelip bintang + bunyi kecil) |
+| ⏸ / spasi | jeda animasi |
+| 🐢 / 1× / 🐇 | pelan, normal, cepat |
+| 🔊 | nyalakan / matikan suara & ucapan |
+| ⟲ | kembali ke tampilan awal (dan mode 3D) |
+| `Esc` | menutup kartu |
+| `+` / `-` / `V` | zoom / ganti mode 3D (untuk orang tua) |
+
+Setiap planet punya tiga info singkat, misalnya:
+
+- **Bumi** — punya 1 bulan · ada air di permukaannya · 1 tahun = 365 hari
+- **Mars** — punya 2 bulan · gunung tertinggi di tata surya · 1 tahun = 687 hari Bumi
+- **Yupiter** — punya 95 bulan · badai Bintik Merah Besar · 1 hari hanya 10 jam
+- **Saturnus** — punya 146 bulan · cincinnya dari batu dan es · 1 tahun = 29 tahun Bumi
+
+Saat diketuk, aplikasi mengucapkan: nama → info bulan → satu kalimat fakta.
+Contoh: *"Bumi. Bumi punya satu bulan. Bumi adalah rumah kita. Ada laut, pohon,
+dan kamu di sini!"*
+
+> Jumlah bulan planet bisa berubah saat astronom menemukan bulan baru.
+> Angka di sini mengikuti data 2023–2024 (Yupiter 95, Saturnus 146, Uranus 28,
+> Neptunus 16).
+
+## Tampilan 3D & zoom
+
+Planet-planet bergerak pada satu bidang datar (seperti piringan), lalu kamera
+"memotretnya" dari sudut miring. Itu sebabnya orbit terlihat seperti elips dan
+planet yang dekat tampak sedikit lebih besar daripada yang jauh.
+
+- **Geser** layar untuk memutar ke kiri/kanan dan memiringkan pandangan.
+- **Cubit dua jari** atau **roda mouse** untuk zoom masuk dan keluar.
+- Tombol **＋ / −** untuk zoom; tombol **3D** untuk berpindah ke tampilan
+  tampak atas (2D) dan kembali.
+- Ketuk planet: kamera otomatis mendekat dan planet itu naik sedikit supaya
+  tidak tertutup kartu.
+- Di HP, planet digambar lebih besar dan tombol zoom ada di kanan atas;
+  di posisi mendatar kartunya ikut menyesuaikan.
+- Tombol **⟲** mengembalikan semuanya ke tampilan awal.
+
+## Supaya suara Indonesianya bagus
+
+Suara memakai fitur bawaan browser (Web Speech API).
+
+- **macOS**: System Settings → Accessibility → Spoken Content → System Voice →
+  Manage Voices → centang **Damayanti (Indonesian)**.
+- **iPhone / iPad**: Settings → Accessibility → Spoken Content → Voices →
+  Indonesian.
+- **Android**: Settings → System → Languages & input → Text-to-speech → install
+  bahasa Indonesia.
+
+Jika suara Indonesia belum ada, browser tetap membaca teksnya dengan suara
+default (logat akan terdengar aneh).
+
+## Mengubah isi
+
+Semua data ada di bagian paling atas `app.js`. Satu planet bentuknya seperti ini:
+
+```js
+{
+  id: 'mars', name: 'Mars', en: 'Mars', r: 15, orbit: 226, period: 17, ang: 5.3,
+  c1: '#ffc0a2', c2: '#e46b41', c3: '#8d3216',
+  photo: 'img/mars.jpg',
+  say: 'Mars punya dua bulan.',      // kalimat yang diucapkan
+  info: [
+    ['🌙', 'Punya 2 bulan'],
+    ['🏔️', 'Gunung tertinggi di tata surya'],
+    ['🕐', '1 tahun = 687 hari Bumi'],
+  ],
+  fact: 'Mars berwarna merah seperti batu karang.',
+}
+```
+
+- `name` — nama yang muncul dan diucapkan (bahasa Indonesia).
+- `en` — nama bahasa Inggris, ditampilkan kecil di kartu: *Matahari (Sun)*.
+- `say` — kalimat tambahan (di sini: info bulan). Boleh dihapus.
+- `info` — tiga baris info di kartu: `[emoji, teks]`.
+- `fact` — kalimat penutup yang diucapkan.
+- `photo` — alamat foto. Ganti dengan file Anda sendiri (taruh di `img/`).
+- `r` — besar planet. `orbit` — jarak dari Matahari. `period` — lama satu
+  putaran (detik). `c1/c2/c3` — warna cadangan kalau foto belum termuat.
+
+Menambah planet baru cukup dengan menambah satu objek di daftar `PLANETS`.
+
+## Foto planet
+
+Foto di folder `img/` berasal dari NASA / ESA dan Wikimedia Commons, diunduh
+sekali lalu disimpan lokal supaya aplikasi tetap jalan tanpa internet.
+Semuanya sudah diperkecil ke maksimal 640 px dan dipotong rapat ke tepi
+planet, supaya planet memenuhi bingkai bulatnya (tanpa cincin hitam).
+Foto Saturnus disimpan sebagai PNG dengan latar transparan agar **cincinnya
+utuh** dan tidak terpotong bingkai bulat.
+
+| Berkas | Objek | Sumber |
+| --- | --- | --- |
+| `sun.jpg` | Matahari | NASA/SDO — [Wikimedia](https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg) |
+| `mercury.jpg` | Merkurius | NASA/JHU APL — [Wikimedia](https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg) |
+| `venus.jpg` | Venus | NASA/JPL — [Wikimedia](https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg) |
+| `earth.jpg` | Bumi (Blue Marble) | NASA/Apollo 17 — [Wikimedia](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg) |
+| `mars.jpg` | Mars | ESA/Rosetta (CC BY-SA 3.0 IGO) — [Wikimedia](https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg) |
+| `jupiter.jpg` | Yupiter | NASA/ESA — [Wikimedia](https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg) |
+| `saturn.png` | Saturnus (cincin utuh) | NASA/JPL/SSI — [Wikimedia](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg) |
+| `uranus.jpg` | Uranus | NASA/JPL — [Wikimedia](https://commons.wikimedia.org/wiki/File:Uranus2.jpg) |
+| `neptune.jpg` | Neptunus | NASA/JPL — [Wikimedia](https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg) |
+| `moon.jpg` | Bulan | Gregory H. Revera (CC BY-SA 3.0) — [Wikimedia](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg) |
+
+Untuk pemakaian pribadi di rumah. Jika ingin dipublikasikan, cek lisensi tiap
+berkas di halaman Wikimedia-nya (sebagian besar domain publik NASA/ESA, dua
+berkas berlisensi CC BY-SA sehingga perlu menyebutkan pembuatnya).
+
+## Tips memakai di tablet
+
+- **iPad**: buka di Safari → Share → *Add to Home Screen* → jalankan dari ikon
+  (layar penuh tanpa address bar). Aktifkan *Guided Access* supaya anak tidak
+  keluar aplikasi.
+- **Android**: Chrome → menu → *Add to Home screen*.
+- Nyalakan mode pesawat kalau ingin benar-benar bebas gangguan — aplikasi ini
+  tetap jalan tanpa internet.
+
+## Isi folder
+
+```
+index.html   struktur halaman
+style.css    tampilan tombol & kartu
+app.js       data planet, animasi, suara, interaksi
+img/         foto asli planet (10 berkas, total ± 650 KB)
+```
