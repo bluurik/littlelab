@@ -271,8 +271,11 @@ function playMelody(body) {
 
 /* ---------------------------------------------------------- */
 /* 7. SUARA MANUSIA (Web Speech API)                          */
+/*    Nama planet bisa diucapkan dalam bahasa Indonesia (ID)  */
+/*    dan Inggris (EN) memakai suara bawaan perangkat.         */
 /* ---------------------------------------------------------- */
 let voices = [];
+let activeSayBtn = null;
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
@@ -284,21 +287,63 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-function speak(text) {
+function clearSayState() {
+  if (activeSayBtn) activeSayBtn.classList.remove('speaking');
+  activeSayBtn = null;
+}
+
+function cancelSpeech() {
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+  }
+  clearSayState();
+}
+
+function ensureSoundOn() {
+  if (state.soundOn) return;
+  state.soundOn = true;
+  try { localStorage.setItem('ts-sound', 'on'); } catch (e) { /* abaikan */ }
+  syncSoundButton();
+}
+
+function speak(text, lang = 'id', btn = null) {
   if (!state.soundOn || !('speechSynthesis' in window)) return;
+  const tag = lang === 'en' ? 'en-US' : 'id-ID';
+  const base = lang === 'en' ? 'en' : 'id';
   try {
     window.speechSynthesis.cancel();
+    clearSayState();
+
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'id-ID';
-    utter.rate = 0.95;
-    utter.pitch = 1.12;
-    const v = voices.find((x) => /^id/i.test(x.lang));
+    utter.lang = tag;
+    utter.rate = lang === 'en' ? 0.9 : 0.95;
+    utter.pitch = lang === 'en' ? 1.02 : 1.12;
+
+    const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
+    const v = voices.find((x) => norm(x) === tag) ||
+      voices.find((x) => norm(x).startsWith(base + '-')) ||
+      voices.find((x) => norm(x).startsWith(base));
     if (v) utter.voice = v;
+
+    if (btn) {
+      activeSayBtn = btn;
+      btn.classList.add('speaking');
+    }
+    const done = () => {
+      if (activeSayBtn === btn) clearSayState();
+    };
+    utter.onend = done;
+    utter.onerror = done;
+
     window.speechSynthesis.speak(utter);
   } catch (err) {
-    /* sebagian browser membatasi suara; abaikan */
+    clearSayState();
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) cancelSpeech();
+});
 
 /* ---------------------------------------------------------- */
 /* 8. KAMERA 3D                                               */
@@ -689,6 +734,8 @@ const cardFact = document.getElementById('cardFact');
 const cardPhoto = document.getElementById('cardPhoto');
 const cardImg = document.getElementById('cardImg');
 const cardChips = document.getElementById('cardChips');
+const sayId = document.getElementById('sayId');
+const sayEn = document.getElementById('sayEn');
 const btnPause = document.getElementById('btnPause');
 const btnSpeed = document.getElementById('btnSpeed');
 const btnSound = document.getElementById('btnSound');
@@ -711,6 +758,13 @@ function focusBody(body) {
   cardName.textContent = body.name;
   cardEn.textContent = body.en ? '(' + body.en + ')' : '';
   cardFact.textContent = body.fact;
+
+  const idLabel = 'Dengarkan "' + body.name + '" dalam bahasa Indonesia';
+  const enLabel = 'Dengarkan "' + (body.en || body.name) + '" dalam bahasa Inggris';
+  sayId.setAttribute('aria-label', idLabel);
+  sayId.title = idLabel;
+  sayEn.setAttribute('aria-label', enLabel);
+  sayEn.title = enLabel;
 
   cardChips.textContent = '';
   for (const [icon, text] of body.info) {
@@ -742,14 +796,34 @@ function focusBody(body) {
 function unfocus() {
   state.focused = null;
   card.classList.remove('show');
+  cancelSpeech();
 }
 
 /* kartu boleh diketuk untuk menutup, dan bisa digeser kalau isinya panjang */
-card.addEventListener('click', () => {
+card.addEventListener('click', (e) => {
+  // jangan tutup kartu saat orang tua menekan tombol speaker
+  if (e.target?.closest?.('.say-btn')) return;
   if (state.focused) {
     unfocus();
     note(392, { dur: 0.3, vol: 0.05 });
   }
+});
+
+/* tombol speaker nama planet: ID dan EN */
+function sayPlanetName(langCode, btn) {
+  if (!state.focused) return;
+  ensureSoundOn();
+  if (langCode === 'en') speak(state.focused.en || state.focused.name, 'en', btn);
+  else speak(state.focused.name, 'id', btn);
+}
+
+sayId.addEventListener('click', (e) => {
+  e?.stopPropagation?.();
+  sayPlanetName('id', sayId);
+});
+sayEn.addEventListener('click', (e) => {
+  e?.stopPropagation?.();
+  sayPlanetName('en', sayEn);
 });
 
 function handleTap(x, y) {
@@ -880,9 +954,7 @@ syncSoundButton();
 btnSound.addEventListener('click', () => {
   state.soundOn = !state.soundOn;
   localStorage.setItem('ts-sound', state.soundOn ? 'on' : 'off');
-  if (!state.soundOn && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  if (!state.soundOn) cancelSpeech();
   syncSoundButton();
   if (state.soundOn) note(660, { dur: 0.25, vol: 0.07, type: 'triangle' });
 });
@@ -924,7 +996,10 @@ btn3d.addEventListener('click', () => {
 
 /* papan tombol (untuk orang tua) */
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'Space') {
+  // biarkan Space mengaktifkan tombol yang sedang fokus (mis. speaker),
+  // jangan dipakai untuk pause.
+  const onControl = e.target?.closest?.('button, a, input, select, textarea');
+  if (e.code === 'Space' && !onControl) {
     e.preventDefault();
     btnPause.click();
   } else if (e.code === 'Escape') {

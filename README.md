@@ -10,19 +10,44 @@ cukup buka dan main.
 
 | Folder | App | Status |
 | --- | --- | --- |
-| `solar/` | Tata Surya (planet, 3D, zoom, suara) | ✅ siap |
-| `hewan/` | Mengenal Hewan (foto, nama, cara baca, fakta; mode terang/gelap, ID/EN; tanpa audio dulu) | ✅ siap |
+| `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
+| `hewan/` | Mengenal Hewan (foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan | segera |
 
 ## Tema & bahasa
 
-Hub Little Lab dan **Mengenal Hewan** punya tombol **☀️/🌙** (mode terang/gelap)
-dan pilihan bahasa **ID | EN**. Pilihan tersimpan di browser (`localStorage`)
-dengan kunci `littlelab.theme` dan `littlelab.lang`, jadi ikut terbawa saat
-pindah antara hub dan Mengenal Hewan.
+Hub Little Lab dan **Mengenal Hewan** punya tombol **matahari/bulan** (mode
+terang/gelap) dan pilihan bahasa **ID | EN**. Ikon memakai SVG supaya tajam di
+layar HP. Pilihan tersimpan di browser (`localStorage`) dengan kunci
+`littlelab.theme` dan `littlelab.lang`, jadi ikut terbawa saat pindah antara hub
+dan Mengenal Hewan.
+
+## Suara pengucapan
+
+**Tata Surya** dan **Mengenal Hewan** punya tombol **speaker** untuk mendengar
+pengucapan nama dalam bahasa Indonesia dan Inggris. Tata Surya juga otomatis
+membacakan penjelasan singkat saat planet diketuk. Di kartu hewan, speaker di
+samping nama mengucapkan nama sesuai bahasa aktif, sedangkan speaker di baris
+cara baca mengucapkan nama dari bahasa satunya.
+
+Suara memakai **Web Speech API** (voice bawaan browser/perangkat), bukan file
+MP3. Jadi tidak ada audio yang perlu diunduh dan app tetap ringan. Kualitas dan
+ketersediaan voice tergantung perangkat; kalau voice Indonesia/Inggris belum
+terpasang, browser memakai voice default. Panduan cara baca tetap ditampilkan
+sebagai teks, jadi app tetap bisa dipakai kalau suara tidak tersedia.
+
+## HP & tablet
+
+Layout dibuat untuk layar sentuh: kartu besar, 2 kolom di HP dan 3 kolom di
+tablet, serta popup yang mengikuti tinggi layar browser (`100dvh`). Di HP,
+efek blur kaca dimatikan supaya gulir lebih ringan dan popup lebih andal, dan
+ketukan kartu dibuka lewat sentuhan (`pointerup`) dengan pengaman terhadap
+klik susulan Safari iOS. Tombol speaker dibuat 40–46 px supaya mudah ditekan
+balita.
 
 **Tata Surya** untuk sementara tetap bertema gelap dan berbahasa Indonesia
-(planet sudah memakai nama Indonesia + Inggris).
+(planet sudah memakai nama Indonesia + Inggris, dan tombol speaker ID/EN
+tersedia di kartu planet).
 
 ## Cara membuka
 
@@ -79,6 +104,15 @@ Beberapa saat kemudian:
 - Hub: `https://<username>.github.io/littlelab/`
 - Tata Surya: `https://<username>.github.io/littlelab/solar/`
 - Mengenal Hewan: `https://<username>.github.io/littlelab/hewan/`
+
+## Ikon
+
+- `icon.svg` — logo/favicon hub (labu ukur).
+- `apple-touch-icon.png` — ikon 180 × 180 untuk "Tambahkan ke Layar Utama" di iOS.
+- `hewan/icon.svg` dan `hewan/apple-touch-icon.png` — versi jejak kaki untuk
+  Mengenal Hewan.
+- Ikon navigasi (matahari/bulan, panah, tutup, kelompok hewan) ditanam sebagai
+  SVG di halaman, jadi tidak perlu file gambar tambahan.
 
 ## Kredit
 

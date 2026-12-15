@@ -86,7 +86,7 @@
     const t = T();
     const toLight = theme === 'dark';
     const label = toLight ? t.themeToLight : t.themeToDark;
-    btnTheme.textContent = toLight ? '☀️' : '🌙';
+    // Ikon SVG diatur lewat CSS (html[data-theme]) supaya tidak terhapus.
     btnTheme.setAttribute('aria-label', label);
     btnTheme.title = label;
   }

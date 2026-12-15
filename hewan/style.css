@@ -3,7 +3,8 @@
    Foto asli, nama Indonesia + Inggris, cara baca, satu fakta.
    Dibuat besar-besar dan kontras supaya nyaman untuk balita.
    Mode Dark / Light dan bahasa ID / EN.
-   Tanpa suara, tanpa iklan, jalan tanpa internet.
+   Suara pengucapan memakai suara bawaan perangkat (tanpa file audio).
+   Tanpa iklan, jalan tanpa internet.
    ------------------------------------------------------------ */
 :root,
 html[data-theme="dark"] {
@@ -47,6 +48,7 @@ html[data-theme="dark"] {
   --back-hover: rgba(255, 255, 255, 0.10);
   --back-ink-hover: #ffffff;
   --focus: rgba(255, 212, 121, 0.9);
+  --paw: #ffd479;
   --credit-strong: rgba(234, 241, 255, 0.8);
   --bg-1: rgba(255, 196, 90, 0.14);
   --bg-2: rgba(72, 180, 150, 0.13);
@@ -96,6 +98,7 @@ html[data-theme="light"] {
   --back-hover: #ffffff;
   --back-ink-hover: #1b2440;
   --focus: #2563eb;
+  --paw: #c98a0a;
   --credit-strong: #1b2440;
   --bg-1: rgba(255, 200, 90, 0.40);
   --bg-2: rgba(110, 205, 165, 0.32);
@@ -107,7 +110,7 @@ html[data-theme="light"] {
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
-html, body { min-height: 100%; }
+html, body { min-height: 100%; overscroll-behavior-y: contain; }
 
 body {
   margin: 0;
@@ -122,7 +125,11 @@ body {
   -webkit-tap-highlight-color: transparent;
   transition: color 0.25s ease;
 }
-body.locked { overflow: hidden; }
+html.locked,
+body.locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 
 button { font: inherit; color: inherit; }
 
@@ -183,9 +190,13 @@ html[data-theme="light"] .bg { display: none; }
   font-weight: 600;
   white-space: nowrap;
 }
-.brand-ico { font-size: 16px; line-height: 1; }
+.brand-ico { display: inline-flex; color: var(--paw); }
+.brand-ico svg { display: block; width: 16px; height: 16px; }
 
 .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   padding: 9px 13px;
   border-radius: 999px;
   background: var(--back-bg);
@@ -195,8 +206,10 @@ html[data-theme="light"] .bg { display: none; }
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: background 0.2s ease, color 0.2s ease;
 }
+.back svg { display: block; width: 15px; height: 15px; }
 .back:hover { color: var(--back-ink-hover); background: var(--back-hover); }
 
 /* --- baris petunjuk + tombol tema/bahasa --- */
@@ -239,12 +252,19 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: transform 0.12s ease, background 0.2s ease;
 }
 .round-btn:hover { background: var(--glass-hi); }
 .round-btn:active { transform: scale(0.92); }
+
+/* ikon tema: matahari saat gelap, bulan saat terang */
+#btnTheme .ico { display: none; }
+html[data-theme="dark"] #btnTheme .ico-sun { display: block; }
+html[data-theme="light"] #btnTheme .ico-moon { display: block; }
+#btnTheme svg { pointer-events: none; }
 
 .lang {
   display: inline-flex;
@@ -274,6 +294,7 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
   transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
 }
 .lang-btn:hover { color: var(--ink); }
@@ -313,9 +334,11 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
   transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.tab .ico { font-size: 18px; line-height: 1; }
+.tab .ico { display: inline-flex; }
+.tab .ico svg { display: block; width: 20px; height: 20px; }
 .tab:hover { background: var(--glass-hi); }
 .tab:active { transform: scale(0.96); }
 .tab[aria-selected="true"] {
@@ -324,6 +347,8 @@ html[data-theme="light"] .bg { display: none; }
   border-color: var(--tab-active-line);
   box-shadow: var(--tab-active-shadow);
 }
+/* ikon berwarna tetap terbaca di latar kuning saat tab aktif */
+.tab[aria-selected="true"] .ico svg { filter: brightness(0.66) saturate(1.05); }
 
 /* --- grid kartu hewan --- */
 .grid {
@@ -345,6 +370,7 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
   animation: card-in 0.32s both;
   transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
 }
@@ -363,6 +389,7 @@ html[data-theme="light"] .bg { display: none; }
   object-fit: cover;
   pointer-events: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
   transition: transform 0.3s ease;
 }
 .animal .nm {
@@ -400,6 +427,7 @@ html[data-theme="light"] .bg { display: none; }
 .navbtn:focus-visible,
 .close:focus-visible,
 .photo-btn:focus-visible,
+.say:focus-visible,
 .back:focus-visible,
 .round-btn:focus-visible,
 .lang-btn:focus-visible {
@@ -422,6 +450,9 @@ html[data-theme="light"] .bg { display: none; }
   z-index: 50;
   display: grid;
   place-items: center;
+  /* 100dvh mengikuti tinggi layar Safari saat address bar muncul/hilang */
+  height: 100vh;
+  height: 100dvh;
   padding:
     calc(12px + env(safe-area-inset-top))
     calc(12px + env(safe-area-inset-right))
@@ -445,6 +476,8 @@ html[data-theme="light"] .bg { display: none; }
   width: min(820px, 100%);
   max-height: 100%;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 16px;
   border-radius: 30px;
   background: var(--sheet-bg);
@@ -475,10 +508,12 @@ html[data-theme="light"] .bg { display: none; }
   font-size: 21px;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: transform 0.12s ease, background 0.2s ease;
 }
+.close svg { display: block; width: 22px; height: 22px; }
 .close:hover { background: var(--close-bg-hover); }
 .close:active { transform: scale(0.92); }
 
@@ -497,6 +532,7 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
 }
 .photo-btn img {
   display: block;
@@ -505,6 +541,7 @@ html[data-theme="light"] .bg { display: none; }
   object-fit: cover;
   pointer-events: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 .photo-btn img.swap { animation: img-in 0.32s ease; }
 .photo-btn img.pop { animation: img-pop 0.36s ease; }
@@ -559,6 +596,13 @@ html[data-theme="light"] .bg { display: none; }
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.name-row .dname { min-width: 0; }
 .dname .en {
   font-size: 0.5em;
   font-weight: 600;
@@ -567,7 +611,45 @@ html[data-theme="light"] .bg { display: none; }
   white-space: nowrap;
 }
 
-/* panduan cara baca (teks, bukan suara) */
+/* tombol speaker: ucapkan nama lewat suara bawaan perangkat */
+.say {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--btn-bg);
+  color: var(--paw);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.say svg { display: block; width: 22px; height: 22px; }
+.say:hover { background: var(--btn-bg-hover); color: var(--ink); }
+.say:active { transform: scale(0.9); }
+.say.speaking {
+  background: var(--accent-grad);
+  border-color: transparent;
+  color: var(--accent-ink);
+  animation: say-pulse 1s ease-in-out infinite;
+}
+@keyframes say-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 212, 121, 0.16); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 212, 121, 0.04); }
+}
+.say-sm {
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.say-sm svg { width: 18px; height: 18px; }
+.no-tts .say { display: none; }
+
+/* panduan cara baca (teks + tombol speaker) */
 .pron {
   margin: 0;
   display: inline-block;
@@ -602,7 +684,8 @@ html[data-theme="light"] .bg { display: none; }
   color: var(--chip-ink);
   white-space: nowrap;
 }
-.chip-icon { font-size: 13px; }
+.chip-icon { display: inline-flex; align-items: center; font-size: 13px; }
+.chip-icon svg { display: block; width: 14px; height: 14px; }
 
 .fact {
   margin: 2px 0 0;
@@ -624,7 +707,7 @@ html[data-theme="light"] .bg { display: none; }
   height: 62px;
   display: grid;
   place-items: center;
-  padding: 0 0 4px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   background: var(--btn-bg);
@@ -634,8 +717,10 @@ html[data-theme="light"] .bg { display: none; }
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: manipulation;
   transition: transform 0.12s ease, background 0.2s ease;
 }
+.navbtn svg { display: block; width: 26px; height: 26px; }
 .navbtn:hover { background: var(--btn-bg-hover); }
 .navbtn:active { transform: scale(0.92); background: var(--btn-active); }
 
@@ -670,23 +755,63 @@ html[data-theme="light"] .bg { display: none; }
   .photo-btn { flex: 0 0 auto; width: 100%; }
   .panel { padding: 0 4px 2px; gap: 9px; }
   .dname { font-size: clamp(26px, 7.4vw, 34px); }
+  .name-row { gap: 8px; }
+  .say { width: 44px; height: 44px; }
+  .say-sm { width: 40px; height: 40px; }
   .nav { margin-top: 2px; }
-  .navbtn { width: 58px; height: 58px; font-size: 32px; }
-  .close { top: 20px; right: 20px; width: 48px; height: 48px; font-size: 20px; }
+  .navbtn { width: 58px; height: 58px; }
+  .navbtn svg { width: 24px; height: 24px; }
+  .close { top: 20px; right: 20px; width: 48px; height: 48px; }
+  .close svg { width: 21px; height: 21px; }
+}
+
+/* HP potret pendek (mis. iPhone SE / Android kecil): foto lebih pendek
+   supaya seluruh kartu tetap muat meski address bar browser terbuka. */
+@media (max-width: 759px) and (orientation: portrait) and (max-height: 700px) {
+  .photo-btn { aspect-ratio: 16 / 10; }
+  .sheet { gap: 10px; padding: 10px 12px 12px; }
+  .panel { gap: 7px; }
+  .close { top: 14px; right: 14px; width: 46px; height: 46px; }
+  .navbtn { width: 52px; height: 52px; }
+  .navbtn svg { width: 22px; height: 22px; }
+  .hintline { display: none; }
 }
 
 /* HP miring / layar pendek: kartu lebih ringkas */
 @media (max-height: 430px) and (orientation: landscape) {
   .sheet { gap: 14px; padding: 10px 12px; border-radius: 24px; }
-  .close { top: 14px; right: 14px; width: 42px; height: 42px; font-size: 18px; }
+  .close { top: 14px; right: 14px; width: 42px; height: 42px; }
+  .close svg { width: 19px; height: 19px; }
   .panel { gap: 6px; padding: 30px 0 0; }
   .dname { font-size: clamp(20px, 4vw, 26px); }
+  .name-row { gap: 6px; }
+  .say { width: 42px; height: 42px; }
+  .say svg { width: 20px; height: 20px; }
+  .say-sm { width: 34px; height: 34px; margin-left: 4px; }
+  .say-sm svg { width: 16px; height: 16px; }
   .pron { padding: 2px 9px; font-size: 11.5px; border-radius: 10px; }
   .chip { font-size: 11px; padding: 3px 8px; }
   .fact { font-size: 13px; line-height: 1.4; }
   .nav { margin-top: 2px; gap: 10px; }
-  .navbtn { width: 46px; height: 46px; font-size: 26px; padding-bottom: 3px; }
+  .navbtn { width: 46px; height: 46px; }
+  .navbtn svg { width: 20px; height: 20px; }
   .hintline { display: none; }
+}
+
+/* HP: tab kelompok jadi 2 × 2 supaya keempatnya langsung terlihat
+   (tidak perlu geser tab ke samping). */
+@media (max-width: 560px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+  .tab {
+    justify-content: center;
+    padding: 10px 10px;
+    font-size: 14.5px;
+  }
 }
 
 /* tablet potret: 3 kolom supaya 6 hewan jadi 2 baris rapi */
@@ -702,12 +827,34 @@ html[data-theme="light"] .bg { display: none; }
   }
   .subbar { gap: 8px; margin-left: 0; margin-right: 0; }
   .lead { font-size: 13.5px; }
-  .round-btn { width: 40px; height: 40px; font-size: 18px; }
-  .lang-btn { min-width: 38px; height: 32px; padding: 0 8px; font-size: 12px; }
+  .round-btn { width: 42px; height: 42px; }
+  .lang-btn { min-width: 40px; height: 34px; padding: 0 8px; font-size: 12px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .animal { padding: 6px 6px 9px; border-radius: 20px; }
   .animal .photo { border-radius: 15px; }
-  .tab { padding: 10px 14px; font-size: 14px; }
+  .tab { padding: 10px 10px; font-size: 14px; }
+  .tab .ico svg { width: 18px; height: 18px; }
+}
+
+/* HP & tablet: matikan blur kaca (lebih ringan & lebih andal di Safari iOS),
+   ganti dengan latar yang lebih pekat. */
+@media (max-width: 1024px), (pointer: coarse) {
+  .brand,
+  .tab,
+  .round-btn,
+  .lang,
+  .close {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .detail {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(4, 7, 18, 0.9);
+  }
+  html[data-theme="light"] .detail { background: rgba(244, 240, 231, 0.92); }
+  .close { background: rgba(8, 12, 30, 0.8); }
+  html[data-theme="light"] .close { background: rgba(255, 255, 255, 0.94); }
 }
 
 /* hormati preferensi gerakan minimal */

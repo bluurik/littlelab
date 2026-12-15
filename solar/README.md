@@ -7,7 +7,8 @@ Simulasi tata surya sederhana untuk balita — terinspirasi dari
 ramah anak: planet memakai **foto asli NASA/ESA**, langit berbintang, tampilan
 **3D yang bisa diputar dan di-zoom**, dan **ketuk planet untuk melihat foto besar +
 mendengar penjelasannya dalam bahasa Indonesia**. Nama planet ditulis dalam
-bahasa Indonesia dan Inggris, misalnya *Matahari (Sun)*.
+bahasa Indonesia dan Inggris, misalnya *Matahari (Sun)*. Tombol **speaker ID/EN**
+di kartu mengucapkan nama planet dalam bahasa Indonesia atau Inggris.
 
 Tidak ada iklan, tidak ada skor, tidak ada "kalah", dan **tidak butuh internet** —
 foto planet disimpan di folder `img/`, sisanya digambar oleh kode.
@@ -30,6 +31,7 @@ python3 -m http.server 8000
 | Aksi | Hasil |
 | --- | --- |
 | Ketuk planet / Matahari / Bulan | planet membesar; kartu menampilkan **foto asli**, info singkat, dan suara |
+| Tombol **🔈 ID / 🔈 EN** di kartu | mengucapkan nama planet dalam bahasa Indonesia / Inggris |
 | Geser (drag) layar | memutar dan memiringkan pandangan 3D |
 | Cubit dua jari / roda mouse | zoom masuk & keluar |
 | Tombol ＋ / − di kanan | zoom masuk & keluar |
@@ -52,7 +54,8 @@ Setiap planet punya tiga info singkat, misalnya:
 
 Saat diketuk, aplikasi mengucapkan: nama → info bulan → satu kalimat fakta.
 Contoh: *"Bumi. Bumi punya satu bulan. Bumi adalah rumah kita. Ada laut, pohon,
-dan kamu di sini!"*
+dan kamu di sini!"* Ucapan otomatis ini berbahasa Indonesia. Untuk mendengar
+nama dalam bahasa Inggris, ketuk tombol **EN** di kartu planet.
 
 > Jumlah bulan planet bisa berubah saat astronom menemukan bulan baru.
 > Angka di sini mengikuti data 2023–2024 (Yupiter 95, Saturnus 146, Uranus 28,
@@ -74,19 +77,22 @@ planet yang dekat tampak sedikit lebih besar daripada yang jauh.
   di posisi mendatar kartunya ikut menyesuaikan.
 - Tombol **⟲** mengembalikan semuanya ke tampilan awal.
 
-## Supaya suara Indonesianya bagus
+## Supaya pengucapan ID/EN bagus
 
-Suara memakai fitur bawaan browser (Web Speech API).
+Pengucapan memakai fitur bawaan browser/perangkat (Web Speech API). Tombol
+**ID** memakai `id-ID`; tombol **EN** memakai `en-US`. Tidak ada file audio.
 
 - **macOS**: System Settings → Accessibility → Spoken Content → System Voice →
-  Manage Voices → centang **Damayanti (Indonesian)**.
+  Manage Voices → centang **Damayanti (Indonesian)** dan voice Inggris.
 - **iPhone / iPad**: Settings → Accessibility → Spoken Content → Voices →
-  Indonesian.
+  Indonesian / English.
 - **Android**: Settings → System → Languages & input → Text-to-speech → install
-  bahasa Indonesia.
+  bahasa Indonesia dan Inggris.
 
-Jika suara Indonesia belum ada, browser tetap membaca teksnya dengan suara
-default (logat akan terdengar aneh).
+Jika voice bahasa tersebut belum ada, browser tetap membaca teksnya dengan suara
+default (logat akan terdengar aneh). Tombol speaker tetap bisa dipakai; kalau
+browser sama sekali tidak mendukung Web Speech API, tombol tidak akan
+mengeluarkan suara.
 
 ## Mengubah isi
 
@@ -107,8 +113,9 @@ Semua data ada di bagian paling atas `app.js`. Satu planet bentuknya seperti ini
 }
 ```
 
-- `name` — nama yang muncul dan diucapkan (bahasa Indonesia).
-- `en` — nama bahasa Inggris, ditampilkan kecil di kartu: *Matahari (Sun)*.
+- `name` — nama yang muncul dan diucapkan otomatis (bahasa Indonesia).
+- `en` — nama bahasa Inggris, ditampilkan kecil di kartu dan diucapkan tombol
+  speaker **EN**: *Matahari (Sun)*.
 - `say` — kalimat tambahan (di sini: info bulan). Boleh dihapus.
 - `info` — tiga baris info di kartu: `[emoji, teks]`.
 - `fact` — kalimat penutup yang diucapkan.
@@ -158,6 +165,6 @@ berkas berlisensi CC BY-SA sehingga perlu menyebutkan pembuatnya).
 ```
 index.html   struktur halaman
 style.css    tampilan tombol & kartu
-app.js       data planet, animasi, suara, interaksi
+app.js       data planet, animasi, suara (Web Audio + Web Speech), interaksi
 img/         foto asli planet (10 berkas, total ± 650 KB)
 ```

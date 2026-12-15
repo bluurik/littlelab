@@ -3,9 +3,10 @@
 App kedua di **[Little Lab](../README.md)** — dibuat untuk **Besta** 💛
 
 24 hewan dalam 4 kelompok. Foto asli, nama Indonesia + Inggris, panduan **cara
-baca** (teks, bukan suara), dan satu fakta singkat untuk tiap hewan. Ada mode
-**terang/gelap** dan bahasa **Indonesia/English**. **Belum ada suara** — suara
-hewan menyusul.
+baca**, tombol **speaker** untuk mendengar pengucapan nama dalam bahasa Indonesia
+dan Inggris, dan satu fakta singkat untuk tiap hewan. Ada mode **terang/gelap**
+dan bahasa **Indonesia/English**. Suara memakai voice bawaan perangkat (Web
+Speech API), jadi tidak perlu file audio.
 
 Tanpa iklan, tanpa skor, tanpa "salah", dan jalan tanpa internet.
 
@@ -16,11 +17,13 @@ Tanpa iklan, tanpa skor, tanpa "salah", dan jalan tanpa internet.
    (di mode English: Home, Wild, Ocean, Small).
 3. Ketuk kartu hewan → foto besar, nama dua bahasa, cara baca, info kecil, dan
    satu fakta.
-4. Pindah hewan dengan tombol **‹ ›**, **menggeser foto**, atau tombol panah
+4. Ketuk tombol **speaker** di samping nama atau di baris cara baca untuk
+   mendengar pengucapannya. Nama Indonesia dan Inggris bisa didengar keduanya.
+5. Pindah hewan dengan tombol **‹ ›**, **menggeser foto**, atau tombol panah
    di keyboard. Tutup dengan **✕** atau **Esc**.
-5. Ketuk fotonya untuk kejutan kecil (bintang dan jejak kaki). 🐾
-6. Tombol **☀️/🌙** mengganti mode terang/gelap; tombol **ID | EN** mengganti
-   bahasa seluruh app.
+6. Ketuk fotonya untuk kejutan kecil (bintang dan jejak kaki). 🐾
+7. Tombol **matahari/bulan** (SVG) mengganti mode terang/gelap; tombol
+   **ID | EN** mengganti bahasa seluruh app.
 
 ## Tema & bahasa
 
@@ -34,7 +37,15 @@ Tanpa iklan, tanpa skor, tanpa "salah", dan jalan tanpa internet.
   dan baris **"Cara baca Cat: ket"** membantu mengucapkan nama Inggrisnya.
 - Di mode **EN**: nama utama bahasa Inggris, nama Indonesia kecil di bawahnya,
   dan baris **"Say Kucing: KOO-ching"** membantu mengucapkan nama Indonesianya.
-- Semua panduan cara baca hanya **teks** — tidak ada file audio atau suara.
+- Speaker di samping nama utama mengucapkan nama sesuai bahasa yang aktif.
+  Speaker di baris cara baca mengucapkan nama dari bahasa satunya. Jadi kedua
+  bahasa selalu bisa didengar tanpa perlu mengganti mode.
+- Panduan cara baca tetap berupa teks; tombol speaker mengucapkan **nama asli**
+  lewat voice bawaan perangkat, bukan membaca ejaan "ket" atau "KOO-ching".
+- Tidak ada file audio. Kalau perangkat belum punya voice bahasa tersebut,
+  browser memakai voice default (logat bisa terdengar berbeda). Kalau browser
+  sama sekali tidak mendukung Web Speech API, tombol speaker disembunyikan dan
+  panduan teks tetap tersedia.
 
 ## Isi
 
@@ -52,7 +63,8 @@ Tiap hewan punya:
 - `info` — dua info kecil dalam dua bahasa, mis. 🐾 *Berkaki empat* /
   *Four legs* dan 🍽️ *Suka ikan* / *Loves fish*
 - `fact` — satu kalimat fakta yang ramah balita, dalam dua bahasa
-- `pron` — cara baca nama dari bahasa satunya (teks, bukan audio):
+- `pron` — cara baca nama dari bahasa satunya (teks; tombol speaker
+  mengucapkan nama aslinya lewat voice perangkat):
   - `pron.en` — cara baca nama Inggris, dipakai di mode ID.
     Contoh: Cat → `ket`.
   - `pron.id` — cara baca nama Indonesia, dipakai di mode EN.
@@ -62,15 +74,21 @@ Tiap hewan punya:
 
 ```
 hewan/
-├── index.html   halaman app (tema & bahasa dipasang di <head>)
-├── style.css    tampilan gelap/terang, tombol besar, ramah HP
-├── app.js       data 24 hewan + teks ID/EN + logika tab, grid, kartu besar
-├── img/         24 foto (640 × 480 JPEG, total ± 1,3 MB)
+├── index.html              halaman app (tema & bahasa dipasang di <head>)
+├── style.css               tampilan gelap/terang, tombol besar, ramah HP
+├── app.js                  data 24 hewan + teks ID/EN + suara + logika tab, grid, kartu besar
+├── icon.svg                favicon jejak kaki
+├── apple-touch-icon.png    ikon 180 × 180 untuk Layar Utama iOS
+├── img/                    24 foto (640 × 480 JPEG, total ± 1,3 MB)
 └── README.md
 ```
 
+Popup memakai `100dvh` supaya tetap muat saat address bar HP muncul, dan di
+layar sentuh efek blur dimatikan agar lebih ringan. Kartu dibuka lewat
+`pointerup` dengan pengaman klik "hantu" Safari iOS.
+
 Semua foto sudah diperkecil dan dipotong ke 4:3 supaya ringan dan seragam.
-Tidak ada file audio.
+Tidak ada file audio; pengucapan memakai voice bawaan perangkat.
 
 ## Menambah atau mengganti hewan
 
@@ -99,11 +117,29 @@ Tidak ada file audio.
    kelompoknya. Jangan lupa isi `info` dan `fact` versi `en`; kalau kosong,
    teks English akan tampil kosong.
 
-## Suara (nanti)
+## Suara pengucapan
 
-Saat audio ditambahkan, tempatnya sudah jelas: simpan `audio/<id>.mp3`, lalu
-tambahkan tombol speaker di kartu besar. Kode sekarang sengaja tidak memuat
-audio sama sekali.
+Di kartu besar ada dua tombol speaker:
+
+- **di samping nama utama** — mengucapkan nama sesuai bahasa yang aktif
+  (ID atau EN);
+- **di baris cara baca** — mengucapkan nama dari bahasa satunya.
+
+Keduanya memakai **Web Speech API**, yaitu voice bawaan browser/perangkat.
+Tidak ada file MP3 dan tidak ada library tambahan. Tombol otomatis memilih voice
+`id-ID` atau `en-US`, memperlambat tempo sedikit supaya jelas untuk balita, dan
+mematikan ucapan sebelumnya saat tombol lain ditekan.
+
+Kalau voice bahasa belum terpasang:
+
+- **iPhone / iPad**: Settings → Accessibility → Spoken Content → Voices →
+  Indonesian / English.
+- **Android**: Settings → System → Languages & input → Text-to-speech.
+- **macOS**: System Settings → Accessibility → Spoken Content → System Voice →
+  Manage Voices.
+
+Suara hewan (meong, gonggong, dan sebagainya) belum ada — yang baru tersedia
+adalah pengucapan nama hewan.
 
 ## Foto & lisensi
 

@@ -7,28 +7,50 @@
    - Ketuk kartu -> foto besar, nama, cara baca, info, fakta.
    - Panah / geser / tombol keyboard untuk pindah hewan.
    - Ketuk foto -> kejutan kecil (bintang & jejak kaki).
+   - Tombol speaker mengucapkan nama Indonesia & Inggris
+     memakai suara bawaan perangkat (Web Speech API).
    - Mode Dark / Light dan bahasa Indonesia / English,
      tersimpan di localStorage ('littlelab.theme', 'littlelab.lang').
 
-   Belum ada audio: suara hewan menyusul.
-   Tanpa library, jalan offline.
+   Tanpa file audio, tanpa library, jalan offline.
    ============================================================ */
 'use strict';
 
 /* ---------------------------------------------------------- */
 /* 1. DATA                                                    */
 /*    name : nama Indonesia (id) dan Inggris (en)             */
+/*    icon : ikon kelompok (SVG)                              */
 /*    info : dua info kecil di kartu  [emoji, teks]           */
 /*    fact : satu kalimat fakta                              */
-/*    pron : panduan cara baca (bukan audio)                 */
+/*    pron : panduan cara baca (teks)                        */
 /*           pron.en = cara baca nama Inggris (mode ID)      */
 /*           pron.id = cara baca nama Indonesia (mode EN)    */
 /* ---------------------------------------------------------- */
 const GROUPS = [
-  { id: 'rumahan', icon: '🏠', name: { id: 'Rumahan', en: 'Home' }, label: { id: 'Hewan rumahan', en: 'Home animals' } },
-  { id: 'liar', icon: '🌳', name: { id: 'Liar', en: 'Wild' }, label: { id: 'Hewan liar', en: 'Wild animals' } },
-  { id: 'laut', icon: '🌊', name: { id: 'Laut', en: 'Ocean' }, label: { id: 'Hewan laut', en: 'Ocean animals' } },
-  { id: 'kecil', icon: '🐞', name: { id: 'Kecil', en: 'Small' }, label: { id: 'Hewan kecil', en: 'Small animals' } },
+  {
+    id: 'rumahan',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-4.6v-5.6a3.4 3.4 0 0 0-6.8 0V21H4a1 1 0 0 1-1-1V10.6Z" fill="#ffcf5c" stroke="#a85f00" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 3 3 10.6h18L12 3Z" fill="#ff9f43" stroke="#a85f00" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    name: { id: 'Rumahan', en: 'Home' },
+    label: { id: 'Hewan rumahan', en: 'Home animals' },
+  },
+  {
+    id: 'liar',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.7" y="17" width="2.6" height="4" rx="1" fill="#8a5a2b"/><path d="M12 2.5 18 11h-3.2l4.2 6H5l4.2-6H6L12 2.5Z" fill="#54b86a"/><path d="M12 2.5 18 11h-3.2l4.2 6H12V2.5Z" fill="#3f9e55"/></svg>',
+    name: { id: 'Liar', en: 'Wild' },
+    label: { id: 'Hewan liar', en: 'Wild animals' },
+  },
+  {
+    id: 'laut',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2.2 0 2.2-2 4.4-2S9.6 9 11.8 9 14 7 16.2 7 18.4 9 20.6 9" stroke="#8ed1ff" stroke-width="2.6"/><path d="M3 15c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2" stroke="#4aa3ff" stroke-width="2.6"/></svg>',
+    name: { id: 'Laut', en: 'Ocean' },
+    label: { id: 'Hewan laut', en: 'Ocean animals' },
+  },
+  {
+    id: 'kecil',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#e2564b"/><path d="M8.2 6.5C9 5.6 10.4 5 12 5s3 .6 3.8 1.5c.4.5.1 1.2-.5 1.2H8.7c-.6 0-.9-.7-.5-1.2Z" fill="#2f3542"/><path d="M12 7.7V21" stroke="#2f3542" stroke-width="1.3"/><circle cx="8.5" cy="11.4" r="1.2" fill="#2f3542"/><circle cx="15.5" cy="11.4" r="1.2" fill="#2f3542"/><circle cx="8.9" cy="16.4" r="1" fill="#2f3542"/><circle cx="15.1" cy="16.4" r="1" fill="#2f3542"/></svg>',
+    name: { id: 'Kecil', en: 'Small' },
+    label: { id: 'Hewan kecil', en: 'Small animals' },
+  },
 ];
 
 const ANIMALS = [
@@ -364,7 +386,7 @@ const PHOTO = (animal) => 'img/' + animal.id + '.jpg';
 const TEXT = {
   id: {
     docTitle: 'Mengenal Hewan · Little Lab',
-    metaDesc: 'Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada mode terang/gelap dan bahasa Indonesia/English. Tanpa suara, tanpa iklan, jalan tanpa internet. Dibuat untuk Besta.',
+    metaDesc: 'Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada suara pengucapan Indonesia/English, mode terang/gelap, dan bahasa Indonesia/English. Tanpa iklan, jalan tanpa internet. Dibuat untuk Besta.',
     brand: 'Mengenal Hewan',
     lead: 'Ketuk hewan untuk melihat lebih dekat.',
     tabsLabel: 'Kelompok hewan',
@@ -374,6 +396,7 @@ const TEXT = {
     prev: 'Hewan sebelumnya',
     next: 'Hewan berikutnya',
     pronLead: 'Cara baca',
+    listen: (n, l) => 'Dengarkan ' + n + ' dalam bahasa ' + (l === 'id' ? 'Indonesia' : 'Inggris'),
     photoAlt: (n) => 'Foto ' + n,
     photoAria: (n) => 'Foto ' + n + '. Ketuk untuk kejutan.',
     cardAria: (a, b) => a + ' (' + b + ')',
@@ -383,7 +406,7 @@ const TEXT = {
   },
   en: {
     docTitle: 'Animals · Little Lab',
-    metaDesc: 'Animals — tap an animal photo to see its name, how to say it, a short fact, and its group. Light/dark mode and Indonesian/English available. No sound, no ads, works offline. Made for Besta.',
+    metaDesc: 'Animals — tap an animal photo to see its name, how to say it, a short fact, and its group. Indonesian/English pronunciation audio, light/dark mode, and Indonesian/English available. No ads, works offline. Made for Besta.',
     brand: 'Animals',
     lead: 'Tap an animal to take a closer look.',
     tabsLabel: 'Animal groups',
@@ -393,6 +416,7 @@ const TEXT = {
     prev: 'Previous animal',
     next: 'Next animal',
     pronLead: 'Say',
+    listen: (n, l) => 'Listen to ' + n + ' in ' + (l === 'id' ? 'Indonesian' : 'English'),
     photoAlt: (n) => 'Photo of ' + n,
     photoAria: (n) => 'Photo of ' + n + '. Tap for a surprise.',
     cardAria: (a, b) => a + ' (' + b + ')',
@@ -408,6 +432,7 @@ const TEXT = {
 const root = document.documentElement;
 const metaDesc = document.querySelector('meta[name="description"]');
 const metaTheme = document.querySelector('meta[name="theme-color"]');
+const metaAppTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
 const brandText = document.getElementById('brandText');
 const leadEl = document.getElementById('lead');
 const tabsEl = document.getElementById('tabs');
@@ -426,6 +451,7 @@ const burstEl = document.getElementById('burst');
 const dName = document.getElementById('dName');
 const dNameText = document.getElementById('dNameText');
 const dEn = document.getElementById('dEn');
+const dSayMain = document.getElementById('dSayMain');
 const dPron = document.getElementById('dPron');
 const dChips = document.getElementById('dChips');
 const dFact = document.getElementById('dFact');
@@ -454,7 +480,7 @@ function applyTheme() {
   const t = T();
   const toLight = theme === 'dark';
   const label = toLight ? t.themeToLight : t.themeToDark;
-  btnTheme.textContent = toLight ? '☀️' : '🌙';
+  // Ikon SVG diatur lewat CSS (html[data-theme]) supaya tidak terhapus.
   btnTheme.setAttribute('aria-label', label);
   btnTheme.title = label;
 }
@@ -464,6 +490,7 @@ function applyLang() {
   root.lang = lang;
   document.title = t.docTitle;
   if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
+  if (metaAppTitle) metaAppTitle.setAttribute('content', t.brand);
 
   brandText.textContent = t.brand;
   leadEl.textContent = t.lead;
@@ -503,6 +530,74 @@ for (const b of langBtns) {
 }
 
 /* ---------------------------------------------------------- */
+/* 4b. SUARA PENGUCAPAN (Web Speech API)                      */
+/*     Memakai suara bawaan perangkat; tidak ada file audio.   */
+/* ---------------------------------------------------------- */
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const SAY_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M11 5 6 9H3v6h3l5 4V5z" />' +
+  '<path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />' +
+  '<path d="M18.2 6a8.6 8.6 0 0 1 0 12" />' +
+  '</svg>';
+
+let activeSayBtn = null;
+
+if (!canSpeak) document.documentElement.classList.add('no-tts');
+
+function clearSayState() {
+  if (activeSayBtn) activeSayBtn.classList.remove('speaking');
+  activeSayBtn = null;
+}
+
+function stopSpeech() {
+  if (canSpeak) {
+    try { window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+  }
+  clearSayState();
+}
+
+function speakName(text, code, btn) {
+  if (!canSpeak || !text) return false;
+  stopSpeech();
+  try {
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = code === 'id' ? 'id-ID' : 'en-US';
+    utter.rate = 0.82;
+    utter.pitch = code === 'id' ? 1.04 : 1;
+    const tag = utter.lang.toLowerCase();
+    const voices = window.speechSynthesis.getVoices() || [];
+    const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
+    const voice = voices.find((v) => norm(v) === tag) ||
+      voices.find((v) => norm(v).startsWith(code + '-')) ||
+      voices.find((v) => norm(v).startsWith(code));
+    if (voice) utter.voice = voice;
+
+    if (btn) {
+      activeSayBtn = btn;
+      btn.classList.add('speaking');
+    }
+    const done = () => {
+      // Jangan hapus status tombol baru kalau ucapan lama baru selesai.
+      if (activeSayBtn === btn) clearSayState();
+    };
+    utter.onend = done;
+    utter.onerror = done;
+
+    window.speechSynthesis.speak(utter);
+    return true;
+  } catch (e) {
+    clearSayState();
+    return false;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopSpeech();
+});
+
+/* ---------------------------------------------------------- */
 /* 5. STATUS                                                  */
 /* ---------------------------------------------------------- */
 let activeGroup = GROUPS[0].id;
@@ -511,6 +606,10 @@ let openIndex = -1;     // indeks hewan di kartu besar
 let closeTimer = 0;
 let lastFocus = null;
 let suppressPhotoClick = false;
+let suppressCardClick = false;
+let openedAt = 0;          // waktu popup dibuka, untuk menahan klik "hantu"
+let cardPress = null;      // sentuhan yang sedang berlangsung di kartu
+const ghostClick = () => performance.now() - openedAt < 400;
 
 /* ---------------------------------------------------------- */
 /* 6. TAB KELOMPOK                                            */
@@ -577,9 +676,33 @@ tabsEl.addEventListener('keydown', (e) => {
   selectGroup(next.dataset.group);
 });
 
+/* Buka kartu saat jari diangkat. Di sebagian HP, event click bisa
+   tertunda atau hilang setelah menggulir; pointerup jauh lebih andal.
+   Event click tetap dipakai untuk keyboard dan browser lama. */
+gridEl.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const card = e.target.closest('.animal');
+  if (!card) return;
+  cardPress = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), card };
+});
+
+gridEl.addEventListener('pointerup', (e) => {
+  if (!cardPress || e.pointerId !== cardPress.id) return;
+  const p = cardPress;
+  cardPress = null;
+  if (performance.now() - p.t > 800) return;
+  if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 12) return;
+  suppressCardClick = true;
+  setTimeout(() => { suppressCardClick = false; }, 500);
+  openDetail(Number(p.card.dataset.index), p.card);
+});
+
+gridEl.addEventListener('pointercancel', () => { cardPress = null; });
+
 gridEl.addEventListener('click', (e) => {
   const card = e.target.closest('.animal');
   if (!card) return;
+  if (suppressCardClick) { suppressCardClick = false; return; }
   openDetail(Number(card.dataset.index), card);
 });
 
@@ -591,23 +714,27 @@ function openDetail(index, fromEl) {
   lastFocus = fromEl || document.activeElement;
   renderDetail();
   clearTimeout(closeTimer);
+  openedAt = performance.now();
   detailEl.hidden = false;
+  document.documentElement.classList.add('locked');
   document.body.classList.add('locked');
   void detailEl.offsetWidth;          // mulai transisi dari keadaan tersembunyi
   detailEl.classList.add('open');
-  sheetEl.focus({ preventScroll: true });
+  try { sheetEl.focus({ preventScroll: true }); } catch (e) { sheetEl.focus(); }
 }
 
 function closeDetail() {
   if (detailEl.hidden) return;
+  stopSpeech();
   detailEl.classList.remove('open');
+  document.documentElement.classList.remove('locked');
   document.body.classList.remove('locked');
   clearTimeout(closeTimer);
   closeTimer = setTimeout(() => {
     detailEl.hidden = true;
     openIndex = -1;
     if (lastFocus && document.contains(lastFocus)) {
-      lastFocus.focus({ preventScroll: true });
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
     }
   }, 230);
 }
@@ -615,6 +742,8 @@ function closeDetail() {
 function renderDetail() {
   const a = viewList[openIndex];
   if (!a) return;
+  stopSpeech();
+
   const t = T();
   const other = otherLang();
   const group = GROUP_BY_ID[a.group];
@@ -624,12 +753,28 @@ function renderDetail() {
   dNameText.textContent = main;
   dEn.textContent = '(' + sub + ')';
 
-  // panduan cara baca untuk nama dari bahasa satunya (teks, bukan audio)
+  const mainLabel = t.listen(main, lang);
+  dSayMain.setAttribute('aria-label', mainLabel);
+  dSayMain.title = mainLabel;
+
+  // panduan cara baca untuk nama dari bahasa satunya, plus tombol speaker
   const guide = a.pron[other];
   dPron.innerHTML = `<span class="pron-ico" aria-hidden="true">💬</span> ` +
-    `<span class="pron-lead">${t.pronLead}</span> ` +
-    `<span class="pron-word">${sub}</span>: ` +
-    `<strong class="pron-guide">${guide}</strong>`;
+    `<span class="pron-lead"></span> ` +
+    `<span class="pron-word"></span><span class="pron-sep"></span> ` +
+    `<strong class="pron-guide"></strong>` +
+    `<button class="say say-sm" type="button">${SAY_SVG}</button>`;
+  dPron.querySelector('.pron-lead').textContent = t.pronLead;
+  dPron.querySelector('.pron-word').textContent = sub;
+  dPron.querySelector('.pron-sep').textContent = ':';
+  dPron.querySelector('.pron-guide').textContent = guide;
+
+  const otherBtn = dPron.querySelector('.say');
+  if (otherBtn) {
+    const otherLabel = t.listen(sub, other);
+    otherBtn.setAttribute('aria-label', otherLabel);
+    otherBtn.title = otherLabel;
+  }
 
   dFact.textContent = a.fact[lang];
 
@@ -638,11 +783,24 @@ function renderDetail() {
     <span class="chip"><span class="chip-icon" aria-hidden="true">${icon}</span>${text}</span>`).join('');
 
   dImg.alt = t.photoAlt(main);
+  dImg.fetchPriority = 'high';
   dImg.src = PHOTO(a);
   dPhoto.setAttribute('aria-label', t.photoAria(main));
   dImg.classList.remove('swap');
   void dImg.offsetWidth;
   dImg.classList.add('swap');
+
+  // muat dulu foto sebelum/sesudahnya supaya panah terasa instan
+  if (viewList.length > 1) {
+    for (const dir of [1, -1]) {
+      const neighbour = viewList[(openIndex + dir + viewList.length) % viewList.length];
+      if (neighbour && neighbour !== a) {
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = PHOTO(neighbour);
+      }
+    }
+  }
 
   burstEl.textContent = '';
   dCount.textContent = (openIndex + 1) + ' / ' + viewList.length;
@@ -655,13 +813,44 @@ function step(dir) {
   renderDetail();
 }
 
-dClose.addEventListener('click', closeDetail);
-dPrev.addEventListener('click', () => step(-1));
-dNext.addEventListener('click', () => step(1));
+// Speaker di samping nama utama: ucapkan nama dalam bahasa yang sedang aktif.
+dSayMain.addEventListener('click', () => {
+  const a = viewList[openIndex];
+  if (!a) return;
+  speakName(a.name[lang], lang, dSayMain);
+});
+
+// Speaker di baris cara baca: ucapkan nama dari bahasa satunya.
+// Tombol dibuat ulang tiap render, jadi pakai event delegation.
+dPron.addEventListener('click', (e) => {
+  const btn = e.target.closest('.say');
+  if (!btn) return;
+  const a = viewList[openIndex];
+  if (!a) return;
+  const other = otherLang();
+  speakName(a.name[other], other, btn);
+});
+
+dClose.addEventListener('click', () => {
+  if (ghostClick()) return;
+  closeDetail();
+});
+dPrev.addEventListener('click', () => {
+  if (ghostClick()) return;
+  step(-1);
+});
+dNext.addEventListener('click', () => {
+  if (ghostClick()) return;
+  step(1);
+});
 
 // ketuk latar = tutup
 detailEl.addEventListener('click', (e) => {
-  if (e.target === detailEl) closeDetail();
+  if (e.target !== detailEl) return;
+  // Safari iOS kadang mengirim klik susulan di titik ketukan kartu;
+  // jangan sampai popup langsung tertutup sesudah dibuka.
+  if (ghostClick()) return;
+  closeDetail();
 });
 
 /* ---------------------------------------------------------- */
@@ -693,6 +882,12 @@ sheetEl.addEventListener('pointerup', (e) => {
 });
 
 sheetEl.addEventListener('pointercancel', () => { swipe = null; });
+
+// Saat popup terbuka, jangan biarkan halaman di belakang ikut tergulir
+// ketika latar (bukan kartu) disentuh/digeser di iOS.
+detailEl.addEventListener('touchmove', (e) => {
+  if (!e.target.closest('.sheet')) e.preventDefault();
+}, { passive: false });
 
 window.addEventListener('keydown', (e) => {
   if (detailEl.hidden) return;
@@ -739,6 +934,8 @@ dPhoto.addEventListener('click', (e) => {
     suppressPhotoClick = false;
     return;
   }
+  // hindari kejutan yang terpicu oleh klik "hantu" tepat setelah popup terbuka
+  if (ghostClick()) return;
 
   dImg.classList.remove('pop');
   void dImg.offsetWidth;
