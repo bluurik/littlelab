@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#05081a" />
   <meta name="description" content="Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta." />
   <title>Little Lab · sains kecil untuk anak</title>
+  <link rel="canonical" href="https://bluurik.github.io/littlelab/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Little Lab · sains kecil untuk anak" />
+  <meta property="og:description" content="Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta." />
+  <meta property="og:url" content="https://bluurik.github.io/littlelab/" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
     (function () {
@@ -28,6 +36,7 @@
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
 
   <div class="hud">
     <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
@@ -46,79 +55,291 @@
   </div>
 
   <header class="hero">
-    <div class="mark" aria-hidden="true">
-      <svg class="logo" viewBox="0 0 48 48" width="44" height="44" fill="none">
-        <defs>
-          <linearGradient id="ll-liquid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#9bf3cb" />
-            <stop offset="1" stop-color="#2fbf86" />
-          </linearGradient>
-          <clipPath id="ll-flask-clip">
-            <path d="M20 7h8v9l9.5 22.5a4.5 4.5 0 0 1-4.3 5.5H14.8a4.5 4.5 0 0 1-4.3-5.5L20 16V7Z" />
-          </clipPath>
-        </defs>
-        <path d="M20 7h8v9l9.5 22.5a4.5 4.5 0 0 1-4.3 5.5H14.8a4.5 4.5 0 0 1-4.3-5.5L20 16V7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,255,255,.08)" />
-        <rect x="7" y="30" width="34" height="15" fill="url(#ll-liquid)" clip-path="url(#ll-flask-clip)" />
-        <rect x="18.6" y="3.6" width="10.8" height="4.6" rx="2.3" fill="currentColor" opacity=".62" />
-        <circle cx="22" cy="35.5" r="1.5" fill="#ffffff" opacity=".55" />
-        <circle cx="27" cy="38" r="1" fill="#ffffff" opacity=".45" />
-        <circle cx="39" cy="12" r="2" fill="#ffd479" />
-        <circle cx="8.5" cy="29" r="1.5" fill="#8ef0c3" />
-      </svg>
-    </div>
-    <h1>Little Lab</h1>
-    <p class="tagline" data-i18n="tagline">Laboratorium kecil untuk rasa ingin tahu yang besar.</p>
-    <p class="meta" data-i18n="meta">Simulasi sains sederhana untuk balita · jalan tanpa internet</p>
-  </header>
-
-  <main class="grid" id="apps" aria-label="Daftar aplikasi" data-i18n-aria="appsLabel">
-    <a class="app" href="solar/index.html">
-      <div class="thumb photo">
-        <img src="solar/img/sun.jpg" alt="Matahari" data-i18n-alt="solarAlt" />
-      </div>
-      <div class="txt">
-        <h2><span data-i18n="solarTitle">Tata Surya</span> <small data-i18n="solarSmall">Solar System</small></h2>
-        <p data-i18n="solarDesc">Ketuk planet, lihat foto aslinya, dan dengar namanya. Bisa diputar dan di-zoom.</p>
-      </div>
-      <span class="go" data-i18n="open">Buka →</span>
-    </a>
-
-    <a class="app" href="hewan/index.html">
-      <div class="thumb photo">
-        <img src="hewan/img/singa.jpg" alt="Singa" data-i18n-alt="hewanAlt" />
-      </div>
-      <div class="txt">
-        <h2><span data-i18n="hewanTitle">Mengenal Hewan</span> <small data-i18n="hewanSmall">Animals</small></h2>
-        <p data-i18n="hewanDesc">Ketuk hewan untuk melihat foto aslinya, nama Indonesia–Inggris, dan fakta singkat.</p>
-      </div>
-      <span class="go" data-i18n="open">Buka →</span>
-    </a>
-
-    <article class="app soon" aria-disabled="true">
-      <div class="thumb moon">
-        <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+    <div class="hero-copy">
+      <div class="mark" aria-hidden="true">
+        <svg class="logo" viewBox="0 0 48 48" width="44" height="44" fill="none">
           <defs>
-            <mask id="ll-moon-cut">
-              <rect width="64" height="64" fill="#fff" />
-              <circle cx="43" cy="23" r="17" fill="#000" />
-            </mask>
+            <linearGradient id="ll-liquid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9bf3cb" />
+              <stop offset="1" stop-color="#2fbf86" />
+            </linearGradient>
+            <clipPath id="ll-flask-clip">
+              <path d="M20 7h8v9l9.5 22.5a4.5 4.5 0 0 1-4.3 5.5H14.8a4.5 4.5 0 0 1-4.3-5.5L20 16V7Z" />
+            </clipPath>
           </defs>
-          <circle cx="32" cy="32" r="21" fill="#ffd479" mask="url(#ll-moon-cut)" />
-          <circle cx="19" cy="17" r="1.6" fill="#ffd479" opacity=".85" />
-          <circle cx="48" cy="47" r="1.2" fill="#ffd479" opacity=".7" />
+          <path d="M20 7h8v9l9.5 22.5a4.5 4.5 0 0 1-4.3 5.5H14.8a4.5 4.5 0 0 1-4.3-5.5L20 16V7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,255,255,.08)" />
+          <rect x="7" y="30" width="34" height="15" fill="url(#ll-liquid)" clip-path="url(#ll-flask-clip)" />
+          <rect x="18.6" y="3.6" width="10.8" height="4.6" rx="2.3" fill="currentColor" opacity=".62" />
+          <circle cx="22" cy="35.5" r="1.5" fill="#ffffff" opacity=".55" />
+          <circle cx="27" cy="38" r="1" fill="#ffffff" opacity=".45" />
+          <circle cx="39" cy="12" r="2" fill="#ffd479" />
+          <circle cx="8.5" cy="29" r="1.5" fill="#8ef0c3" />
         </svg>
       </div>
-      <div class="txt">
-        <h2><span data-i18n="moonTitle">Fase Bulan</span> <small data-i18n="moonSmall">Moon Phases</small></h2>
-        <p data-i18n="moonDesc">Lihat Bulan berubah bentuk dari malam ke malam.</p>
+      <p class="eyebrow" data-i18n="eyebrow">Rumah kecil untuk rasa ingin tahu</p>
+      <h1>Little Lab</h1>
+      <p class="tagline" data-i18n="tagline">Laboratorium kecil untuk rasa ingin tahu yang besar.</p>
+      <p class="meta" data-i18n="meta">Simulasi sains sederhana untuk balita</p>
+      <div class="hero-tags" aria-label="Keunggulan Little Lab" data-i18n-aria="tagsLabel">
+        <span class="tag"><span class="tag-dot dot-gold" aria-hidden="true"></span><span data-i18n="tagOffline">Tanpa akun</span></span>
+        <span class="tag"><span class="tag-dot dot-mint" aria-hidden="true"></span><span data-i18n="tagNoAds">Tanpa iklan</span></span>
+        <span class="tag"><span class="tag-dot dot-blue" aria-hidden="true"></span><span data-i18n="tagFree">Gratis dimainkan</span></span>
       </div>
-      <span class="badge" data-i18n="soon">Segera</span>
-    </article>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 380" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hero-sun-g" cx="38%" cy="34%" r="80%">
+            <stop offset="0%" stop-color="#ffe9a3"/>
+            <stop offset="55%" stop-color="#ffc94f"/>
+            <stop offset="100%" stop-color="#ff9f43"/>
+          </radialGradient>
+          <radialGradient id="hero-earth-g" cx="36%" cy="32%" r="82%">
+            <stop offset="0%" stop-color="#8ed1ff"/>
+            <stop offset="60%" stop-color="#4aa3ff"/>
+            <stop offset="100%" stop-color="#2b6fe0"/>
+          </radialGradient>
+          <radialGradient id="hero-planet-g" cx="36%" cy="32%" r="82%">
+            <stop offset="0%" stop-color="#f3b8ff"/>
+            <stop offset="60%" stop-color="#c084fc"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </radialGradient>
+          <clipPath id="hero-earth-clip"><circle cx="302" cy="104" r="52"/></clipPath>
+        </defs>
+
+        <!-- orbit -->
+        <ellipse cx="200" cy="192" rx="182" ry="150" fill="none" stroke="#8ed1ff" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".55" transform="rotate(-13 200 192)"/>
+        <ellipse cx="200" cy="192" rx="140" ry="112" fill="none" stroke="#ffc94f" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".5" transform="rotate(17 200 192)"/>
+
+        <!-- bintang -->
+        <g fill="#ffd479">
+          <path d="M52 58l3.2 8.4L64 70l-8.8 3.6L52 82l-3.2-8.4L40 70l8.8-3.6Z"/>
+          <path d="M352 208l2.6 6.8 7 2.7-7 2.7-2.6 6.8-2.6-6.8-7-2.7 7-2.7Z"/>
+          <path d="M112 322l2.4 6.2 6.4 2.5-6.4 2.5-2.4 6.2-2.4-6.2-6.4-2.5 6.4-2.5Z"/>
+          <circle cx="92" cy="132" r="4" opacity=".8"/>
+          <circle cx="330" cy="36" r="4.5" opacity=".8"/>
+          <circle cx="368" cy="140" r="3.4" opacity=".7"/>
+          <circle cx="36" cy="238" r="4" opacity=".7"/>
+          <circle cx="214" cy="42" r="3.6" opacity=".8"/>
+        </g>
+        <g fill="#8ef0c3">
+          <circle cx="150" cy="66" r="3.4" opacity=".85"/>
+          <circle cx="262" cy="330" r="4" opacity=".8"/>
+          <circle cx="58" cy="172" r="3" opacity=".8"/>
+        </g>
+
+        <!-- bulan sabit -->
+        <g transform="rotate(-14 84 104)">
+          <path d="M104 66a42 42 0 1 0 26 62A50 50 0 0 1 104 66Z" fill="#ffe3a3"/>
+          <circle cx="72" cy="102" r="4" fill="#5b4a1f"/>
+          <path d="M60 116q7 6 14 1" fill="none" stroke="#5b4a1f" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="58" cy="110" r="5.5" fill="#ffb3a0" opacity=".85"/>
+        </g>
+
+        <!-- matahari -->
+        <g stroke="#ff9f43" stroke-width="13" stroke-linecap="round">
+          <path d="M176 62v-26"/>
+          <path d="M176 322v26"/>
+          <path d="M46 192H20"/>
+          <path d="M306 192h26"/>
+          <path d="M268 100l18-18"/>
+          <path d="M84 284l-18 18"/>
+          <path d="M268 284l18 18"/>
+        </g>
+        <circle cx="176" cy="192" r="104" fill="url(#hero-sun-g)"/>
+        <circle cx="176" cy="192" r="104" fill="none" stroke="#f59e0b" stroke-width="4" opacity=".55"/>
+        <circle cx="140" cy="180" r="9" fill="#5b3a00"/>
+        <circle cx="212" cy="180" r="9" fill="#5b3a00"/>
+        <circle cx="143.5" cy="176.5" r="3" fill="#fff"/>
+        <circle cx="215.5" cy="176.5" r="3" fill="#fff"/>
+        <path d="M146 210q30 28 60 0" fill="none" stroke="#5b3a00" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="116" cy="208" r="13" fill="#ff9d76" opacity=".75"/>
+        <circle cx="236" cy="208" r="13" fill="#ff9d76" opacity=".75"/>
+
+        <!-- bumi -->
+        <circle cx="302" cy="104" r="52" fill="url(#hero-earth-g)"/>
+        <g clip-path="url(#hero-earth-clip)" fill="#54d68a">
+          <path d="M262 74q22-16 40-4 4 16-14 22-24 6-30-6-2-8 4-12Z"/>
+          <path d="M318 112q20-4 28 10-2 18-20 20-16-4-16-18 0-10 8-12Z"/>
+          <path d="M268 126q14-6 22 4 0 14-14 16-12-2-12-12 0-6 4-8Z"/>
+        </g>
+        <circle cx="302" cy="104" r="52" fill="none" stroke="#2b6fe0" stroke-width="3.5" opacity=".6"/>
+        <circle cx="286" cy="100" r="5" fill="#12325e"/>
+        <circle cx="318" cy="100" r="5" fill="#12325e"/>
+        <circle cx="288" cy="98" r="1.7" fill="#fff"/>
+        <circle cx="320" cy="98" r="1.7" fill="#fff"/>
+        <path d="M290 116q12 11 24 0" fill="none" stroke="#12325e" stroke-width="4.4" stroke-linecap="round"/>
+        <circle cx="272" cy="114" r="7" fill="#ffb3a0" opacity=".8"/>
+        <circle cx="332" cy="114" r="7" fill="#ffb3a0" opacity=".8"/>
+
+        <!-- planet bercincin -->
+        <g transform="rotate(-16 316 292)">
+          <ellipse cx="316" cy="292" rx="62" ry="17" fill="none" stroke="#ffb020" stroke-width="9"/>
+          <circle cx="316" cy="292" r="36" fill="url(#hero-planet-g)"/>
+          <path d="M284 278q32-12 64 0" fill="none" stroke="#e9d5ff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+          <path d="M286 306q30 10 60 0" fill="none" stroke="#7c3aed" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+          <path d="M254 292a62 17 0 0 0 124 0" fill="none" stroke="#ffc94f" stroke-width="9"/>
+          <circle cx="303" cy="290" r="4.2" fill="#3b1d6e"/>
+          <circle cx="329" cy="290" r="4.2" fill="#3b1d6e"/>
+          <path d="M306 302q10 9 20 0" fill="none" stroke="#3b1d6e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- jejak kaki hewan -->
+        <g fill="#ff9d76" transform="rotate(-12 78 292)">
+          <ellipse cx="78" cy="302" rx="17" ry="14"/>
+          <ellipse cx="54" cy="282" rx="8" ry="11" transform="rotate(-18 54 282)"/>
+          <ellipse cx="70" cy="272" rx="8.5" ry="12" transform="rotate(-6 70 272)"/>
+          <ellipse cx="88" cy="272" rx="8.5" ry="12" transform="rotate(6 88 272)"/>
+          <ellipse cx="103" cy="282" rx="8" ry="11" transform="rotate(18 103 282)"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker" data-i18n="exploreKicker">Pilih petualangan</p>
+        <h2 data-i18n="exploreTitle">Ayo jelajahi</h2>
+      </div>
+      <p data-i18n="exploreDesc">Satu ketukan, satu pertanyaan baru. Semua bisa dimainkan bersama.</p>
+    </div>
+
+    <section class="grid" id="apps" aria-label="Daftar aplikasi" data-i18n-aria="appsLabel">
+      <a class="app solar" href="solar/index.html">
+        <div class="thumb photo">
+          <img src="solar/img/sun.jpg" alt="Matahari" data-i18n-alt="solarAlt" />
+        </div>
+        <div class="txt">
+          <h2><span data-i18n="solarTitle">Tata Surya</span> <small data-i18n="solarSmall">Solar System</small></h2>
+          <p data-i18n="solarDesc">Ketuk planet, lihat foto aslinya, dan dengar namanya. Bisa diputar dan di-zoom.</p>
+        </div>
+        <div class="app-foot">
+          <span class="app-meta" data-i18n="solarMeta">Foto asli · suara ID/EN</span>
+          <span class="go" data-i18n="open">Buka →</span>
+        </div>
+      </a>
+
+      <a class="app hewan" href="hewan/index.html">
+        <div class="thumb photo">
+          <img src="hewan/img/singa.jpg" alt="Singa" data-i18n-alt="hewanAlt" />
+        </div>
+        <div class="txt">
+          <h2><span data-i18n="hewanTitle">Mengenal Hewan</span> <small data-i18n="hewanSmall">Animals</small></h2>
+          <p data-i18n="hewanDesc">Ketuk hewan untuk melihat foto aslinya, nama Indonesia–Inggris, dan fakta singkat.</p>
+        </div>
+        <div class="app-foot">
+          <span class="app-meta" data-i18n="hewanMeta">Foto asli · fakta singkat</span>
+          <span class="go" data-i18n="open">Buka →</span>
+        </div>
+      </a>
+
+      <article class="app soon moon" aria-disabled="true">
+        <span class="badge" data-i18n="soon">Segera</span>
+        <div class="thumb moon">
+          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <defs>
+              <mask id="ll-moon-cut">
+                <rect width="64" height="64" fill="#fff" />
+                <circle cx="43" cy="23" r="17" fill="#000" />
+              </mask>
+            </defs>
+            <circle cx="32" cy="32" r="21" fill="#ffd479" mask="url(#ll-moon-cut)" />
+            <circle cx="19" cy="17" r="1.6" fill="#ffd479" opacity=".85" />
+            <circle cx="48" cy="47" r="1.2" fill="#ffd479" opacity=".7" />
+          </svg>
+        </div>
+        <div class="txt">
+          <h2><span data-i18n="moonTitle">Fase Bulan</span> <small data-i18n="moonSmall">Moon Phases</small></h2>
+          <p data-i18n="moonDesc">Lihat Bulan berubah bentuk dari malam ke malam.</p>
+        </div>
+        <div class="app-foot">
+          <span class="app-meta" data-i18n="moonMeta">Sedang disiapkan</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="wonder" aria-labelledby="wonderTitle">
+      <span class="wonder-badge" aria-hidden="true">?</span>
+      <div class="wonder-copy">
+        <p class="wonder-kicker" id="wonderTitle" data-i18n="wonderKicker">Pertanyaan kecil hari ini</p>
+        <p class="wonder-q" id="wonderQ" aria-live="polite">Kenapa langit berwarna biru?</p>
+      </div>
+      <button class="wonder-btn" id="btnWonder" type="button" aria-label="Ganti pertanyaan">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+          <path d="M20 4v7h-7" />
+        </svg>
+        <span data-i18n="wonderNext">Tanya lagi</span>
+      </button>
+    </section>
+
+    <section class="parents" id="for-parents" aria-labelledby="parentsTitle">
+      <div class="parents-head">
+        <p class="section-kicker" data-i18n="parentsKicker">Untuk orang tua</p>
+        <h2 id="parentsTitle" data-i18n="parentsTitle">Tenang, semuanya sudah disiapkan.</h2>
+        <p data-i18n="parentsDesc">Tidak ada akun, iklan, atau skor. Baca panduan singkat, cek privasi, atau dukung Little Lab lewat halaman di bawah.</p>
+      </div>
+      <nav class="parent-links" aria-label="Halaman untuk orang tua" data-i18n-aria="parentsNavLabel">
+        <a class="parent-link" href="panduan.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
+            <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10.5h6" />
+          </svg>
+          <span class="pl-title" data-i18n="guideTitle">Panduan Orang Tua</span>
+          <span class="pl-desc" data-i18n="guideSmall">Cara main & ide bertanya</span>
+        </a>
+        <a class="parent-link" href="ketentuan.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+            <path d="M14 3v5h5M8.5 12h6M8.5 16h6" />
+          </svg>
+          <span class="pl-title" data-i18n="termsTitle">Ketentuan</span>
+          <span class="pl-desc" data-i18n="termsSmall">Aturan pemakaian</span>
+        </a>
+        <a class="parent-link" href="privasi.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 6v5.5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6l-7-3Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span class="pl-title" data-i18n="privacyTitle">Privasi</span>
+          <span class="pl-desc" data-i18n="privacySmall">Aman & tanpa iklan</span>
+        </a>
+        <a class="parent-link" href="donasi.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z" />
+          </svg>
+          <span class="pl-title" data-i18n="donateTitle">Donasi</span>
+          <span class="pl-desc" data-i18n="donateSmall">Dukung Little Lab</span>
+        </a>
+        <a class="parent-link" href="https://www.meiword.id/little" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="13" height="15" rx="2.5" transform="rotate(-6 9.5 13.5)"/>
+            <rect x="8" y="3" width="13" height="15" rx="2.5" transform="rotate(5 14.5 10.5)"/>
+            <path d="m14.5 7.5 1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.1 1.1.4-2.4-1.8-1.7 2.4-.3Z"/>
+          </svg>
+          <span class="pl-title" data-i18n="littleTitle">Meiword Little</span>
+          <span class="pl-desc" data-i18n="littleSmall">Flashcard Inggris usia 3–6 tahun</span>
+        </a>
+        <a class="parent-link" href="https://www.meiword.id/spell" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="13" width="8" height="8" rx="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2"/>
+            <rect x="8" y="3" width="8" height="8" rx="2"/>
+            <path d="M12 6.2v2.6M10.7 7.5h2.6M7 16.2v2.6M17 16.2v2.6"/>
+          </svg>
+          <span class="pl-title" data-i18n="spellTitle">Meiword Spell</span>
+          <span class="pl-desc" data-i18n="spellSmall">Game susun kata bahasa Inggris</span>
+        </a>
+      </nav>
+    </section>
   </main>
 
   <footer class="credit">
     <p class="made"><span data-i18n="madeLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></p>
     <p class="hintline" data-i18n="hintline">Untuk balita yang suka bertanya “kenapa?”</p>
+    <p class="copyright">© 2026 Little Lab</p>
   </footer>
 
   <script src="hub.js"></script>

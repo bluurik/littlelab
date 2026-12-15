@@ -3,7 +3,7 @@
    Foto asli (folder img/), nama Indonesia + Inggris,
    satu fakta singkat, panduan cara baca (teks), dan kelompok.
 
-   - 4 tab kelompok: Rumahan, Liar, Laut, Kecil.
+   - 5 tab: Semua, Rumahan, Liar, Air, Kecil (49 hewan).
    - Ketuk kartu -> foto besar, nama, cara baca, info, fakta.
    - Panah / geser / tombol keyboard untuk pindah hewan.
    - Ketuk foto -> kejutan kecil (bintang & jejak kaki).
@@ -12,7 +12,7 @@
    - Mode Dark / Light dan bahasa Indonesia / English,
      tersimpan di localStorage ('littlelab.theme', 'littlelab.lang').
 
-   Tanpa file audio, tanpa library, jalan offline.
+   Tanpa file audio, tanpa library, tanpa akun.
    ============================================================ */
 'use strict';
 
@@ -28,6 +28,12 @@
 /* ---------------------------------------------------------- */
 const GROUPS = [
   {
+    id: 'semua',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.9" fill="#ffb020"/><ellipse cx="5.2" cy="10.6" rx="2" ry="2.7" fill="#ffcf5c" transform="rotate(-18 5.2 10.6)"/><ellipse cx="9.2" cy="7.4" rx="2.1" ry="2.9" fill="#ffcf5c" transform="rotate(-6 9.2 7.4)"/><ellipse cx="14.8" cy="7.4" rx="2.1" ry="2.9" fill="#ffcf5c" transform="rotate(6 14.8 7.4)"/><ellipse cx="18.8" cy="10.6" rx="2" ry="2.7" fill="#ffcf5c" transform="rotate(18 18.8 10.6)"/></svg>',
+    name: { id: 'Semua', en: 'All' },
+    label: { id: 'Semua hewan', en: 'All animals' },
+  },
+  {
     id: 'rumahan',
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-4.6v-5.6a3.4 3.4 0 0 0-6.8 0V21H4a1 1 0 0 1-1-1V10.6Z" fill="#ffcf5c" stroke="#a85f00" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 3 3 10.6h18L12 3Z" fill="#ff9f43" stroke="#a85f00" stroke-width="1.1" stroke-linejoin="round"/></svg>',
     name: { id: 'Rumahan', en: 'Home' },
@@ -42,8 +48,8 @@ const GROUPS = [
   {
     id: 'laut',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2.2 0 2.2-2 4.4-2S9.6 9 11.8 9 14 7 16.2 7 18.4 9 20.6 9" stroke="#8ed1ff" stroke-width="2.6"/><path d="M3 15c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2" stroke="#4aa3ff" stroke-width="2.6"/></svg>',
-    name: { id: 'Laut', en: 'Ocean' },
-    label: { id: 'Hewan laut', en: 'Ocean animals' },
+    name: { id: 'Air', en: 'Water' },
+    label: { id: 'Hewan air', en: 'Water animals' },
   },
   {
     id: 'kecil',
@@ -89,8 +95,8 @@ const ANIMALS = [
       en: [['🪶', 'Has wings'], ['🥚', 'Lays eggs']],
     },
     fact: {
-      id: 'Ayam berkokok di pagi hari dan bertelur.',
-      en: 'Chickens crow in the morning and lay eggs.',
+      id: 'Ayam betina bertelur. Ayam jantan berkokok di pagi hari.',
+      en: 'Hens lay eggs. Roosters crow in the morning.',
     },
     pron: { en: 'chi-ken', id: 'AH-yahm' },
   },
@@ -118,7 +124,7 @@ const ANIMALS = [
       id: 'Kambing punya tanduk dan suka melompat-lompat.',
       en: 'Goats have horns and love to jump around.',
     },
-    pron: { en: 'gout', id: 'KAHM-bing' },
+    pron: { en: 'goht', id: 'KAHM-bing' },
   },
   {
     id: 'bebek', group: 'rumahan',
@@ -134,17 +140,96 @@ const ANIMALS = [
     pron: { en: 'dak', id: 'BEH-bek' },
   },
 
+  {
+    id: 'kuda', group: 'rumahan',
+    name: { id: 'Kuda', en: 'Horse' },
+    info: {
+      id: [['🏃', 'Lari cepat'], ['🌿', 'Makan rumput']],
+      en: [['🏃', 'Runs fast'], ['🌿', 'Eats grass']],
+    },
+    fact: {
+      id: 'Kuda bisa berlari sangat cepat dan suka makan rumput.',
+      en: 'Horses can run very fast and love to eat grass.',
+    },
+    pron: { en: 'hors', id: 'KOO-dah' },
+  },
+  {
+    id: 'domba', group: 'rumahan',
+    name: { id: 'Domba', en: 'Sheep' },
+    info: {
+      id: [['🧶', 'Bulu wol tebal'], ['🌿', 'Makan rumput']],
+      en: [['🧶', 'Thick wool'], ['🌿', 'Eats grass']],
+    },
+    fact: {
+      id: 'Bulu domba yang tebal disebut wol. Wol bisa dibuat baju hangat.',
+      en: 'A sheep’s thick coat is called wool. Wool can be made into warm clothes.',
+    },
+    pron: { en: 'syip', id: 'DOM-bah' },
+  },
+  {
+    id: 'kelinci', group: 'rumahan',
+    name: { id: 'Kelinci', en: 'Rabbit' },
+    info: {
+      id: [['👂', 'Telinga panjang'], ['🥕', 'Suka wortel']],
+      en: [['👂', 'Long ears'], ['🥕', 'Loves carrots']],
+    },
+    fact: {
+      id: 'Kelinci punya telinga panjang dan suka melompat.',
+      en: 'Rabbits have long ears and love to hop.',
+    },
+    pron: { en: 're-bit', id: 'ke-LIN-chi' },
+  },
+  {
+    id: 'babi', group: 'rumahan',
+    name: { id: 'Babi', en: 'Pig' },
+    info: {
+      id: [['🐽', 'Hidung pesek'], ['💦', 'Suka lumpur']],
+      en: [['🐽', 'Flat nose'], ['💦', 'Loves mud']],
+    },
+    fact: {
+      id: 'Babi suka berguling di lumpur supaya badannya sejuk.',
+      en: 'Pigs love to roll in mud to keep their bodies cool.',
+    },
+    pron: { en: 'pig', id: 'BAH-bee' },
+  },
+  {
+    id: 'kerbau', group: 'rumahan',
+    name: { id: 'Kerbau', en: 'Buffalo' },
+    info: {
+      id: [['🌀', 'Tanduk melengkung'], ['💧', 'Suka berendam']],
+      en: [['🌀', 'Curved horns'], ['💧', 'Loves soaking']],
+    },
+    fact: {
+      id: 'Kerbau suka berendam di air supaya tidak kepanasan.',
+      en: 'Buffaloes love to soak in water so they do not get too hot.',
+    },
+    pron: { en: 'ba-fe-lo', id: 'ker-BAU' },
+  },
+  {
+    id: 'merpati', group: 'rumahan',
+    name: { id: 'Merpati', en: 'Pigeon' },
+    info: {
+      id: [['🪶', 'Punya sayap'], ['🏠', 'Ingat jalan pulang']],
+      en: [['🪶', 'Has wings'], ['🏠', 'Finds its way home']],
+    },
+    fact: {
+      id: 'Merpati bisa terbang jauh dan ingat jalan pulang ke rumahnya.',
+      en: 'Pigeons can fly far away and still find their way home.',
+    },
+    pron: { en: 'pi-jen', id: 'mer-PAH-tee' },
+  },
+
   /* --- hewan liar --- */
   {
     id: 'singa', group: 'liar',
     name: { id: 'Singa', en: 'Lion' },
     info: {
-      id: [['👑', 'Raja hutan'], ['📣', 'Mengaum keras']],
-      en: [['👑', 'King of the jungle'], ['📣', 'Roars loudly']],
+      id: [['🌾', 'Hidup di savana'], ['📣', 'Mengaum keras']],
+      en: [['🌾', 'Lives on the savanna'], ['📣', 'Roars loudly']],
     },
     fact: {
-      id: 'Singa adalah raja hutan. Suaranya mengaum keras!',
-      en: 'The lion is the king of the jungle. Its roar is loud!',
+      id: 'Singa hidup di padang rumput. Suaranya mengaum keras!',
+      en: 'Lions live on grasslands. Their roar is loud!',
     },
     pron: { en: 'lai-en', id: 'SING-ah' },
   },
@@ -214,30 +299,109 @@ const ANIMALS = [
     pron: { en: 'zi-bra', id: 'ZEH-brah' },
   },
 
-  /* --- hewan laut --- */
+  {
+    id: 'orangutan', group: 'liar',
+    name: { id: 'Orangutan', en: 'Orangutan' },
+    info: {
+      id: [['🦧', 'Lengan panjang'], ['🌳', 'Tinggal di pohon']],
+      en: [['🦧', 'Long arms'], ['🌳', 'Lives in trees']],
+    },
+    fact: {
+      id: 'Orangutan tinggal di pohon hutan dan suka makan buah.',
+      en: 'Orangutans live in forest trees and love to eat fruit.',
+    },
+    pron: { en: 'o-rang-oo-tan', id: 'o-rahng-OO-tahn' },
+  },
+  {
+    id: 'beruang', group: 'liar',
+    name: { id: 'Beruang', en: 'Bear' },
+    info: {
+      id: [['🐻', 'Badan besar'], ['🍯', 'Suka madu']],
+      en: [['🐻', 'Big body'], ['🍯', 'Loves honey']],
+    },
+    fact: {
+      id: 'Beruang cokelat suka makan ikan, buah, dan madu.',
+      en: 'Brown bears love to eat fish, berries, and honey.',
+    },
+    pron: { en: 'ber', id: 'be-ROO-ahng' },
+  },
+  {
+    id: 'rusa', group: 'liar',
+    name: { id: 'Rusa', en: 'Deer' },
+    info: {
+      id: [['🦌', 'Tanduk bercabang'], ['🏃', 'Lari cepat']],
+      en: [['🦌', 'Branching antlers'], ['🏃', 'Runs fast']],
+    },
+    fact: {
+      id: 'Rusa jantan punya tanduk besar yang bercabang seperti ranting.',
+      en: 'Male deer have big antlers that branch like twigs.',
+    },
+    pron: { en: 'dir', id: 'ROO-sah' },
+  },
+  {
+    id: 'kanguru', group: 'liar',
+    name: { id: 'Kanguru', en: 'Kangaroo' },
+    info: {
+      id: [['🦘', 'Melompat jauh'], ['👶', 'Punya kantong']],
+      en: [['🦘', 'Hops far'], ['👶', 'Has a pouch']],
+    },
+    fact: {
+      id: 'Bayi kanguru tinggal di kantong ibunya sampai cukup besar.',
+      en: 'A baby kangaroo lives in its mother’s pouch until it is big enough.',
+    },
+    pron: { en: 'keng-ge-roo', id: 'kahng-GOO-roo' },
+  },
+  {
+    id: 'panda', group: 'liar',
+    name: { id: 'Panda', en: 'Panda' },
+    info: {
+      id: [['🎋', 'Makan bambu'], ['⚫', 'Hitam dan putih']],
+      en: [['🎋', 'Eats bamboo'], ['⚫', 'Black and white']],
+    },
+    fact: {
+      id: 'Panda suka makan bambu hampir sepanjang hari.',
+      en: 'Pandas love to eat bamboo for most of the day.',
+    },
+    pron: { en: 'pen-da', id: 'PAHN-dah' },
+  },
+  {
+    id: 'serigala', group: 'liar',
+    name: { id: 'Serigala', en: 'Wolf' },
+    info: {
+      id: [['🐺', 'Hidup berkelompok'], ['🌙', 'Melolong']],
+      en: [['🐺', 'Lives in a pack'], ['🌙', 'Howls']],
+    },
+    fact: {
+      id: 'Serigala hidup berkelompok dan melolong untuk memanggil temannya.',
+      en: 'Wolves live in packs and howl to call their friends.',
+    },
+    pron: { en: 'wulf', id: 'se-ree-GAH-lah' },
+  },
+
+  /* --- hewan air --- */
   {
     id: 'ikan', group: 'laut',
-    name: { id: 'Ikan', en: 'Fish' },
+    name: { id: 'Ikan Mas', en: 'Goldfish' },
     info: {
       id: [['💧', 'Hidup di air'], ['🫧', 'Bernapas dengan insang']],
       en: [['💧', 'Lives in water'], ['🫧', 'Breathes with gills']],
     },
     fact: {
-      id: 'Ikan berenang di air dan bernapas dengan insang.',
-      en: 'Fish swim in the water and breathe with their gills.',
+      id: 'Ikan mas berenang di air dan bernapas dengan insang.',
+      en: 'Goldfish swim in the water and breathe with their gills.',
     },
-    pron: { en: 'fis', id: 'EE-kahn' },
+    pron: { en: 'gould-fis', id: 'EE-kahn mahs' },
   },
   {
     id: 'paus', group: 'laut',
     name: { id: 'Paus', en: 'Whale' },
     info: {
-      id: [['🌊', 'Hidup di laut'], ['🐋', 'Paling besar di laut']],
-      en: [['🌊', 'Lives in the ocean'], ['🐋', 'Biggest in the ocean']],
+      id: [['🌊', 'Hidup di laut'], ['💨', 'Bernapas udara']],
+      en: [['🌊', 'Lives in the ocean'], ['💨', 'Breathes air']],
     },
     fact: {
-      id: 'Paus adalah hewan paling besar di laut.',
-      en: 'Whales are the biggest animals in the ocean.',
+      id: 'Paus hewan paling besar di laut, tapi ia bukan ikan. Paus bernapas udara.',
+      en: 'Whales are the biggest animals in the ocean, but they are not fish. They breathe air.',
     },
     pron: { en: 'weil', id: 'PAH-oos' },
   },
@@ -245,12 +409,12 @@ const ANIMALS = [
     id: 'lumba-lumba', group: 'laut',
     name: { id: 'Lumba-lumba', en: 'Dolphin' },
     info: {
-      id: [['🌊', 'Hidup di laut'], ['🤸', 'Suka melompat']],
-      en: [['🌊', 'Lives in the ocean'], ['🤸', 'Loves to leap']],
+      id: [['💨', 'Bernapas udara'], ['🤸', 'Suka melompat']],
+      en: [['💨', 'Breathes air'], ['🤸', 'Loves to leap']],
     },
     fact: {
-      id: 'Lumba-lumba suka melompat di atas ombak dan sangat pintar.',
-      en: 'Dolphins love to jump over waves and are very smart.',
+      id: 'Lumba-lumba juga bukan ikan. Ia bernapas udara dan suka melompat di atas ombak.',
+      en: 'Dolphins are not fish either. They breathe air and love to jump over waves.',
     },
     pron: { en: 'dol-fin', id: 'LOOM-bah LOOM-bah' },
   },
@@ -281,17 +445,96 @@ const ANIMALS = [
     pron: { en: 'kreb', id: 'keh-PEE-ting' },
   },
   {
-    id: 'kura-kura', group: 'laut',
-    name: { id: 'Kura-kura', en: 'Turtle' },
+    id: 'penyu', group: 'laut',
+    name: { id: 'Penyu', en: 'Sea Turtle' },
     info: {
-      id: [['🐢', 'Rumah di punggung'], ['🏊', 'Pintar berenang']],
-      en: [['🐢', 'Home on its back'], ['🏊', 'Great swimmer']],
+      id: [['🐢', 'Punya sirip'], ['🏊', 'Pintar berenang']],
+      en: [['🐢', 'Has flippers'], ['🏊', 'Great swimmer']],
     },
     fact: {
-      id: 'Kura-kura membawa rumahnya di punggung. Ia pintar berenang.',
-      en: 'A turtle carries its home on its back. It is a great swimmer.',
+      id: 'Penyu hidup di laut dan berenang memakai siripnya. Ia naik ke pantai untuk bertelur.',
+      en: 'Sea turtles live in the ocean and swim with their flippers. They come ashore to lay eggs.',
     },
-    pron: { en: 'ter-tel', id: 'KOO-rah KOO-rah' },
+    pron: { en: 'si ter-tel', id: 'pe-NYOO' },
+  },
+
+  {
+    id: 'hiu', group: 'laut',
+    name: { id: 'Hiu', en: 'Shark' },
+    info: {
+      id: [['🦈', 'Gigi tajam'], ['🏊', 'Berenang cepat']],
+      en: [['🦈', 'Sharp teeth'], ['🏊', 'Swims fast']],
+    },
+    fact: {
+      id: 'Hiu adalah ikan dengan banyak gigi tajam dan hidup di laut.',
+      en: 'Sharks are fish with many sharp teeth and live in the sea.',
+    },
+    pron: { en: 'syark', id: 'HEE-oo' },
+  },
+  {
+    id: 'bintang-laut', group: 'laut',
+    name: { id: 'Bintang Laut', en: 'Starfish' },
+    info: {
+      id: [['⭐', 'Lima lengan'], ['🌊', 'Hidup di laut']],
+      en: [['⭐', 'Five arms'], ['🌊', 'Lives in the sea']],
+    },
+    fact: {
+      id: 'Bintang laut punya lima lengan dan berjalan pelan di dasar laut.',
+      en: 'Starfish have five arms and walk slowly on the sea floor.',
+    },
+    pron: { en: 'star-fis', id: 'bin-TAHNG LAH-oot' },
+  },
+  {
+    id: 'ubur-ubur', group: 'laut',
+    name: { id: 'Ubur-ubur', en: 'Jellyfish' },
+    info: {
+      id: [['🪼', 'Badan bening'], ['🦴', 'Tidak bertulang']],
+      en: [['🪼', 'See-through body'], ['🦴', 'No bones']],
+    },
+    fact: {
+      id: 'Badan ubur-ubur lunak dan bening seperti jeli. Ia tidak punya tulang.',
+      en: 'A jellyfish has a soft, see-through body like jelly. It has no bones.',
+    },
+    pron: { en: 'je-li-fis', id: 'OO-boor OO-boor' },
+  },
+  {
+    id: 'kuda-laut', group: 'laut',
+    name: { id: 'Kuda Laut', en: 'Seahorse' },
+    info: {
+      id: [['🐴', 'Mirip kuda kecil'], ['🌀', 'Ekor melilit']],
+      en: [['🐴', 'Like a tiny horse'], ['🌀', 'Curling tail']],
+    },
+    fact: {
+      id: 'Kuda laut berenang tegak dan ekornya bisa melilit rumput laut.',
+      en: 'Seahorses swim upright and can curl their tails around seaweed.',
+    },
+    pron: { en: 'si-hors', id: 'KOO-dah LAH-oot' },
+  },
+  {
+    id: 'penguin', group: 'laut',
+    name: { id: 'Penguin', en: 'Penguin' },
+    info: {
+      id: [['🐧', 'Tidak bisa terbang'], ['🏊', 'Berenang hebat']],
+      en: [['🐧', 'Cannot fly'], ['🏊', 'Great swimmer']],
+    },
+    fact: {
+      id: 'Penguin adalah burung yang tidak bisa terbang, tapi berenang sangat hebat.',
+      en: 'Penguins are birds that cannot fly, but they swim very well.',
+    },
+    pron: { en: 'peng-gwin', id: 'peng-GOO-een' },
+  },
+  {
+    id: 'buaya', group: 'laut',
+    name: { id: 'Buaya', en: 'Crocodile' },
+    info: {
+      id: [['🐊', 'Gigi tajam'], ['💧', 'Air dan darat']],
+      en: [['🐊', 'Sharp teeth'], ['💧', 'Water and land']],
+    },
+    fact: {
+      id: 'Buaya bisa berenang di air dan berjalan di darat. Giginya banyak dan tajam.',
+      en: 'Crocodiles can swim in water and walk on land. They have many sharp teeth.',
+    },
+    pron: { en: 'kro-ko-dail', id: 'boo-AH-yah' },
   },
 
   /* --- hewan kecil --- */
@@ -345,18 +588,18 @@ const ANIMALS = [
       id: 'Semut itu kecil, tetapi sangat kuat dan suka bekerja sama.',
       en: 'Ants are tiny but very strong, and they love working together.',
     },
-    pron: { en: 'en', id: 'suh-MOOT' },
+    pron: { en: 'ent', id: 'suh-MOOT' },
   },
   {
     id: 'tikus', group: 'kecil',
     name: { id: 'Tikus', en: 'Mouse' },
     info: {
-      id: [['👂', 'Telinga besar'], ['🧀', 'Suka keju']],
-      en: [['👂', 'Big ears'], ['🧀', 'Loves cheese']],
+      id: [['👂', 'Telinga besar'], ['🌾', 'Suka biji-bijian']],
+      en: [['👂', 'Big ears'], ['🌾', 'Loves seeds']],
     },
     fact: {
-      id: 'Tikus punya telinga besar, ekor panjang, dan suka keju.',
-      en: 'Mice have big ears, long tails, and love cheese.',
+      id: 'Tikus punya telinga besar, ekor panjang, dan suka biji-bijian.',
+      en: 'Mice have big ears, long tails, and love seeds.',
     },
     pron: { en: 'maus', id: 'TEE-koos' },
   },
@@ -373,6 +616,97 @@ const ANIMALS = [
     },
     pron: { en: 'frog', id: 'KAH-tahk' },
   },
+  {
+    id: 'capung', group: 'kecil',
+    name: { id: 'Capung', en: 'Dragonfly' },
+    info: {
+      id: [['🪽', 'Sayap bening'], ['💨', 'Terbang cepat']],
+      en: [['🪽', 'Clear wings'], ['💨', 'Flies fast']],
+    },
+    fact: {
+      id: 'Capung terbang sangat cepat dengan sayapnya yang bening.',
+      en: 'Dragonflies fly very fast with their clear wings.',
+    },
+    pron: { en: 'dre-gen-flai', id: 'chah-POONG' },
+  },
+  {
+    id: 'belalang', group: 'kecil',
+    name: { id: 'Belalang', en: 'Grasshopper' },
+    info: {
+      id: [['🦵', 'Kaki panjang'], ['🦘', 'Melompat jauh']],
+      en: [['🦵', 'Long legs'], ['🦘', 'Hops far']],
+    },
+    fact: {
+      id: 'Belalang melompat jauh dengan kaki belakangnya yang panjang.',
+      en: 'Grasshoppers hop far with their long back legs.',
+    },
+    pron: { en: 'gras-ho-per', id: 'be-LAH-lahng' },
+  },
+  {
+    id: 'siput', group: 'kecil',
+    name: { id: 'Siput', en: 'Snail' },
+    info: {
+      id: [['🐌', 'Punya cangkang'], ['🐢', 'Berjalan pelan']],
+      en: [['🐌', 'Has a shell'], ['🐢', 'Moves slowly']],
+    },
+    fact: {
+      id: 'Siput membawa cangkangnya ke mana-mana dan berjalan sangat pelan.',
+      en: 'Snails carry their shells everywhere and move very slowly.',
+    },
+    pron: { en: 'sneil', id: 'SEE-poot' },
+  },
+  {
+    id: 'laba-laba', group: 'kecil',
+    name: { id: 'Laba-laba', en: 'Spider' },
+    info: {
+      id: [['🕷️', 'Delapan kaki'], ['🕸️', 'Membuat jaring']],
+      en: [['🕷️', 'Eight legs'], ['🕸️', 'Makes webs']],
+    },
+    fact: {
+      id: 'Laba-laba punya delapan kaki dan membuat jaring untuk menangkap serangga.',
+      en: 'Spiders have eight legs and make webs to catch insects.',
+    },
+    pron: { en: 'spai-der', id: 'LAH-bah LAH-bah' },
+  },
+  {
+    id: 'kunang-kunang', group: 'kecil',
+    name: { id: 'Kunang-kunang', en: 'Firefly' },
+    info: {
+      id: [['✨', 'Bercahaya'], ['🌙', 'Keluar malam hari']],
+      en: [['✨', 'Glows'], ['🌙', 'Out at night']],
+    },
+    fact: {
+      id: 'Kunang-kunang mengeluarkan cahaya kecil di malam hari.',
+      en: 'Fireflies make a tiny light at night.',
+    },
+    pron: { en: 'fai-er-flai', id: 'KOO-nahng KOO-nahng' },
+  },
+  {
+    id: 'ulat', group: 'kecil',
+    name: { id: 'Ulat', en: 'Caterpillar' },
+    info: {
+      id: [['🍃', 'Makan daun'], ['🦋', 'Jadi kupu-kupu']],
+      en: [['🍃', 'Eats leaves'], ['🦋', 'Becomes a butterfly']],
+    },
+    fact: {
+      id: 'Ulat makan banyak daun, lalu berubah menjadi kupu-kupu.',
+      en: 'Caterpillars eat lots of leaves, then turn into butterflies.',
+    },
+    pron: { en: 'ke-ter-pi-ler', id: 'OO-laht' },
+  },
+  {
+    id: 'kura-kura', group: 'kecil',
+    name: { id: 'Kura-kura', en: 'Tortoise' },
+    info: {
+      id: [['🐢', 'Tempurung keras'], ['🌿', 'Tinggal di darat']],
+      en: [['🐢', 'Hard shell'], ['🌿', 'Lives on land']],
+    },
+    fact: {
+      id: 'Kura-kura tinggal di darat dan berjalan pelan. Tempurungnya keras dan kuat.',
+      en: 'Tortoises live on land and walk slowly. Their shells are hard and strong.',
+    },
+    pron: { en: 'tor-tes', id: 'KOO-rah KOO-rah' },
+  },
 ];
 
 const GROUP_BY_ID = {};
@@ -386,7 +720,7 @@ const PHOTO = (animal) => 'img/' + animal.id + '.jpg';
 const TEXT = {
   id: {
     docTitle: 'Mengenal Hewan · Little Lab',
-    metaDesc: 'Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada suara pengucapan Indonesia/English, mode terang/gelap, dan bahasa Indonesia/English. Tanpa iklan, jalan tanpa internet. Dibuat untuk Besta.',
+    metaDesc: 'Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada suara pengucapan Indonesia/English, mode terang/gelap, dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
     brand: 'Mengenal Hewan',
     lead: 'Ketuk hewan untuk melihat lebih dekat.',
     tabsLabel: 'Kelompok hewan',
@@ -406,7 +740,7 @@ const TEXT = {
   },
   en: {
     docTitle: 'Animals · Little Lab',
-    metaDesc: 'Animals — tap an animal photo to see its name, how to say it, a short fact, and its group. Indonesian/English pronunciation audio, light/dark mode, and Indonesian/English available. No ads, works offline. Made for Besta.',
+    metaDesc: 'Animals — tap an animal photo to see its name, how to say it, a short fact, and its group. Indonesian/English pronunciation audio, light/dark mode, and Indonesian/English available. No ads and no account. Made for Besta.',
     brand: 'Animals',
     lead: 'Tap an animal to take a closer look.',
     tabsLabel: 'Animal groups',
@@ -633,6 +967,7 @@ function selectGroup(groupId) {
 }
 
 function animalsOf(groupId) {
+  if (groupId === 'semua') return ANIMALS.slice();
   return ANIMALS.filter((a) => a.group === groupId);
 }
 
@@ -651,7 +986,7 @@ function renderGrid() {
     <button class="animal" type="button" data-index="${i}"
       style="animation-delay:${Math.min(i, 8) * 30}ms" aria-label="${t.cardAria(main, sub)}">
       <span class="photo">
-        <img src="${PHOTO(a)}" alt="${t.photoAlt(main)}" decoding="async" draggable="false" />
+        <img src="${PHOTO(a)}" alt="${t.photoAlt(main)}" loading="lazy" decoding="async" draggable="false" />
       </span>
       <span class="nm">${main}</span>
       <span class="en">${sub}</span>

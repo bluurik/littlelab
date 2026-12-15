@@ -1,0 +1,54 @@
+# AGENTS.md — Little Lab
+
+Instruksi untuk agent AI mana pun yang mengerjakan proyek ini
+(OpenCode/DeepSeek, Muse, dll). Dibaca di awal sesi.
+
+## Proyek
+
+Little Lab — app sains balita statis "dibuat untuk Besta", tanpa
+library/build step/akun/iklan/skor. Hub (`index.html`) + Tata Surya
+(`solar/`) + Mengenal Hewan (`hewan/`) + 4 halaman orang tua
+(`panduan.html`, `ketentuan.html`, `privasi.html`, `donasi.html`).
+Repo publik: github.com/bluurik/littlelab (GPL-3.0), target hosting
+GitHub Pages `bluurik.github.io/littlelab`.
+
+## Koordinasi antar-agent (WAJIB)
+
+1. **Baca `WORKING.md` dulu** sebelum menyentuh file apa pun.
+2. **Klaim file** di tabel "Sedang Berjalan" WORKING.md sebelum mulai.
+   Satu file = satu agent pada satu waktu.
+3. File bersama (README, index.html, app.js) diedit **targeted**
+   (edit bagian yang perlu), jangan overwrite seluruh file dari
+   salinan lama — agent lain mungkin baru saja mengubahnya.
+4. Cek waktu modifikasi file sebelum menulis; kalau baru berubah
+   (< 5 menit), tunggu / baca ulang dulu.
+5. Selesai: pindahkan baris klaim ke "Selesai" di WORKING.md dengan
+   ringkasan perubahan + file yang disentuh.
+6. **Jangan commit/push** kecuali Fahrur bilang eksplisit. Push selalu
+   dari Mac oleh Fahrur.
+7. Jangan kirim data pribadi/anak ke layanan eksternal.
+
+## Konvensi proyek
+
+- Bahasa UI: Indonesia + English (toggle, tersimpan di localStorage
+  `littlelab.lang`; tema `littlelab.theme`). Teks baru wajib dua bahasa.
+- Halaman orang tua: blok `data-lang="id"` / `data-lang="en"`.
+  Hub: kunci i18n di `hub.js`. Hewan: `name/info/fact/pron` per bahasa.
+- Ikon: SVG hand-coded, bukan emoji (emoji hanya di info chip hewan).
+- Foto hewan: `hewan/img/<id>.jpg`, 640×480, lisensi bebas Wikimedia
+  Commons, kredit wajib dicatat di tabel `hewan/README.md`.
+  **Cek visual foto sebelum pasang** — hasil pencarian Commons sering
+  nyasar (hewan salah, benda, gedung). Nama hewan harus sesuai foto:
+  penyu ≠ kura-kura, ikan mas ≠ ikan laut.
+- Fakta anak: akurat dan awet. Hindari mitos (singa raja hutan,
+  tikus suka keju) dan angka yang cepat basi (jumlah bulan planet
+  raksasa). Paus/lumba-lumba/penyu bukan ikan.
+- Donasi memakai QRIS Meiword (`qris-meiword.png`, merchant
+  `meiword_id`) + email `info@meiword.id`. Jangan ganti tanpa
+  instruksi Fahrur.
+- Link eksternal yang disengaja: GitHub repo, Meiword Little
+  (`meiword.id/little`), Meiword Spell (`meiword.id/spell`).
+- OG/canonical mengarah ke `https://bluurik.github.io/littlelab`.
+  Halaman baru wajib ikut pola meta yang sama.
+- Belum ada manifest/service worker (offline = file lokal).
+  Fase Bulan masih kartu "Segera" — jangan bangun tanpa instruksi.

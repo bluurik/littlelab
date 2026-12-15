@@ -2,19 +2,20 @@
 
 App kedua di **[Little Lab](../README.md)** — dibuat untuk **Besta** 💛
 
-24 hewan dalam 4 kelompok. Foto asli, nama Indonesia + Inggris, panduan **cara
+49 hewan dalam 4 kelompok, plus tab **Semua** untuk melihat semuanya. Foto asli, nama Indonesia + Inggris, panduan **cara
 baca**, tombol **speaker** untuk mendengar pengucapan nama dalam bahasa Indonesia
 dan Inggris, dan satu fakta singkat untuk tiap hewan. Ada mode **terang/gelap**
 dan bahasa **Indonesia/English**. Suara memakai voice bawaan perangkat (Web
 Speech API), jadi tidak perlu file audio.
 
-Tanpa iklan, tanpa skor, tanpa "salah", dan jalan tanpa internet.
+Tanpa iklan, tanpa skor, tanpa "salah", dan tanpa akun.
 
 ## Cara main
 
 1. Buka `hewan/index.html` (atau kartu **Mengenal Hewan** di hub Little Lab).
-2. Pilih kelompok: 🏠 **Rumahan**, 🌳 **Liar**, 🌊 **Laut**, atau 🐞 **Kecil**
-   (di mode English: Home, Wild, Ocean, Small).
+2. Pilih tab: 🐾 **Semua**, 🏠 **Rumahan**, 🌳 **Liar**, 🌊 **Air**, atau
+   🐞 **Kecil** (di mode English: All, Home, Wild, Water, Small). Tab Semua
+   menampilkan ke-49 hewan sekaligus.
 3. Ketuk kartu hewan → foto besar, nama dua bahasa, cara baca, info kecil, dan
    satu fakta.
 4. Ketuk tombol **speaker** di samping nama atau di baris cara baca untuk
@@ -49,17 +50,20 @@ Tanpa iklan, tanpa skor, tanpa "salah", dan jalan tanpa internet.
 
 ## Isi
 
-| Kelompok | Hewan |
+| Tab / kelompok | Hewan |
 | --- | --- |
-| 🏠 Rumahan | Kucing, Anjing, Ayam, Sapi, Kambing, Bebek |
-| 🌳 Liar | Singa, Harimau, Gajah, Monyet, Jerapah, Zebra |
-| 🌊 Laut | Ikan, Paus, Lumba-lumba, Gurita, Kepiting, Kura-kura |
-| 🐞 Kecil | Burung Hantu, Kupu-kupu, Lebah, Semut, Tikus, Katak |
+| 🐾 Semua | Ke-49 hewan (tampilan awal) |
+| 🏠 Rumahan | Kucing, Anjing, Ayam, Sapi, Kambing, Bebek, Kuda, Domba, Kelinci, Babi, Kerbau, Merpati |
+| 🌳 Liar | Singa, Harimau, Gajah, Monyet, Jerapah, Zebra, Orangutan, Beruang, Rusa, Kanguru, Panda, Serigala |
+| 🌊 Air | Ikan Mas, Paus, Lumba-lumba, Gurita, Kepiting, Penyu, Hiu, Bintang Laut, Ubur-ubur, Kuda Laut, Penguin, Buaya |
+| 🐞 Kecil | Burung Hantu, Kupu-kupu, Lebah, Semut, Tikus, Katak, Capung, Belalang, Siput, Laba-laba, Kunang-kunang, Ulat, Kura-kura |
 
 Tiap hewan punya:
 
 - `name` — nama Indonesia dan Inggris, mis. `{ id: 'Kucing', en: 'Cat' }`
-- `group` — salah satu dari empat kelompok di atas
+- `group` — salah satu dari empat kelompok hewan: `rumahan`, `liar`,
+  `laut` (tampil sebagai Air/Water), atau `kecil`. Tab Semua bukan
+  kelompok; ia menampilkan seluruh koleksi.
 - `info` — dua info kecil dalam dua bahasa, mis. 🐾 *Berkaki empat* /
   *Four legs* dan 🍽️ *Suka ikan* / *Loves fish*
 - `fact` — satu kalimat fakta yang ramah balita, dalam dua bahasa
@@ -76,10 +80,10 @@ Tiap hewan punya:
 hewan/
 ├── index.html              halaman app (tema & bahasa dipasang di <head>)
 ├── style.css               tampilan gelap/terang, tombol besar, ramah HP
-├── app.js                  data 24 hewan + teks ID/EN + suara + logika tab, grid, kartu besar
+├── app.js                  data 49 hewan + teks ID/EN + suara + logika tab, grid, kartu besar
 ├── icon.svg                favicon jejak kaki
 ├── apple-touch-icon.png    ikon 180 × 180 untuk Layar Utama iOS
-├── img/                    24 foto (640 × 480 JPEG, total ± 1,3 MB)
+├── img/                    49 foto (640 × 480 JPEG, total ± 3,0 MB)
 └── README.md
 ```
 
@@ -145,7 +149,7 @@ adalah pengucapan nama hewan.
 
 Semua foto berasal dari [Wikimedia Commons](https://commons.wikimedia.org/)
 dengan lisensi bebas. Foto sudah dipotong ke 4:3 dan diperkecil ke 640 × 480
-untuk dipakai offline; lisensi aslinya tetap berlaku dan atribusi di bawah ini
+untuk dipakai di app; lisensi aslinya tetap berlaku dan atribusi di bawah ini
 wajib dipertahankan.
 
 | Hewan | Foto | Pemotret | Lisensi |
@@ -156,21 +160,51 @@ wajib dipertahankan.
 | Sapi (Cow) | [Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg](https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg) | Kim Hansen | CC BY-SA 3.0 |
 | Kambing (Goat) | [Hausziege 04.jpg](https://commons.wikimedia.org/wiki/File:Hausziege_04.jpg) | Armin Kübelbeck | CC BY-SA 3.0 |
 | Bebek (Duck) | [Anas platyrhynchos male female quadrat.jpg](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg) | Richard Bartz | CC BY-SA 2.5 |
+| Kuda (Horse) | [Domestic horse at Suryachaur and the mountains in the back1.jpg](https://commons.wikimedia.org/wiki/File:Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg) | Shadow Ayush | CC BY-SA 4.0 |
+| Domba (Sheep) | [Sheep in a field in Alsager 02.jpg](https://commons.wikimedia.org/wiki/File:Sheep_in_a_field_in_Alsager_02.jpg) | Dominic Nelson | CC BY-SA 4.0 |
+| Kelinci (Rabbit) | [Domestic rabbit with large ears.jpg](https://commons.wikimedia.org/wiki/File:Domestic_rabbit_with_large_ears.jpg) | Sunandshade | CC BY-SA 4.0 |
+| Babi (Pig) | [Pigs in Mud - geograph.org.uk - 345571.jpg](https://commons.wikimedia.org/wiki/File:Pigs_in_Mud_-_geograph.org.uk_-_345571.jpg) | Will Lovell | CC BY-SA 2.0 |
+| Kerbau (Buffalo) | [San Vicente, Carabao, Buffalo, Palawan, Philippines.jpg](https://commons.wikimedia.org/wiki/File:San_Vicente,_Carabao,_Buffalo,_Palawan,_Philippines.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| Merpati (Pigeon) | [Common pigeon at Waterlow Park, London 01.jpg](https://commons.wikimedia.org/wiki/File:Common_pigeon_at_Waterlow_Park,_London_01.jpg) | Satdeep Gill | CC BY-SA 4.0 |
 | Singa (Lion) | [020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) | Giles Laurent | CC BY-SA 4.0 |
 | Harimau (Tiger) | [Bengal tiger (Panthera tigris tigris) female 3 crop.jpg](https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
 | Gajah (Elephant) | [178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg) | Giles Laurent | CC BY-SA 4.0 |
 | Monyet (Monkey) | [Ubud Monkey Family.jpg](https://commons.wikimedia.org/wiki/File:Ubud_Monkey_Family.jpg) | Deerpeter | CC BY-SA 4.0 |
 | Jerapah (Giraffe) | [Rothschild's giraffe (Giraffa camelopardalis rothschildi) - Murchison Falls National Park.jpg](https://commons.wikimedia.org/wiki/File:Rothschild%27s_giraffe_(Giraffa_camelopardalis_rothschildi)_-_Murchison_Falls_National_Park.jpg) | Thomas Fuhrmann | CC BY-SA 4.0 |
 | Zebra (Zebra) | [Equus quagga burchellii - Etosha, 2014.jpg](https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg) | Yathin S Krishnappa | CC BY-SA 3.0 |
-| Ikan (Fish) | [Gold fish1.jpg](https://commons.wikimedia.org/wiki/File:Gold_fish1.jpg) | לינה אבוגוש | CC BY-SA 3.0 |
+| Orangutan (Orangutan) | [Orangutan Kalimantan.jpg](https://commons.wikimedia.org/wiki/File:Orangutan_Kalimantan.jpg) | Ridwan0810 | CC BY-SA 4.0 |
+| Beruang (Bear) | [Eurasian brown bear (Ursus arctos arctos) female 1.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
+| Rusa (Deer) | [Red Deer Poing.JPG](https://commons.wikimedia.org/wiki/File:Red_Deer_Poing.JPG) | Martin Falbisoner | CC BY-SA 3.0 |
+| Kanguru (Kangaroo) | [Eastern Grey Kangaroo Feeding edited.jpg](https://commons.wikimedia.org/wiki/File:Eastern_Grey_Kangaroo_Feeding_edited.jpg) | Eastern_Grey_Kangaroo_Feeding.jpg:  Toby Hudson
+derivative work:  Durova (  talk ) | CC BY-SA 3.0 |
+| Panda (Panda) | [Panda eating bamboo in Panda Base.jpg](https://commons.wikimedia.org/wiki/File:Panda_eating_bamboo_in_Panda_Base.jpg) | MspreilsCN | CC BY 4.0 |
+| Serigala (Wolf) | [Front view of a resting Canis lupus ssp.jpg](https://commons.wikimedia.org/wiki/File:Front_view_of_a_resting_Canis_lupus_ssp.jpg) | Gary Kramer | Public domain |
+| Ikan Mas (Goldfish) | [Gold fish1.jpg](https://commons.wikimedia.org/wiki/File:Gold_fish1.jpg) | לינה אבוגוש | CC BY-SA 3.0 |
 | Paus (Whale) | [Humpback whale breaching off Cabo San Lucas.jpg](https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg) | Juan Cruzado Cortés | CC BY 4.0 |
 | Lumba-lumba (Dolphin) | [Tursiops truncatus 01.jpg](https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg) | NASA | Public domain |
 | Gurita (Octopus) | [Octopus2.jpg](https://commons.wikimedia.org/wiki/File:Octopus2.jpg) | albert kok | CC BY-SA 3.0 |
 | Kepiting (Crab) | [Cancer pagurus.jpg](https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg) | Hans Hillewaert | CC BY-SA 4.0 |
-| Kura-kura (Turtle) | [Green sea turtle (Chelonia mydas) Moorea.jpg](https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
+| Penyu (Sea Turtle) | [Green sea turtle (Chelonia mydas) Moorea.jpg](https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
+| Hiu (Shark) | [White shark.jpg](https://commons.wikimedia.org/wiki/File:White_shark.jpg) | Pterantula (Terry Goss) at en.wikipedia | CC BY 2.5 |
+| Bintang Laut (Starfish) | [Starfish 02 (paulshaffner).jpg](https://commons.wikimedia.org/wiki/File:Starfish_02_(paulshaffner).jpg) | Paul Shaffner, Iringa, Tanzania | CC BY 2.0 |
+| Ubur-ubur (Jellyfish) | [Moon jellyfish in Rågårdsdal 4.jpg](https://commons.wikimedia.org/wiki/File:Moon_jellyfish_in_R%C3%A5g%C3%A5rdsdal_4.jpg) | W.carter | CC BY-SA 4.0 |
+| Kuda Laut (Seahorse) | [Caballito de mar común (Hippocampus hippocampus), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 74.jpg](https://commons.wikimedia.org/wiki/File:Caballito_de_mar_com%C3%BAn_(Hippocampus_hippocampus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_74.jpg) | Diego Delso | CC BY-SA 4.0 |
+| Penguin (Penguin) | [Penguin in Antarctica jumping out of the water.jpg](https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg) | Christopher Michel | CC BY 2.0 |
+| Buaya (Crocodile) | [Nile crocodile head.jpg](https://commons.wikimedia.org/wiki/File:Nile_crocodile_head.jpg) | Leigh Bedford | CC BY 2.0 |
 | Burung Hantu (Owl) | [American Barn Owl (Tyto furcata guatemalae), Orange Walk.jpg](https://commons.wikimedia.org/wiki/File:American_Barn_Owl_(Tyto_furcata_guatemalae),_Orange_Walk.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
 | Kupu-kupu (Butterfly) | [0 Belle-dame (Vanessa cardui) - Echinacea purpurea - Havré (3).jpg](https://commons.wikimedia.org/wiki/File:0_Belle-dame_(Vanessa_cardui)_-_Echinacea_purpurea_-_Havr%C3%A9_(3).jpg) | Jean-Pol GRANDMONT | CC BY 3.0 |
 | Lebah (Bee) | [Apis mellifera Western honey bee.jpg](https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg) | Andreas Trepte | CC BY-SA 2.5 |
 | Semut (Ant) | [Red Ant - March 2025.jpg](https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg) | Samantha Henneke | CC BY 2.0 |
 | Tikus (Mouse) | [Мышь 2.jpg](https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8B%D1%88%D1%8C_2.jpg) | George Shuklin | CC BY-SA 1.0 |
 | Katak (Frog) | [Red-eyed Leaf Frog (49661076226).jpg](https://commons.wikimedia.org/wiki/File:Red-eyed_Leaf_Frog_(49661076226).jpg) | Charlie Jackson | CC BY 2.0 |
+| Capung (Dragonfly) | [A Red Skimmer Dragonfly perched on a stem of a shrub.jpg](https://commons.wikimedia.org/wiki/File:A_Red_Skimmer_Dragonfly_perched_on_a_stem_of_a_shrub.jpg) | BarryTheOctopus | CC BY-SA 4.0 |
+| Belalang (Grasshopper) | [Green grasshopper (Acrididae) on leaf in Uganda.jpg](https://commons.wikimedia.org/wiki/File:Green_grasshopper_(Acrididae)_on_leaf_in_Uganda.jpg) | Ssemmanda will | CC BY-SA 4.0 |
+| Siput (Snail) | [Garden snail crossing the sidewalk.jpg](https://commons.wikimedia.org/wiki/File:Garden_snail_crossing_the_sidewalk.jpg) | Grendelkhan | CC BY-SA 3.0 |
+| Laba-laba (Spider) | [Argiope aurantia - ventral view.jpg](https://commons.wikimedia.org/wiki/File:Argiope_aurantia_-_ventral_view.jpg) | The Cosmonaut | CC BY-SA 2.5 ca |
+| Kunang-kunang (Firefly) | [Photinus pyralis Firefly 3.jpg](https://commons.wikimedia.org/wiki/File:Photinus_pyralis_Firefly_3.jpg) | art farmer from evansville indiana, usa | CC BY-SA 2.0 |
+| Ulat (Caterpillar) | [Smerinthus ocellatus caterpillar - Keila.jpg](https://commons.wikimedia.org/wiki/File:Smerinthus_ocellatus_caterpillar_-_Keila.jpg) | Ivar Leidus | CC BY-SA 4.0 |
+| Kura-kura (Tortoise) | [Spur-thighed tortoise (Testudo graeca ibera) Babadag.jpg](https://commons.wikimedia.org/wiki/File:Spur-thighed_tortoise_(Testudo_graeca_ibera)_Babadag.jpg) | Charles J. Sharp | CC BY-SA 4.0 |
+
+---
+
+Dibuat untuk **Besta** 💛 · © 2026 **Little Lab**

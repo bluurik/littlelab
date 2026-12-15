@@ -4,7 +4,7 @@
    Dibuat besar-besar dan kontras supaya nyaman untuk balita.
    Mode Dark / Light dan bahasa ID / EN.
    Suara pengucapan memakai suara bawaan perangkat (tanpa file audio).
-   Tanpa iklan, jalan tanpa internet.
+   Tanpa iklan, tanpa akun.
    ------------------------------------------------------------ */
 :root,
 html[data-theme="dark"] {
@@ -442,6 +442,13 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   color: var(--faint);
 }
 .credit strong { color: var(--credit-strong); font-weight: 700; }
+.credit .copyright {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
 
 /* --- kartu besar (detail) --- */
 .detail {
@@ -814,7 +821,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   }
 }
 
-/* tablet potret: 3 kolom supaya 6 hewan jadi 2 baris rapi */
+/* tablet potret: 3 kolom supaya kartu tidak terlalu lebar */
 @media (min-width: 760px) and (max-width: 900px) and (orientation: portrait) {
   .grid { grid-template-columns: repeat(3, 1fr); }
 }

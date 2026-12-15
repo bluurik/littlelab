@@ -10,7 +10,7 @@ mendengar penjelasannya dalam bahasa Indonesia**. Nama planet ditulis dalam
 bahasa Indonesia dan Inggris, misalnya *Matahari (Sun)*. Tombol **speaker ID/EN**
 di kartu mengucapkan nama planet dalam bahasa Indonesia atau Inggris.
 
-Tidak ada iklan, tidak ada skor, tidak ada "kalah", dan **tidak butuh internet** —
+Tidak ada iklan, tidak ada skor, tidak ada "kalah", dan **tanpa akun** —
 foto planet disimpan di folder `img/`, sisanya digambar oleh kode.
 
 ## Cara membuka
@@ -31,35 +31,39 @@ python3 -m http.server 8000
 | Aksi | Hasil |
 | --- | --- |
 | Ketuk planet / Matahari / Bulan | planet membesar; kartu menampilkan **foto asli**, info singkat, dan suara |
-| Tombol **🔈 ID / 🔈 EN** di kartu | mengucapkan nama planet dalam bahasa Indonesia / Inggris |
+| Tombol **ID / EN** di kartu | mengucapkan nama planet dalam bahasa Indonesia / Inggris |
 | Geser (drag) layar | memutar dan memiringkan pandangan 3D |
 | Cubit dua jari / roda mouse | zoom masuk & keluar |
-| Tombol ＋ / − di kanan | zoom masuk & keluar |
-| Tombol **3D** di kanan | berganti tampilan miring (3D) ↔ tampak atas (2D) |
+| Tombol **＋ / −** di kanan atas | zoom masuk & keluar |
+| Tombol **3D** di kanan atas | berganti tampilan miring (3D) ↔ tampak atas (2D) |
+| Tombol **kembali** di kiri atas | kembali ke hub Little Lab |
 | Ketuk planet lain | langsung pindah ke planet itu |
 | Ketuk langit kosong | menutup kartu (atau muncul kelip bintang + bunyi kecil) |
-| ⏸ / spasi | jeda animasi |
-| 🐢 / 1× / 🐇 | pelan, normal, cepat |
-| 🔊 | nyalakan / matikan suara & ucapan |
-| ⟲ | kembali ke tampilan awal (dan mode 3D) |
+| Tombol jeda / spasi | jeda animasi |
+| Tombol kecepatan **1×** | pelan, normal, cepat |
+| Tombol suara | nyalakan / matikan suara & ucapan |
+| Tombol putar ulang | kembali ke tampilan awal (dan mode 3D) |
 | `Esc` | menutup kartu |
 | `+` / `-` / `V` | zoom / ganti mode 3D (untuk orang tua) |
 
 Setiap planet punya tiga info singkat, misalnya:
 
 - **Bumi** — punya 1 bulan · ada air di permukaannya · 1 tahun = 365 hari
-- **Mars** — punya 2 bulan · gunung tertinggi di tata surya · 1 tahun = 687 hari Bumi
-- **Yupiter** — punya 95 bulan · badai Bintik Merah Besar · 1 hari hanya 10 jam
-- **Saturnus** — punya 146 bulan · cincinnya dari batu dan es · 1 tahun = 29 tahun Bumi
+- **Mars** — punya 2 bulan · gunung berapi tertinggi · 1 tahun = 687 hari Bumi
+- **Yupiter** — punya banyak bulan · badai Bintik Merah Besar · 1 hari hanya 10 jam
+- **Saturnus** — bulannya paling banyak · cincinnya dari batu dan es · 1 tahun = 29 tahun Bumi
 
 Saat diketuk, aplikasi mengucapkan: nama → info bulan → satu kalimat fakta.
 Contoh: *"Bumi. Bumi punya satu bulan. Bumi adalah rumah kita. Ada laut, pohon,
 dan kamu di sini!"* Ucapan otomatis ini berbahasa Indonesia. Untuk mendengar
 nama dalam bahasa Inggris, ketuk tombol **EN** di kartu planet.
 
-> Jumlah bulan planet bisa berubah saat astronom menemukan bulan baru.
-> Angka di sini mengikuti data 2023–2024 (Yupiter 95, Saturnus 146, Uranus 28,
-> Neptunus 16).
+> Jumlah bulan planet raksasa terus bertambah saat astronom menemukan bulan
+> baru (data 2023–2024 saja sudah Yupiter 95, Saturnus 146, Uranus 28, dan
+> sesudah itu naik lagi). Karena itu app memakai frasa awet seperti "punya
+> banyak bulan" dan "bulannya paling banyak" untuk Yupiter, Saturnus, dan
+> Uranus; angka persis hanya dipakai untuk Bumi (1), Mars (2), dan
+> Neptunus (16).
 
 ## Tampilan 3D & zoom
 
@@ -73,9 +77,15 @@ planet yang dekat tampak sedikit lebih besar daripada yang jauh.
   tampak atas (2D) dan kembali.
 - Ketuk planet: kamera otomatis mendekat dan planet itu naik sedikit supaya
   tidak tertutup kartu.
-- Di HP, planet digambar lebih besar dan tombol zoom ada di kanan atas;
-  di posisi mendatar kartunya ikut menyesuaikan.
-- Tombol **⟲** mengembalikan semuanya ke tampilan awal.
+- Di HP, bidang orbit dibuat lebih tegak supaya planet tidak saling menutup.
+  Jarak orbit dan ukuran planet diatur agar Bulan tidak bertabrakan dengan
+  Venus atau Mars, dan area ketuk diperbesar sampai 52 px supaya planet kecil
+  tetap mudah disentuh.
+- Kartu planet mengabaikan klik susulan yang datang terlalu cepat setelah
+  ketukan, jadi kartu tidak langsung tertutup sendiri di HP.
+- Di posisi mendatar kartunya ikut menyesuaikan; tombol zoom tetap di kanan
+  atas dan tombol kembali ada di kiri atas.
+- Tombol putar ulang mengembalikan semuanya ke tampilan awal.
 
 ## Supaya pengucapan ID/EN bagus
 
@@ -100,7 +110,7 @@ Semua data ada di bagian paling atas `app.js`. Satu planet bentuknya seperti ini
 
 ```js
 {
-  id: 'mars', name: 'Mars', en: 'Mars', r: 15, orbit: 226, period: 17, ang: 5.3,
+  id: 'mars', name: 'Mars', en: 'Mars', r: 13, orbit: 315, period: 17, ang: 5.3,
   c1: '#ffc0a2', c2: '#e46b41', c3: '#8d3216',
   photo: 'img/mars.jpg',
   say: 'Mars punya dua bulan.',      // kalimat yang diucapkan
@@ -128,7 +138,7 @@ Menambah planet baru cukup dengan menambah satu objek di daftar `PLANETS`.
 ## Foto planet
 
 Foto di folder `img/` berasal dari NASA / ESA dan Wikimedia Commons, diunduh
-sekali lalu disimpan lokal supaya aplikasi tetap jalan tanpa internet.
+sekali lalu disimpan lokal di folder app.
 Semuanya sudah diperkecil ke maksimal 640 px dan dipotong rapat ke tepi
 planet, supaya planet memenuhi bingkai bulatnya (tanpa cincin hitam).
 Foto Saturnus disimpan sebagai PNG dengan latar transparan agar **cincinnya
@@ -157,8 +167,7 @@ berkas berlisensi CC BY-SA sehingga perlu menyebutkan pembuatnya).
   (layar penuh tanpa address bar). Aktifkan *Guided Access* supaya anak tidak
   keluar aplikasi.
 - **Android**: Chrome → menu → *Add to Home screen*.
-- Nyalakan mode pesawat kalau ingin benar-benar bebas gangguan — aplikasi ini
-  tetap jalan tanpa internet.
+- Nyalakan mode pesawat kalau ingin benar-benar bebas gangguan saat main.
 
 ## Isi folder
 
@@ -168,3 +177,7 @@ style.css    tampilan tombol & kartu
 app.js       data planet, animasi, suara (Web Audio + Web Speech), interaksi
 img/         foto asli planet (10 berkas, total ± 650 KB)
 ```
+
+---
+
+Dibuat untuk **Besta** 💛 · © 2026 **Little Lab**

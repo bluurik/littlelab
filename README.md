@@ -3,24 +3,40 @@
 Kumpulan simulasi sains sederhana untuk balita.
 **Dibuat untuk Besta** 💛
 
-Semua app jalan tanpa internet, tanpa iklan, tanpa skor, dan tanpa "kalah" —
+Semua app tanpa akun, tanpa iklan, tanpa skor, dan tanpa "kalah" —
 cukup buka dan main.
+
+Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: GPL-3.0
+(lihat [`LICENSE`](LICENSE)).
 
 ## Isi
 
 | Folder | App | Status |
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
-| `hewan/` | Mengenal Hewan (foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
+| `hewan/` | Mengenal Hewan (49 hewan, tab Semua + 4 kelompok; foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan | segera |
+
+### Halaman untuk orang tua
+
+| Halaman | Isi |
+| --- | --- |
+| [`panduan.html`](panduan.html) | Panduan Orang Tua: cara main, ide bertanya, pengaturan suara, dan tips aman |
+| [`ketentuan.html`](ketentuan.html) | Ketentuan Penggunaan |
+| [`privasi.html`](privasi.html) | Kebijakan Privasi |
+| [`donasi.html`](donasi.html) | Dukungan dan donasi |
+
+Semua halaman tersedia dalam **Indonesia dan English**, punya tombol tema
+terang/gelap, dan bisa dibuka langsung dari hub.
 
 ## Tema & bahasa
 
-Hub Little Lab dan **Mengenal Hewan** punya tombol **matahari/bulan** (mode
-terang/gelap) dan pilihan bahasa **ID | EN**. Ikon memakai SVG supaya tajam di
-layar HP. Pilihan tersimpan di browser (`localStorage`) dengan kunci
-`littlelab.theme` dan `littlelab.lang`, jadi ikut terbawa saat pindah antara hub
-dan Mengenal Hewan.
+Hub Little Lab, **Mengenal Hewan**, dan keempat halaman orang tua punya tombol
+**matahari/bulan** (mode terang/gelap) dan pilihan bahasa **ID | EN**. Ikon
+memakai SVG supaya tajam di layar HP. Pilihan tersimpan di browser
+(`localStorage`) dengan kunci `littlelab.theme` dan `littlelab.lang`, jadi ikut
+terbawa saat pindah antara hub, app, dan halaman informasi. Halaman orang tua
+memakai `pages.css`, `pages.js`, dan `theme-init.js` bersama.
 
 ## Suara pengucapan
 
@@ -45,9 +61,16 @@ ketukan kartu dibuka lewat sentuhan (`pointerup`) dengan pengaman terhadap
 klik susulan Safari iOS. Tombol speaker dibuat 40–46 px supaya mudah ditekan
 balita.
 
-**Tata Surya** untuk sementara tetap bertema gelap dan berbahasa Indonesia
-(planet sudah memakai nama Indonesia + Inggris, dan tombol speaker ID/EN
-tersedia di kartu planet).
+**Tata Surya** punya tombol **kembali ke Little Lab** di kiri atas. Di layar
+sempit, bidang orbitnya dibuat lebih tegak supaya planet tidak saling menutup,
+jarak antarplanet dijaga, dan area ketuk planet diperbesar sampai 52 px. Kartu
+planet juga punya pengaman terhadap “klik hantu” setelah ketukan, jadi kartu
+tidak langsung tertutup sendiri. Tata Surya tetap bertema gelap dan berbahasa
+Indonesia; nama planet memakai Indonesia + Inggris dan tombol speaker ID/EN ada
+di kartu planet.
+
+Semua halaman memakai ikon navigasi SVG (bukan emoji) dan menampilkan
+**© 2026 Little Lab** di footer.
 
 ## Cara membuka
 
@@ -59,9 +82,13 @@ Atau lewat server lokal:
 ```bash
 cd learningbesta
 python3 -m http.server 8000
-# hub:           http://localhost:8000
-# tata surya:    http://localhost:8000/solar/
+# hub:            http://localhost:8000
+# tata surya:     http://localhost:8000/solar/
 # mengenal hewan: http://localhost:8000/hewan/
+# panduan:        http://localhost:8000/panduan.html
+# ketentuan:      http://localhost:8000/ketentuan.html
+# privasi:        http://localhost:8000/privasi.html
+# donasi:         http://localhost:8000/donasi.html
 ```
 
 ## Menambah app baru
@@ -72,7 +99,7 @@ python3 -m http.server 8000
 
    ```html
    <a class="app" href="bulan/index.html">
-     <div class="thumb emoji">🌗</div>
+     <div class="thumb moon"><!-- SVG bulan: salin dari kartu "Segera" --></div>
      <div class="txt">
        <h2>Fase Bulan <small>Moon Phases</small></h2>
        <p>Lihat Bulan berubah bentuk dari malam ke malam.</p>
@@ -86,24 +113,39 @@ python3 -m http.server 8000
 Tiap app sengaja dibuat **mandiri** (HTML/CSS/JS sendiri, tanpa library) supaya
 mudah ditambah atau dihapus tanpa mengganggu app lain.
 
-## Publikasi ke GitHub Pages
+## Publikasi
+
+Repo sudah ada di GitHub: <https://github.com/bluurik/littlelab> (branch
+`main`). Untuk menerbitkan perubahan dari folder ini:
 
 ```bash
-cd learningbesta
-git init
-git add .
-git commit -m "Little Lab: tata surya + mengenal hewan"
-git branch -M main
-git remote add origin https://github.com/<username>/littlelab.git
-git push -u origin main
+cd ~/Documents/learningbesta
+git status
+git add -A
+git commit -m "Little Lab: <ringkasan perubahan>"
+git push
 ```
 
-Lalu di GitHub: **Settings → Pages → Branch: `main` / `(root)` → Save**.
-Beberapa saat kemudian:
+Cek `git status` dulu sebelum `git add -A` — pastikan tidak ada file pribadi
+atau file kerja sementara yang ikut ter-commit (`.gitignore` saat ini hanya
+mengecualikan `.DS_Store` dan file `_*.html`).
 
-- Hub: `https://<username>.github.io/littlelab/`
-- Tata Surya: `https://<username>.github.io/littlelab/solar/`
-- Mengenal Hewan: `https://<username>.github.io/littlelab/hewan/`
+GitHub Pages (sekali saja, kalau belum aktif): di repo GitHub buka
+**Settings → Pages → Branch: `main` / `(root)` → Save**. Setelah aktif,
+alamatnya:
+
+- Hub: `https://bluurik.github.io/littlelab/`
+- Tata Surya: `https://bluurik.github.io/littlelab/solar/`
+- Mengenal Hewan: `https://bluurik.github.io/littlelab/hewan/`
+- Panduan orang tua: `https://bluurik.github.io/littlelab/panduan.html`
+
+Catatan: belum ada manifest/service worker, jadi versi GitHub Pages butuh
+internet saat dibuka. File lokal di perangkat bisa dibuka tanpa internet.
+
+Halaman Donasi memakai QRIS Meiword (`qris-meiword.png`, merchant
+`meiword_id`, nominal bebas) dan kontak email `info@meiword.id`. Hub juga
+menautkan Meiword Little (`meiword.id/little`) dan Meiword Spell
+(`meiword.id/spell`) di seksi orang tua.
 
 ## Ikon
 
@@ -111,14 +153,23 @@ Beberapa saat kemudian:
 - `apple-touch-icon.png` — ikon 180 × 180 untuk "Tambahkan ke Layar Utama" di iOS.
 - `hewan/icon.svg` dan `hewan/apple-touch-icon.png` — versi jejak kaki untuk
   Mengenal Hewan.
-- Ikon navigasi (matahari/bulan, panah, tutup, kelompok hewan) ditanam sebagai
-  SVG di halaman, jadi tidak perlu file gambar tambahan.
+- `solar/icon.svg` dan `solar/apple-touch-icon.png` — versi planet bercincin
+  untuk Tata Surya.
+- Ikon navigasi (kembali, matahari/bulan, panah, tutup, putar, suara, zoom,
+  kelompok hewan) ditanam sebagai SVG di halaman, jadi tidak perlu file gambar
+  tambahan dan tampil tajam di semua ukuran layar.
 
 ## Kredit
 
-Dibuat untuk **Besta**.
+Dibuat untuk **Besta** 💛
+
+© 2026 **Little Lab**. Boleh dipakai untuk belajar dan bermain bersama anak;
+mohon jangan menghapus kredit “Dibuat untuk Besta”.
 
 Foto planet berasal dari NASA, ESA, dan Wikimedia Commons — daftar lengkap dan
 lisensinya ada di [`solar/README.md`](solar/README.md). Foto hewan juga dari
 Wikimedia Commons dengan lisensi bebas — daftar lengkapnya ada di
 [`hewan/README.md`](hewan/README.md).
+
+Kode Little Lab berlisensi GPL-3.0 (lihat [`LICENSE`](LICENSE)); foto-foto
+tetap mengikuti lisensi masing-masing seperti tercantum di README tiap app.

@@ -42,6 +42,16 @@ html[data-theme="dark"] {
   --bg-2: rgba(22, 92, 138, 0.32);
   --bg-3: rgba(120, 90, 200, 0.16);
   --bg-base: #05081a;
+  --orbit-line: rgba(150, 190, 255, 0.16);
+  --hero-glow: rgba(255, 195, 80, 0.20);
+  --solar-glow: rgba(255, 183, 64, 0.16);
+  --hewan-glow: rgba(71, 214, 152, 0.14);
+  --moon-glow: rgba(164, 145, 255, 0.14);
+  --solar-accent: #ffce72;
+  --hewan-accent: #7ee0b2;
+  --moon-accent: #c3b5ff;
+  --wonder-bg: linear-gradient(120deg, rgba(255, 208, 110, 0.10), rgba(140, 190, 255, 0.08));
+  --parent-bg: rgba(255, 255, 255, 0.045);
 }
 
 html[data-theme="light"] {
@@ -82,6 +92,16 @@ html[data-theme="light"] {
   --bg-2: rgba(120, 170, 255, 0.28);
   --bg-3: rgba(120, 205, 170, 0.24);
   --bg-base: #f7f3ea;
+  --orbit-line: rgba(60, 90, 150, 0.16);
+  --hero-glow: rgba(255, 190, 80, 0.28);
+  --solar-glow: rgba(255, 180, 60, 0.16);
+  --hewan-glow: rgba(40, 180, 120, 0.12);
+  --moon-glow: rgba(120, 100, 220, 0.10);
+  --solar-accent: #c98400;
+  --hewan-accent: #168a5c;
+  --moon-accent: #6d5bd0;
+  --wonder-bg: linear-gradient(120deg, rgba(255, 210, 120, 0.24), rgba(170, 205, 255, 0.20));
+  --parent-bg: rgba(255, 255, 255, 0.52);
 }
 
 * { box-sizing: border-box; }
@@ -205,18 +225,38 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   box-shadow: var(--lang-shadow);
 }
 
+/* cahaya lembut di belakang hero */
+.ambient {
+  position: fixed;
+  top: -18%;
+  right: -8%;
+  width: min(720px, 72vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-glow), transparent 66%);
+  filter: blur(14px);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
 /* --- judul --- */
 .hero {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
   max-width: 980px;
   margin: 0 auto clamp(26px, 5vw, 44px);
-  text-align: center;
+  text-align: left;
 }
+
+.hero-copy { position: relative; z-index: 1; min-width: 0; }
 
 .mark {
   width: 74px;
   height: 74px;
-  margin: 0 auto 16px;
+  margin: 0 0 16px;
   display: grid;
   place-items: center;
   border-radius: 26px;
@@ -230,11 +270,21 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 }
 .mark .logo { display: block; width: 44px; height: 44px; }
 
+.eyebrow,
+.section-kicker {
+  margin: 0 0 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .hero h1 {
   margin: 0 0 10px;
-  font-size: clamp(36px, 8vw, 62px);
+  font-size: clamp(42px, 7.4vw, 72px);
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   background: linear-gradient(180deg, var(--title-a) 0%, var(--title-b) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -242,7 +292,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 }
 
 .tagline {
-  margin: 0 auto 8px;
+  margin: 0 0 8px;
   max-width: 30ch;
   font-size: clamp(15px, 3.4vw, 18px);
   line-height: 1.45;
@@ -254,6 +304,88 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   font-size: 12.5px;
   letter-spacing: 0.02em;
   color: var(--faint);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: 0 0 10px currentColor;
+}
+.dot-gold { background: #ffd479; color: #ffd479; }
+.dot-mint { background: #75e0b3; color: #75e0b3; }
+.dot-blue { background: #9cc0ff; color: #9cc0ff; }
+
+/* ilustrasi orbit kecil di hero */
+.hero-art {
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  aspect-ratio: 1.06;
+  max-width: 390px;
+  justify-self: end;
+  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.18));
+}
+.hero-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: hero-float 7s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art svg { animation: none; }
+}
+
+/* --- isi utama --- */
+.wrap {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 0 2px 16px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(23px, 3.2vw, 30px);
+  letter-spacing: -0.02em;
+}
+.section-head > p {
+  max-width: 38ch;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: right;
 }
 
 /* --- kartu aplikasi --- */
@@ -268,6 +400,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 
 .app {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -284,6 +417,31 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   touch-action: manipulation;
   transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
 }
+.app > * { position: relative; z-index: 1; }
+.app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(340px 180px at 8% 0%, var(--app-glow, transparent), transparent 72%);
+  pointer-events: none;
+}
+.app::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  z-index: 1;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, transparent, var(--app-accent, transparent), transparent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.app.solar { --app-glow: var(--solar-glow); --app-accent: var(--solar-accent); }
+.app.hewan { --app-glow: var(--hewan-glow); --app-accent: var(--hewan-accent); }
+.app.moon { --app-glow: var(--moon-glow); --app-accent: var(--moon-accent); }
 
 a.app:hover {
   transform: translateY(-3px);
@@ -314,6 +472,12 @@ a.app:active { transform: scale(0.985); }
 
 .thumb.photo {
   box-shadow: var(--thumb-glow);
+}
+.app.hewan .thumb.photo {
+  box-shadow: 0 0 32px rgba(70, 210, 150, 0.22), 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.app.moon .thumb.moon {
+  box-shadow: 0 0 32px rgba(150, 130, 255, 0.18), 0 0 0 2px rgba(255, 255, 255, 0.10);
 }
 
 .thumb.photo img {
@@ -354,11 +518,24 @@ a.app:active { transform: scale(0.985); }
   color: var(--muted);
 }
 
-.go {
+.app-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-top: auto;
+}
+.app-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--small);
+}
+.go {
   font-size: 14.5px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--app-accent, var(--accent));
+  white-space: nowrap;
 }
 
 .badge {
@@ -383,6 +560,125 @@ a.app:active { transform: scale(0.985); }
 .app.soon .thumb.moon {
   background: var(--thumb-emoji-bg);
 }
+
+/* --- pertanyaan pemantik --- */
+.wonder {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: var(--wonder-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+.wonder-badge {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--glass-hi);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.wonder-copy { flex: 1 1 240px; min-width: 0; }
+.wonder-kicker {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wonder-q {
+  margin: 0;
+  font-size: clamp(16px, 2.4vw, 19px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.wonder-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass-hi);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+.wonder-btn:hover { background: var(--glass); }
+.wonder-btn:active { transform: scale(0.95); }
+.wonder-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wonder-btn svg { display: block; width: 17px; height: 17px; }
+.wonder-btn.spin svg { animation: wonder-spin 0.45s ease; }
+@keyframes wonder-spin { to { transform: rotate(360deg); } }
+
+/* --- halaman untuk orang tua --- */
+.parents {
+  margin-top: 16px;
+  padding: clamp(20px, 4vw, 28px);
+  border-radius: 30px;
+  background: var(--parent-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+.parents-head { max-width: 620px; }
+.parents-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 3vw, 26px);
+  letter-spacing: -0.02em;
+}
+.parents-head > p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.parent-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.parent-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 92px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.parent-link svg { color: var(--gold); margin-bottom: 3px; }
+.parent-link:hover {
+  transform: translateY(-2px);
+  background: var(--glass-hi);
+  border-color: var(--card-hover-line);
+}
+.parent-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pl-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+.pl-desc { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 
 /* --- kredit --- */
 .credit {
@@ -417,6 +713,13 @@ a.app:active { transform: scale(0.985); }
   color: var(--hint);
 }
 
+.copyright {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
+
 /* HP & tablet: blur kaca berat dimatikan supaya gulir lebih ringan
    dan overlay tidak bermasalah di Safari iOS. */
 @media (max-width: 1024px), (pointer: coarse) {
@@ -430,7 +733,44 @@ a.app:active { transform: scale(0.985); }
   .app { background: var(--glass); }
 }
 
+@media (max-width: 900px) {
+  .parent-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    text-align: center;
+  }
+  .mark { margin: 0 auto 14px; }
+  .hero-art {
+    width: min(290px, 78vw);
+    min-height: 240px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+  .tagline { margin-left: auto; margin-right: auto; }
+  .hero-tags { justify-content: center; }
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .section-head > p { text-align: left; max-width: 46ch; }
+}
+
+@media (max-width: 620px) {
+  .wonder {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .wonder-copy { flex-basis: calc(100% - 62px); }
+  .wonder-btn { width: 100%; }
+}
+
 @media (max-width: 420px) {
+  body { padding: 16px 16px 34px; }
   .app { min-height: 0; padding: 18px; border-radius: 24px; }
   .thumb { width: 64px; height: 64px; }
   .thumb.emoji { font-size: 30px; }
@@ -439,4 +779,12 @@ a.app:active { transform: scale(0.985); }
   .txt p { font-size: 13.5px; }
   .round-btn { width: 42px; height: 42px; }
   .lang-btn { min-width: 40px; height: 34px; padding: 0 8px; font-size: 12px; }
+  .app-foot { align-items: flex-end; }
+  .app-meta { max-width: 20ch; line-height: 1.35; }
+  .hero-art { width: min(250px, 76vw); min-height: 210px; }
+  .parents { padding: 18px; border-radius: 24px; }
+  .parent-link { min-height: 88px; padding: 12px; }
+  .wonder { padding: 14px; border-radius: 20px; }
+  .wonder-badge { width: 40px; height: 40px; font-size: 21px; border-radius: 13px; }
+  .wonder-q { font-size: 16px; }
 }

@@ -7,12 +7,53 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Tata Surya Kecil · simulasi untuk balita</title>
+  <meta name="description" content="Tata Surya Kecil — ketuk planet, lihat foto aslinya, putar dan zoom, dengar namanya dalam Bahasa Indonesia dan Inggris. Tanpa iklan, dibuat untuk Besta." />
+  <link rel="canonical" href="https://bluurik.github.io/littlelab/solar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Tata Surya Kecil · Little Lab" />
+  <meta property="og:description" content="Tata Surya Kecil — ketuk planet, lihat foto aslinya, putar dan zoom, dengar namanya dalam Bahasa Indonesia dan Inggris. Tanpa iklan, dibuat untuk Besta." />
+  <meta property="og:url" content="https://bluurik.github.io/littlelab/solar/" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Tata Surya" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <canvas id="scene" aria-label="Simulasi tata surya untuk balita"></canvas>
 
-  <div class="brand" aria-hidden="true"><span>🌞</span> Tata Surya</div>
+  <header class="topbar">
+    <a class="back" href="../index.html" aria-label="Kembali ke Little Lab" title="Kembali ke Little Lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      <span class="back-text">Little Lab</span>
+    </a>
+
+    <div class="brand" aria-hidden="true">
+      <svg class="brand-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none" />
+        <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" />
+      </svg>
+      <span>Tata Surya</span>
+    </div>
+
+    <div class="viewctl" role="group" aria-label="Tampilan dan zoom">
+      <button id="btnZoomIn" class="ctl" aria-label="Perbesar" title="Perbesar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+      <button id="btnZoomOut" class="ctl" aria-label="Perkecil" title="Perkecil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 12h14" />
+        </svg>
+      </button>
+      <button id="btn3d" class="ctl" aria-label="Tampilan 3D" aria-pressed="true" title="Tampilan 3D">3D</button>
+    </div>
+  </header>
 
   <div class="hint" id="hint">Ketuk planet untuk mendengar namanya</div>
 
@@ -47,17 +88,36 @@
   </section>
 
   <nav class="controls" aria-label="Kontrol">
-    <button id="btnPause" class="ctl" aria-label="Jeda atau lanjutkan">⏸</button>
-    <button id="btnSpeed" class="ctl" data-small aria-label="Ubah kecepatan">1×</button>
-    <button id="btnSound" class="ctl" aria-label="Suara">🔊</button>
-    <button id="btnReset" class="ctl" aria-label="Kembali ke tampilan awal">⟲</button>
+    <button id="btnPause" class="ctl" aria-label="Jeda animasi" title="Jeda animasi">
+      <svg class="ico ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6.5" y="5" width="4" height="14" rx="1.6" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1.6" />
+      </svg>
+      <svg class="ico ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.2v13.6L19 12 8 5.2z" />
+      </svg>
+    </button>
+    <button id="btnSpeed" class="ctl speed" data-small aria-label="Kecepatan 1×" title="Ubah kecepatan">1×</button>
+    <button id="btnSound" class="ctl" aria-label="Matikan suara" title="Matikan suara">
+      <svg class="ico ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" />
+        <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
+        <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
+      </svg>
+      <svg class="ico ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" />
+        <path d="m16 9 5 6M21 9l-5 6" />
+      </svg>
+    </button>
+    <button id="btnReset" class="ctl" aria-label="Kembali ke tampilan awal" title="Kembali ke tampilan awal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.6 9.2A8 8 0 1 1 4 12" />
+        <path d="M4 4.5v5h5" />
+      </svg>
+    </button>
   </nav>
 
-  <div class="viewctl" role="group" aria-label="Tampilan dan zoom">
-    <button id="btnZoomIn" class="ctl" aria-label="Perbesar">＋</button>
-    <button id="btnZoomOut" class="ctl" aria-label="Perkecil">−</button>
-    <button id="btn3d" class="ctl" aria-label="Tampilan 3D" aria-pressed="true">3D</button>
-  </div>
+  <p class="copyright">© 2026 Little Lab</p>
 
   <script src="app.js"></script>
 </body>

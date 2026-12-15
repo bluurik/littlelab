@@ -8,7 +8,7 @@
    - Zoom: tombol +/-, roda mouse, atau cubit dua jari.
    - Ketuk planet -> foto besar + info + suara.
 
-   Tanpa library, jalan offline.
+   Tanpa library, tanpa akun.
    ============================================================ */
 'use strict';
 
@@ -24,10 +24,10 @@ const RAD = Math.PI / 180;
 /* ---------------------------------------------------------- */
 const PLANETS = [
   {
-    id: 'sun', name: 'Matahari', en: 'Sun', r: 52, orbit: 0, period: 0, ang: 0,
+    id: 'sun', name: 'Matahari', en: 'Sun', r: 48, orbit: 0, period: 0, ang: 0,
     c1: '#fffbd8', c2: '#ffc63b', c3: '#f08a12',
     photo: 'img/sun.jpg',
-    say: 'Matahari tidak punya bulan.',
+    say: 'Matahari adalah bintang di tengah tata surya.',
     info: [
       ['🌡️', '5.500 °C di permukaannya'],
       ['⚖️', '99,8% massa tata surya'],
@@ -36,7 +36,7 @@ const PLANETS = [
     fact: 'Matahari itu bintang. Ia sangat panas dan memberi kita cahaya.',
   },
   {
-    id: 'mercury', name: 'Merkurius', en: 'Mercury', r: 13, orbit: 104, period: 6.5, ang: 0.4,
+    id: 'mercury', name: 'Merkurius', en: 'Mercury', r: 12, orbit: 104, period: 6.5, ang: 0.4,
     c1: '#f1e5d8', c2: '#bda994', c3: '#7c6754',
     photo: 'img/mercury.jpg',
     say: 'Merkurius tidak punya bulan.',
@@ -48,7 +48,7 @@ const PLANETS = [
     fact: 'Merkurius adalah planet yang paling dekat dengan Matahari.',
   },
   {
-    id: 'venus', name: 'Venus', en: 'Venus', r: 17, orbit: 143, period: 9.5, ang: 2.2,
+    id: 'venus', name: 'Venus', en: 'Venus', r: 14, orbit: 150, period: 9.5, ang: 2.2,
     c1: '#fff6d0', c2: '#f2c46c', c3: '#b07b2c',
     photo: 'img/venus.jpg',
     say: 'Venus tidak punya bulan.',
@@ -57,10 +57,10 @@ const PLANETS = [
       ['🌡️', 'Paling panas: 465 °C'],
       ['🕐', '1 hari = 243 hari Bumi'],
     ],
-    fact: 'Venus berwarna kuning keemasan dan paling terang di langit.',
+    fact: 'Venus berwarna kuning keemasan dan planet paling terang di langit.',
   },
   {
-    id: 'earth', name: 'Bumi', en: 'Earth', r: 18, orbit: 183, period: 13, ang: 3.7,
+    id: 'earth', name: 'Bumi', en: 'Earth', r: 15, orbit: 230, period: 13, ang: 3.7,
     c1: '#b6ecff', c2: '#4094ea', c3: '#1a4a97',
     photo: 'img/earth.jpg',
     say: 'Bumi punya satu bulan.',
@@ -72,56 +72,56 @@ const PLANETS = [
     fact: 'Bumi adalah rumah kita. Ada laut, pohon, dan kamu di sini!',
   },
   {
-    id: 'mars', name: 'Mars', en: 'Mars', r: 15, orbit: 226, period: 17, ang: 5.3,
+    id: 'mars', name: 'Mars', en: 'Mars', r: 13, orbit: 315, period: 17, ang: 5.3,
     c1: '#ffc0a2', c2: '#e46b41', c3: '#8d3216',
     photo: 'img/mars.jpg',
     say: 'Mars punya dua bulan.',
     info: [
       ['🌙', 'Punya 2 bulan'],
-      ['🏔️', 'Gunung tertinggi di tata surya'],
+      ['🏔️', 'Gunung berapi tertinggi'],
       ['🕐', '1 tahun = 687 hari Bumi'],
     ],
     fact: 'Mars berwarna merah seperti batu karang.',
   },
   {
-    id: 'jupiter', name: 'Yupiter', en: 'Jupiter', r: 33, orbit: 300, period: 26, ang: 0.9,
+    id: 'jupiter', name: 'Yupiter', en: 'Jupiter', r: 29, orbit: 390, period: 26, ang: 0.9,
     c1: '#ffeacb', c2: '#d99c66', c3: '#8a5629',
     photo: 'img/jupiter.jpg',
-    say: 'Yupiter punya sembilan puluh lima bulan.',
+    say: 'Yupiter punya banyak sekali bulan.',
     info: [
-      ['🌙', 'Punya 95 bulan'],
+      ['🌙', 'Punya banyak bulan'],
       ['🌀', 'Badai Bintik Merah Besar'],
       ['🕐', '1 hari hanya 10 jam'],
     ],
     fact: 'Yupiter adalah planet paling besar di tata surya.',
   },
   {
-    id: 'saturn', name: 'Saturnus', en: 'Saturn', r: 56, orbit: 364, period: 34, ang: 2.9,
+    id: 'saturn', name: 'Saturnus', en: 'Saturn', r: 40, orbit: 500, period: 34, ang: 2.9,
     c1: '#fff2d4', c2: '#e7c483', c3: '#97703a',
     photo: 'img/saturn.png',
     wide: true,   // foto lebar: cincin digambar utuh (tanpa potongan bulat)
-    say: 'Saturnus punya seratus empat puluh enam bulan.',
+    say: 'Saturnus punya bulan paling banyak.',
     info: [
-      ['🌙', 'Punya 146 bulan'],
+      ['🌙', 'Bulannya paling banyak'],
       ['💍', 'Cincinnya dari batu dan es'],
       ['🕐', '1 tahun = 29 tahun Bumi'],
     ],
     fact: 'Saturnus punya cincin yang sangat indah.',
   },
   {
-    id: 'uranus', name: 'Uranus', en: 'Uranus', r: 21, orbit: 420, period: 44, ang: 4.5,
+    id: 'uranus', name: 'Uranus', en: 'Uranus', r: 18, orbit: 585, period: 44, ang: 4.5,
     c1: '#e0fbff', c2: '#8fe4ef', c3: '#3b9cb2',
     photo: 'img/uranus.jpg',
-    say: 'Uranus punya dua puluh delapan bulan.',
+    say: 'Uranus punya banyak bulan.',
     info: [
-      ['🌙', 'Punya 28 bulan'],
+      ['🌙', 'Punya banyak bulan'],
       ['🔄', 'Berputar miring 98 derajat'],
-      ['🌡️', 'Paling dingin: −224 °C'],
+      ['🌡️', 'Sangat dingin: −224 °C'],
     ],
     fact: 'Uranus berwarna biru muda seperti es.',
   },
   {
-    id: 'neptune', name: 'Neptunus', en: 'Neptune', r: 20, orbit: 468, period: 54, ang: 1.3,
+    id: 'neptune', name: 'Neptunus', en: 'Neptune', r: 17, orbit: 655, period: 54, ang: 1.3,
     c1: '#d6e2ff', c2: '#7f96ee', c3: '#3a4cae',
     photo: 'img/neptune.jpg',
     say: 'Neptunus punya enam belas bulan.',
@@ -184,11 +184,11 @@ function resize() {
   canvas.style.height = H + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  SIZE_BOOST = W < 560 ? 1.5 : W < 820 ? 1.32 : 1.22;
+  SIZE_BOOST = W < 560 ? 1.5 : W < 820 ? 1.38 : 1.15;
 
-  // dijaga supaya orbit terluar tetap masuk layar
-  // (layar pendek/mendatar diberi ruang lebih untuk tombol di bawah)
-  baseScale = Math.min(W * 0.00096, H * (H < 520 ? 0.0007 : 0.0009));
+  // Orbit dibuat lebih renggang, jadi skala dasar sedikit lebih kecil.
+  // Hasilnya planet tidak saling menabrak di HP, tetapi tetap memenuhi layar.
+  baseScale = Math.min(W * 0.00072, H * (H < 520 ? 0.0007 : 0.0009));
 }
 window.addEventListener('resize', resize, { passive: true });
 resize();
@@ -357,15 +357,24 @@ const CAM_PITCH_MIN = 14 * RAD;
 const CAM_ZOOM_MIN = 0.5;
 const CAM_ZOOM_MAX = 9;
 
+/* Di layar sempit, bidang orbit dibuat lebih tegak. Selain membuat
+   ruang antarplanet lebih lega, planet tidak saling menutup saat
+   berada di atas/bawah orbit. Di layar lebar tetap miring dramatis. */
+function defaultPitch() {
+  if (W < 560) return 68 * RAD;
+  if (W < 820) return 62 * RAD;
+  return CAM_PITCH_3D;
+}
+
 const cam = {
   yaw: 0,
-  pitch: CAM_PITCH_3D,
+  pitch: defaultPitch(),
   zoom: 1,
   lookX: 0,
   lookY: 0,
   lift: 0,
   tYaw: 0,
-  tPitch: CAM_PITCH_3D,
+  tPitch: defaultPitch(),
   tZoom: 1,
   tLookX: 0,
   tLookY: 0,
@@ -423,10 +432,10 @@ function update(dt) {
     }
   }
 
-  /* bulan mengelilingi Bumi */
+  /* bulan mengelilingi Bumi (orbitnya tetap jauh di dalam orbit Mars) */
   const ma = state.t * 1.25 + 0.7;
-  MOON.x = EARTH.x + Math.cos(ma) * 44;
-  MOON.y = EARTH.y + Math.sin(ma) * 44;
+  MOON.x = EARTH.x + Math.cos(ma) * 42;
+  MOON.y = EARTH.y + Math.sin(ma) * 42;
 
   /* target kamera */
   const f = state.focused;
@@ -484,15 +493,23 @@ function update(dt) {
   sync3DButton();
 }
 
-/* planet yang diketuk (area ketuk diperbesar) */
-function pickAt(px, py) {
+/* Planet yang diketuk. Di layar sentuh area ketuk dibuat besar
+   (52 px) supaya balita tidak perlu tepat mengenai planet kecil.
+   Kalau beberapa area bertumpuk, dipilih planet yang permukaannya
+   paling dekat dengan jari. Jadi Bulan yang kecil tetap bisa dipilih
+   walaupun jari mendarat dekat Bumi. */
+function pickAt(px, py, pointerType = 'mouse') {
   let best = null;
+  const touch = pointerType !== 'mouse';
   for (const b of ALL_BODIES) {
     const pr = project(b.x, b.y, 0);
     const R = Math.max(2, b.r * SIZE_BOOST * pr.k);
-    const hit = Math.max(R * 1.35, 32);
-    const score = Math.hypot(px - pr.x, py - pr.y) - hit;
-    if (score <= 0 && (!best || score < best.score)) best = { body: b, score };
+    const hit = Math.max(R * (touch ? 2.2 : 1.45), touch ? 52 : 30);
+    const d = Math.hypot(px - pr.x, py - pr.y);
+    if (d <= hit) {
+      const score = d - R;
+      if (!best || score < best.score) best = { body: b, score, d };
+    }
   }
   return best ? best.body : null;
 }
@@ -744,6 +761,11 @@ const btnZoomIn = document.getElementById('btnZoomIn');
 const btnZoomOut = document.getElementById('btnZoomOut');
 const btn3d = document.getElementById('btn3d');
 
+/* Mengetuk planet di bagian bawah layar bisa memunculkan kartu tepat
+   di bawah jari. Browser lalu mengirim click “hantu” ke kartu itu.
+   Waktu buka dipakai untuk mengabaikan click yang datang terlalu cepat. */
+let cardOpenedAt = 0;
+
 cardImg.addEventListener('load', () => cardImg.classList.add('loaded'));
 cardImg.addEventListener('error', () => {
   cardPhoto.hidden = true;
@@ -787,6 +809,7 @@ function focusBody(body) {
   }
 
   card.classList.add('show');
+  cardOpenedAt = performance.now();
   hint.hidden = true;
 
   playMelody(body);
@@ -803,6 +826,8 @@ function unfocus() {
 card.addEventListener('click', (e) => {
   // jangan tutup kartu saat orang tua menekan tombol speaker
   if (e.target?.closest?.('.say-btn')) return;
+  // abaikan click hantu yang muncul tepat setelah kartu dibuka
+  if (performance.now() - cardOpenedAt < 420) return;
   if (state.focused) {
     unfocus();
     note(392, { dur: 0.3, vol: 0.05 });
@@ -826,9 +851,9 @@ sayEn.addEventListener('click', (e) => {
   sayPlanetName('en', sayEn);
 });
 
-function handleTap(x, y) {
+function handleTap(x, y, pointerType = 'mouse') {
   hint.hidden = true;
-  const hit = pickAt(x, y);
+  const hit = pickAt(x, y, pointerType);
 
   if (hit) {
     focusBody(hit);
@@ -857,7 +882,15 @@ canvas.addEventListener('pointerdown', (e) => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
   if (pointers.size === 1) {
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw0: cam.tYaw, pitch0: cam.tPitch, moved: false };
+    drag = {
+      id: e.pointerId,
+      type: e.pointerType || 'mouse',
+      x: e.clientX,
+      y: e.clientY,
+      yaw0: cam.tYaw,
+      pitch0: cam.tPitch,
+      moved: false,
+    };
     pinch = null;
   } else if (pointers.size === 2) {
     drag = null;
@@ -869,7 +902,7 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('pointermove', (e) => {
   if (!pointers.has(e.pointerId)) {
     if (e.pointerType === 'mouse') {
-      canvas.style.cursor = pickAt(e.clientX, e.clientY) ? 'pointer' : 'grab';
+      canvas.style.cursor = pickAt(e.clientX, e.clientY, 'mouse') ? 'pointer' : 'grab';
     }
     return;
   }
@@ -885,7 +918,9 @@ canvas.addEventListener('pointermove', (e) => {
   if (drag && drag.id === e.pointerId) {
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) > 9) {
+    // Jari anak sering bergeser sedikit saat mengetuk; beri toleransi lebih besar.
+    const slop = drag.type === 'mouse' ? 9 : 14;
+    if (!drag.moved && Math.hypot(dx, dy) > slop) {
       drag.moved = true;
       canvas.style.cursor = 'grabbing';
       hint.hidden = true;
@@ -905,7 +940,7 @@ function endPointer(e, cancelled) {
 
   if (pointers.size === 0) {
     if (!cancelled && drag && drag.id === e.pointerId && !wasDrag) {
-      handleTap(e.clientX, e.clientY);
+      handleTap(e.clientX, e.clientY, drag.type);
     }
     drag = null;
     canvas.style.cursor = 'grab';
@@ -930,24 +965,33 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 /* ---------------------------------------------------------- */
 /* 16. TOMBOL                                                 */
 /* ---------------------------------------------------------- */
+function syncPauseButton() {
+  btnPause.classList.toggle('paused', state.paused);
+  btnPause.setAttribute('aria-label', state.paused ? 'Lanjutkan animasi' : 'Jeda animasi');
+}
+
 btnPause.addEventListener('click', () => {
   state.paused = !state.paused;
-  btnPause.textContent = state.paused ? '▶' : '⏸';
+  syncPauseButton();
   note(state.paused ? 330 : 494, { dur: 0.22, vol: 0.05 });
 });
+syncPauseButton();
 
 const SPEEDS = [0.4, 1, 2.2];
-const SPEED_LABELS = ['🐢', '1×', '🐇'];
+const SPEED_LABELS = ['0.4×', '1×', '2×'];
 let speedIndex = 1;
 btnSpeed.addEventListener('click', () => {
   speedIndex = (speedIndex + 1) % SPEEDS.length;
   state.speed = SPEEDS[speedIndex];
   btnSpeed.textContent = SPEED_LABELS[speedIndex];
+  btnSpeed.setAttribute('aria-label', 'Kecepatan ' + SPEED_LABELS[speedIndex]);
   note(550 + speedIndex * 90, { dur: 0.2, vol: 0.05 });
 });
 
 function syncSoundButton() {
-  btnSound.textContent = state.soundOn ? '🔊' : '🔇';
+  btnSound.classList.toggle('muted', !state.soundOn);
+  btnSound.setAttribute('aria-label', state.soundOn ? 'Matikan suara' : 'Nyalakan suara');
+  btnSound.setAttribute('title', state.soundOn ? 'Matikan suara' : 'Nyalakan suara');
 }
 syncSoundButton();
 
@@ -963,7 +1007,7 @@ btnReset.addEventListener('click', () => {
   unfocus();
   state.userZoom = 1;
   cam.tYaw = 0;
-  cam.tPitch = CAM_PITCH_3D;
+  cam.tPitch = defaultPitch();
   note(523.25, { dur: 0.25, vol: 0.05 });
 });
 
@@ -990,7 +1034,7 @@ function sync3DButton() {
 
 btn3d.addEventListener('click', () => {
   const goingFlat = cam.tPitch > 78 * RAD;
-  cam.tPitch = goingFlat ? CAM_PITCH_3D : CAM_PITCH_2D;
+  cam.tPitch = goingFlat ? defaultPitch() : CAM_PITCH_2D;
   note(goingFlat ? 600 : 420, { dur: 0.22, vol: 0.05 });
 });
 
