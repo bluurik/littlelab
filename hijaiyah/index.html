@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05081a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Huruf Hijaiyah — kenali 28 huruf hijaiyah inti. Ketuk huruf untuk melihat tulisan Arab, nama, cara baca, contoh, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <title>Huruf Hijaiyah · Little Lab</title>
+  <link rel="canonical" href="https://bluurik.github.io/littlelab/hijaiyah/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Huruf Hijaiyah · Little Lab" />
+  <meta property="og:description" content="Huruf Hijaiyah — kenali 28 huruf hijaiyah inti. Ketuk huruf untuk melihat tulisan Arab, nama, cara baca, contoh, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <meta property="og:url" content="https://bluurik.github.io/littlelab/hijaiyah/" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/hijaiyah/apple-touch-icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <script src="../theme-init.js"></script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Huruf Hijaiyah" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand">
+        <span class="brand-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M8.5 5v14" stroke="#7ee0b2" stroke-width="2.6" />
+            <path d="M13.5 8c1.6-1.8 3.8-1.8 5.2 0" stroke="#ffcf5c" stroke-width="2.1" />
+            <circle cx="18.8" cy="6" r="1.3" fill="#ffcf5c" />
+          </svg>
+        </span>
+        <span id="brandText" data-i18n="brand">Huruf Hijaiyah</span>
+      </div>
+      <a class="back" href="../index.html">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        <span>Little Lab</span>
+      </a>
+    </header>
+
+    <div class="subbar">
+      <p class="lead" id="lead" data-i18n="lead">Ketuk huruf hijaiyah untuk melihat tulisan dan namanya.</p>
+      <div class="toggles">
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4" />
+          </svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
+          </svg>
+        </button>
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
+          <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ummibar">
+      <div class="ummi-info">
+        <span class="ummi-tag" data-i18n="ummiTag">Metode Ummi · Jilid 1</span>
+        <span class="ummi-order" data-i18n="orderHint">Urutan Alif–Ya, dari kanan ke kiri</span>
+      </div>
+      <div class="mode" id="modeSwitch" role="group" aria-label="Tahap belajar">
+        <button class="mode-btn on" type="button" data-mode="huruf" aria-pressed="true" data-i18n="modeLetters">Huruf</button>
+        <button class="mode-btn" type="button" data-mode="fathah" aria-pressed="false" data-i18n="modeFathah">Fathah</button>
+      </div>
+    </div>
+
+    <main class="grid" id="grid" data-mode="hijaiyah" dir="rtl" aria-label="Huruf hijaiyah" data-i18n-aria="gridLabel"></main>
+
+    <footer class="credit">
+      <span><span id="creditLead" data-i18n="creditLead">Dibuat untuk</span> <strong>Besta</strong> <svg class="heart" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.3-9A5.4 5.4 0 0 1 12 5.6 5.4 5.4 0 0 1 21.3 12c-2.1 4.5-9.3 9-9.3 9Z"/></svg></span>
+      <small class="copyright">© 2026 Little Lab</small>
+    </footer>
+  </div>
+
+  <div class="detail" id="detail" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1">
+      <button class="close" id="dClose" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <button class="glyph-btn" id="dGlyphBtn" type="button" aria-label="Ketuk huruf untuk kejutan">
+        <span class="glyph arabic" id="dGlyph" lang="ar" dir="rtl">ا</span>
+      </button>
+
+      <div class="panel">
+        <div class="name-row">
+          <h2 class="dname" id="dName"><span id="dNameText">Alif</span> <span class="en" id="dEn"></span></h2>
+          <button class="say" id="dSayMain" type="button" aria-label="Dengarkan Alif" title="Dengarkan Alif">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5z" />
+              <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
+              <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="pron" id="dPron"></p>
+        <div class="fathah" id="dFathah"></div>
+        <div class="example" id="dExample"></div>
+        <div class="chips" id="dChips"></div>
+        <p class="fact" id="dFact"></p>
+        <div class="nav">
+          <button class="navbtn" id="dPrev" type="button" aria-label="Huruf berikutnya">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <span class="count" id="dCount">1 / 28</span>
+          <button class="navbtn" id="dNext" type="button" aria-label="Huruf sebelumnya">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <p class="hintline" id="hintline" data-i18n="hintline">Geser atau ketuk panah untuk pindah huruf</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

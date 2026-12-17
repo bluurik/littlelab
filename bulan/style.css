@@ -1,0 +1,180 @@
+/* Fase Bulan — Little Lab */
+:root {
+  --bg: #05081a;
+  --ink: #f4f1e6;
+  --muted: #aab3d6;
+  --card: #111733;
+  --line: rgba(255, 212, 121, 0.22);
+  --gold: #ffd479;
+  --chip: rgba(255, 212, 121, 0.14);
+}
+html[data-theme="light"] {
+  --bg: #f7f3ea;
+  --ink: #232038;
+  --muted: #5d5a78;
+  --card: #fffdf6;
+  --line: rgba(180, 130, 30, 0.3);
+  --gold: #b97e10;
+  --chip: rgba(255, 190, 60, 0.22);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 85% -5%, rgba(120, 110, 255, 0.22), transparent 60%),
+    radial-gradient(500px 360px at 0% 110%, rgba(255, 180, 60, 0.14), transparent 60%);
+}
+html[data-theme="light"] .bg { opacity: 0.5; }
+.wrap { position: relative; max-width: 640px; margin: 0 auto; padding: 18px 18px 30px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-ico {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 11px; background: #141b3d; border: 1px solid var(--line);
+}
+.back {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+}
+.subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 14px 0 16px;
+}
+.lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.toggles { display: flex; align-items: center; gap: 8px; flex: none; }
+.round-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.round-btn .ico-moon { display: none; }
+html[data-theme="light"] .round-btn .ico-sun { display: none; }
+html[data-theme="light"] .round-btn .ico-moon { display: block; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-weight: 800; font-size: 0.85rem;
+  padding: 9px 13px; cursor: pointer;
+}
+.lang-btn.on { background: var(--gold); color: #3a2a00; }
+
+/* langit malam: selalu gelap supaya Bulan bersinar, di tema apa pun */
+.sky {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #0a1030 0%, #141b45 70%, #1d2560 100%);
+  border: 1px solid rgba(255, 212, 121, 0.25);
+  padding: 26px 16px 20px;
+  text-align: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.star {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: #ffe9a3; box-shadow: 0 0 8px #ffd479;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.s1 { left: 9%; top: 14%; } .s2 { left: 20%; top: 62%; animation-delay: .5s; width: 4px; height: 4px; }
+.s3 { right: 12%; top: 20%; animation-delay: 1s; } .s4 { right: 22%; top: 70%; animation-delay: .3s; width: 4px; height: 4px; }
+.s5 { left: 38%; top: 8%; animation-delay: 1.4s; width: 4px; height: 4px; }
+.s6 { right: 38%; top: 86%; animation-delay: .8s; } .s7 { left: 6%; top: 86%; animation-delay: 1.8s; width: 4px; height: 4px; }
+.s8 { right: 6%; top: 46%; animation-delay: 2.1s; } .s9 { left: 14%; top: 38%; animation-delay: 1.2s; width: 3px; height: 3px; }
+@keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+.moon-btn {
+  position: relative; border: 0; background: transparent; cursor: pointer;
+  padding: 0; width: min(300px, 72vw); aspect-ratio: 1;
+  animation: floaty 7s ease-in-out infinite;
+}
+.moon-btn svg { width: 100%; height: 100%; display: block; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst span {
+  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+  margin: -4px; border-radius: 50%; background: #ffd479; opacity: 0;
+}
+.burst.go span { animation: burst-out .7s ease-out forwards; }
+@keyframes burst-out {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); }
+}
+.tonight {
+  margin: 6px 0 0; color: #ffe9a3; font-weight: 800; font-size: 1.02rem;
+}
+
+.panel {
+  margin-top: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 28px;
+  padding: 20px 20px 16px; text-align: center;
+}
+.name-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pname { margin: 0; font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1.15; }
+.pname .en { color: var(--muted); font-size: 0.55em; font-weight: 700; }
+.say {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  border: 0; background: var(--gold); color: #3a2a00; cursor: pointer;
+  display: grid; place-items: center;
+}
+html[data-theme="light"] .say { background: #ffc94f; }
+.pron { margin: 4px 0 0; color: var(--muted); font-weight: 700; }
+.chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip {
+  background: var(--chip); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 13px; font-weight: 800; font-size: 0.88rem;
+}
+.fact { margin: 14px auto 0; max-width: 46ch; line-height: 1.55; font-size: 1.02rem; }
+
+.nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+.navbtn {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.count { font-weight: 800; color: var(--muted); min-width: 52px; }
+
+.minis { display: flex; justify-content: center; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+.mini {
+  border: 2px solid transparent; background: #141b3d; cursor: pointer;
+  width: 52px; height: 52px; border-radius: 16px; padding: 5px;
+}
+.mini svg { width: 100%; height: 100%; display: block; }
+.mini.on { border-color: var(--gold); transform: scale(1.08); }
+
+.action-row { margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.play-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--gold); color: #3a2a00;
+  font: inherit; font-weight: 800; font-size: 1rem; padding: 13px 22px;
+}
+html[data-theme="light"] .play-btn { background: #ffc94f; }
+.tonight-btn { display: inline-flex; align-items: center; gap: 8px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: #2b3a8f; color: #ffe9a3;
+  font: inherit; font-weight: 800; font-size: 1rem; padding: 13px 22px;
+}
+.explain { margin: 18px auto 0; max-width: 52ch; color: var(--muted); line-height: 1.55; font-size: 0.95rem; }
+.hintline { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; opacity: .85; }
+
+.credit {
+  margin-top: 22px; display: flex; justify-content: space-between; gap: 12px;
+  color: var(--muted); font-size: 0.92rem;
+}
+.copyright { font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-btn, .star { animation: none; }
+}
+@media (max-width: 420px) {
+  .mini { width: 44px; height: 44px; border-radius: 13px; }
+  .lead { font-size: 0.92rem; }
+}

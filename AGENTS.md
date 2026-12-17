@@ -7,7 +7,8 @@ Instruksi untuk agent AI mana pun yang mengerjakan proyek ini
 
 Little Lab — app sains balita statis "dibuat untuk Besta", tanpa
 library/build step/akun/iklan/skor. Hub (`index.html`) + Tata Surya
-(`solar/`) + Mengenal Hewan (`hewan/`) + 4 halaman orang tua
+(`solar/`) + Mengenal Hewan (`hewan/`) + Alfabet (`alfabet/`) +
+Huruf Hijaiyah (`hijaiyah/`) + 4 halaman orang tua
 (`panduan.html`, `ketentuan.html`, `privasi.html`, `donasi.html`).
 Repo publik: github.com/bluurik/littlelab (GPL-3.0), target hosting
 GitHub Pages `bluurik.github.io/littlelab`.
@@ -35,6 +36,20 @@ GitHub Pages `bluurik.github.io/littlelab`.
 - Halaman orang tua: blok `data-lang="id"` / `data-lang="en"`.
   Hub: kunci i18n di `hub.js`. Hewan: `name/info/fact/pron` per bahasa.
 - Ikon: SVG hand-coded, bukan emoji (emoji hanya di info chip hewan).
+- Alfabet (`alfabet/`) dan Huruf Hijaiyah (`hijaiyah/`) adalah dua
+  halaman dan dua menu hub terpisah. Alfabet berisi 26 huruf A–Z
+  dengan ilustrasi contoh kata SVG inline (`#art-a`–`#art-z`) dan
+  warna per huruf; pasangan contoh ID/EN memakai objek yang sama
+  supaya ilustrasinya konsisten. Hijaiyah berisi 28 huruf inti dengan
+  grid kanan-ke-kiri (Alif di kanan atas) dan mode Metode Ummi
+  `Huruf` / `Fathah` (urutan Alif–Ya; jangan menyalin materi buku Ummi
+  berhak cipta). Navigasi detail Hijaiyah mengikuti RTL: panah
+  kiri/swipe kiri = huruf berikutnya, panah kanan/swipe kanan =
+  sebelumnya. Teks, contoh, dan panduan cara baca wajib dua bahasa.
+  Speaker utama memakai bahasa aktif; di Hijaiyah, speaker Arab
+  mencoba voice `ar-SA` lalu kembali ke nama Latin bila voice Arab
+  tidak tersedia, dan baris fathah punya speaker sendiri dengan
+  fallback bunyi pendek (`a`, `ba`, `ta`, ...).
 - Foto hewan: `hewan/img/<id>.jpg`, 640×480, lisensi bebas Wikimedia
   Commons, kredit wajib dicatat di tabel `hewan/README.md`.
   **Cek visual foto sebelum pasang** — hasil pencarian Commons sering
@@ -51,4 +66,4 @@ GitHub Pages `bluurik.github.io/littlelab`.
 - OG/canonical mengarah ke `https://bluurik.github.io/littlelab`.
   Halaman baru wajib ikut pola meta yang sama.
 - Belum ada manifest/service worker (offline = file lokal).
-  Fase Bulan masih kartu "Segera" — jangan bangun tanpa instruksi.
+  Fase Bulan (`bulan/`) sudah dibangun 2026-12-17 atas instruksi Fahrur (8 fase, fase malam ini perkiraan sinodis).

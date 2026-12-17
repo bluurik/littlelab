@@ -26,7 +26,7 @@ const PLANETS = [
   {
     id: 'sun', name: 'Matahari', en: 'Sun', r: 48, orbit: 0, period: 0, ang: 0,
     c1: '#fffbd8', c2: '#ffc63b', c3: '#f08a12',
-    photo: 'img/sun.jpg',
+    photo: 'img/sun.webp',
     say: 'Matahari adalah bintang di tengah tata surya.',
     info: [
       ['🌡️', '5.500 °C di permukaannya'],

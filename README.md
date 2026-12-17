@@ -15,7 +15,9 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: GPL-3.0
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
 | `hewan/` | Mengenal Hewan (49 hewan, tab Semua + 4 kelompok; foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
-| `bulan/` | Fase Bulan | segera |
+| `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, contoh, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
+| `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, speaker ID/EN/Arab, mode terang/gelap, ID/EN) | ✅ siap |
+| `bulan/` | Fase Bulan (8 fase, Bulan SVG diketuk/digeser, fase malam ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 
 ### Halaman untuk orang tua
 
@@ -31,20 +33,32 @@ terang/gelap, dan bisa dibuka langsung dari hub.
 
 ## Tema & bahasa
 
-Hub Little Lab, **Mengenal Hewan**, dan keempat halaman orang tua punya tombol
-**matahari/bulan** (mode terang/gelap) dan pilihan bahasa **ID | EN**. Ikon
-memakai SVG supaya tajam di layar HP. Pilihan tersimpan di browser
+Hub Little Lab, **Mengenal Hewan**, **Alfabet**, **Huruf Hijaiyah**, **Fase Bulan**, dan keempat
+halaman orang tua punya tombol **matahari/bulan** (mode terang/gelap) dan pilihan
+bahasa **ID | EN**. Ikon memakai SVG supaya tajam di layar HP. Pilihan tersimpan di browser
 (`localStorage`) dengan kunci `littlelab.theme` dan `littlelab.lang`, jadi ikut
 terbawa saat pindah antara hub, app, dan halaman informasi. Halaman orang tua
 memakai `pages.css`, `pages.js`, dan `theme-init.js` bersama.
 
 ## Suara pengucapan
 
-**Tata Surya** dan **Mengenal Hewan** punya tombol **speaker** untuk mendengar
-pengucapan nama dalam bahasa Indonesia dan Inggris. Tata Surya juga otomatis
-membacakan penjelasan singkat saat planet diketuk. Di kartu hewan, speaker di
-samping nama mengucapkan nama sesuai bahasa aktif, sedangkan speaker di baris
-cara baca mengucapkan nama dari bahasa satunya.
+**Tata Surya**, **Mengenal Hewan**, **Alfabet**, **Huruf Hijaiyah**, dan **Fase Bulan** punya
+tombol **speaker** untuk mendengar pengucapan nama dalam bahasa Indonesia dan
+Inggris. Tata Surya juga otomatis membacakan penjelasan singkat saat planet
+diketuk. Di kartu hewan, speaker di samping nama mengucapkan nama sesuai bahasa
+aktif, sedangkan speaker di baris cara baca mengucapkan nama dari bahasa satunya.
+
+Di **Alfabet**, speaker utama mengucapkan nama huruf sesuai bahasa aktif,
+sedangkan speaker di baris cara baca mengucapkan nama dari bahasa satunya.
+Contoh kata Indonesia/English memakai objek yang sama supaya satu ilustrasi
+SVG cocok untuk kedua bahasa. Di **Huruf Hijaiyah**, grid tampil dari kanan ke
+kiri dengan urutan Alif–Ya dan mode **Huruf** / **Fathah** yang mengikuti alur
+umum Metode Ummi Jilid 1. Speaker utama mengucapkan nama Latin sesuai bahasa
+aktif; tombol speaker di baris cara baca mencoba voice Arab (`ar-SA`) bila
+perangkat menyediakannya, lalu kembali ke nama Latin kalau voice Arab tidak
+tersedia. Baris fathah punya speaker sendiri yang mengucapkan bacaan fathah
+dengan voice Arab, atau bunyi pendeknya (`a`, `ba`, `ta`, ...) dengan voice
+bahasa aktif.
 
 Suara memakai **Web Speech API** (voice bawaan browser/perangkat), bukan file
 MP3. Jadi tidak ada audio yang perlu diunduh dan app tetap ringan. Kualitas dan
@@ -54,8 +68,10 @@ sebagai teks, jadi app tetap bisa dipakai kalau suara tidak tersedia.
 
 ## HP & tablet
 
-Layout dibuat untuk layar sentuh: kartu besar, 2 kolom di HP dan 3 kolom di
-tablet, serta popup yang mengikuti tinggi layar browser (`100dvh`). Di HP,
+Layout dibuat untuk layar sentuh: kartu besar, grid yang menyesuaikan lebar
+layar (1 kolom di HP untuk hub, 3 kolom huruf di HP, 2–3 kolom hub dan 4–6 kolom
+huruf di tablet/desktop), serta popup yang mengikuti tinggi layar browser
+(`100dvh`). Di HP,
 efek blur kaca dimatikan supaya gulir lebih ringan dan popup lebih andal, dan
 ketukan kartu dibuka lewat sentuhan (`pointerup`) dengan pengaman terhadap
 klik susulan Safari iOS. Tombol speaker dibuat 40–46 px supaya mudah ditekan
@@ -75,7 +91,8 @@ Semua halaman memakai ikon navigasi SVG (bukan emoji) dan menampilkan
 ## Cara membuka
 
 1. Klik dua kali `index.html` → muncul halaman **Little Lab**.
-2. Pilih kartu **Tata Surya** atau **Mengenal Hewan**.
+2. Pilih kartu **Tata Surya**, **Mengenal Hewan**, **Alfabet**,
+   **Huruf Hijaiyah**, atau **Fase Bulan**.
 
 Atau lewat server lokal:
 
@@ -85,6 +102,9 @@ python3 -m http.server 8000
 # hub:            http://localhost:8000
 # tata surya:     http://localhost:8000/solar/
 # mengenal hewan: http://localhost:8000/hewan/
+# alfabet:        http://localhost:8000/alfabet/
+# huruf hijaiyah: http://localhost:8000/hijaiyah/
+# fase bulan:     http://localhost:8000/bulan/
 # panduan:        http://localhost:8000/panduan.html
 # ketentuan:      http://localhost:8000/ketentuan.html
 # privasi:        http://localhost:8000/privasi.html
@@ -93,22 +113,11 @@ python3 -m http.server 8000
 
 ## Menambah app baru
 
-1. Buat folder baru (misalnya `bulan/`) berisi `index.html`, CSS, dan JS-nya
-   sendiri.
-2. Buka `index.html` di root, ganti kartu "Fase Bulan" menjadi:
-
-   ```html
-   <a class="app" href="bulan/index.html">
-     <div class="thumb moon"><!-- SVG bulan: salin dari kartu "Segera" --></div>
-     <div class="txt">
-       <h2>Fase Bulan <small>Moon Phases</small></h2>
-       <p>Lihat Bulan berubah bentuk dari malam ke malam.</p>
-     </div>
-     <span class="go">Buka →</span>
-   </a>
-   ```
-
-3. Hapus kelas `soon` dan badge "Segera".
+1. Buat folder baru (misalnya `bintang/`) berisi `index.html`, CSS, dan
+   JS-nya sendiri, plus `icon.svg`, `apple-touch-icon.png`, `README.md`.
+2. Buka `index.html` di root dan tambahkan kartu app-nya, mengikuti pola
+   kartu yang sudah ada (thumb SVG, judul + small, deskripsi, meta,
+   "Buka →"), lalu tambahkan kunci i18n ID/EN-nya di `hub.js`.
 
 Tiap app sengaja dibuat **mandiri** (HTML/CSS/JS sendiri, tanpa library) supaya
 mudah ditambah atau dihapus tanpa mengganggu app lain.
@@ -137,6 +146,8 @@ alamatnya:
 - Hub: `https://bluurik.github.io/littlelab/`
 - Tata Surya: `https://bluurik.github.io/littlelab/solar/`
 - Mengenal Hewan: `https://bluurik.github.io/littlelab/hewan/`
+- Alfabet: `https://bluurik.github.io/littlelab/alfabet/`
+- Huruf Hijaiyah: `https://bluurik.github.io/littlelab/hijaiyah/`
 - Panduan orang tua: `https://bluurik.github.io/littlelab/panduan.html`
 
 Catatan: belum ada manifest/service worker, jadi versi GitHub Pages butuh
@@ -155,9 +166,15 @@ menautkan Meiword Little (`meiword.id/little`) dan Meiword Spell
   Mengenal Hewan.
 - `solar/icon.svg` dan `solar/apple-touch-icon.png` — versi planet bercincin
   untuk Tata Surya.
+- `alfabet/icon.svg` dan `alfabet/apple-touch-icon.png` — versi huruf A dan a
+  untuk Alfabet.
+- 26 ilustrasi contoh kata Alfabet ditanam sebagai `<symbol>` SVG inline di
+  `alfabet/index.html` (`#art-a` sampai `#art-z`), tanpa file gambar eksternal.
+- `hijaiyah/icon.svg` dan `hijaiyah/apple-touch-icon.png` — versi alif dengan
+  aksen bulan sabit dan bintang untuk Huruf Hijaiyah.
 - Ikon navigasi (kembali, matahari/bulan, panah, tutup, putar, suara, zoom,
-  kelompok hewan) ditanam sebagai SVG di halaman, jadi tidak perlu file gambar
-  tambahan dan tampil tajam di semua ukuran layar.
+  kelompok hewan, ikon huruf) ditanam sebagai SVG di halaman, jadi tidak perlu
+  file gambar tambahan dan tampil tajam di semua ukuran layar.
 
 ## Kredit
 

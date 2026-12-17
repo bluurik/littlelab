@@ -12,50 +12,34 @@
       docTitle: 'Little Lab · sains kecil untuk anak',
       metaDesc: 'Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta.',
       appsLabel: 'Daftar aplikasi',
-      eyebrow: 'Rumah kecil untuk rasa ingin tahu',
       tagline: 'Laboratorium kecil untuk rasa ingin tahu yang besar.',
-      meta: 'Simulasi sains sederhana untuk balita',
-      tagsLabel: 'Keunggulan Little Lab',
-      tagOffline: 'Tanpa akun',
-      tagNoAds: 'Tanpa iklan',
-      tagFree: 'Gratis dimainkan',
-      exploreKicker: 'Pilih petualangan',
-      exploreTitle: 'Ayo jelajahi',
-      exploreDesc: 'Satu ketukan, satu pertanyaan baru. Semua bisa dimainkan bersama.',
       solarTitle: 'Tata Surya',
-      solarSmall: 'Solar System',
       solarAlt: 'Matahari',
-      solarDesc: 'Ketuk planet, lihat foto aslinya, dan dengar namanya. Bisa diputar dan di-zoom.',
       solarMeta: 'Foto asli · suara ID/EN',
       hewanTitle: 'Mengenal Hewan',
-      hewanSmall: 'Animals',
       hewanAlt: 'Singa',
-      hewanDesc: 'Ketuk hewan untuk melihat foto aslinya, nama Indonesia–Inggris, dan fakta singkat.',
       hewanMeta: 'Foto asli · fakta singkat',
+      alfabetTitle: 'Alfabet',
+      alfabetMeta: '26 huruf · suara',
+      hijaiyahTitle: 'Huruf Hijaiyah',
+      hijaiyahMeta: '28 huruf · suara',
       moonTitle: 'Fase Bulan',
-      moonSmall: 'Moon Phases',
-      moonDesc: 'Lihat Bulan berubah bentuk dari malam ke malam.',
-      moonMeta: 'Sedang disiapkan',
-      open: 'Buka →',
-      soon: 'Segera',
+      moonMeta: '8 fase · suara',
       wonderKicker: 'Pertanyaan kecil hari ini',
       wonderNext: 'Tanya lagi',
-      parentsKicker: 'Untuk orang tua',
-      parentsTitle: 'Tenang, semuanya sudah disiapkan.',
-      parentsDesc: 'Tidak ada akun, iklan, atau skor. Baca panduan singkat, cek privasi, atau dukung Little Lab lewat halaman di bawah.',
+      menuLabel: 'Menu untuk orang tua',
+      mascotLabel: 'Sapa maskot Little Lab',
+      greeting: 'Halo! Ayo main!',
+      tonight: 'Malam ini: ',
       parentsNavLabel: 'Halaman untuk orang tua',
       guideTitle: 'Panduan Orang Tua',
-      guideSmall: 'Cara main & ide bertanya',
       termsTitle: 'Ketentuan',
-      termsSmall: 'Aturan pemakaian',
       privacyTitle: 'Privasi',
-      privacySmall: 'Aman & tanpa iklan',
       donateTitle: 'Donasi',
-      donateSmall: 'Dukung Little Lab',
       littleTitle: 'Meiword Little',
-      littleSmall: 'Flashcard Inggris usia 3–6 tahun',
+      littleMeta: 'Flashcard Inggris · usia 3–6',
       spellTitle: 'Meiword Spell',
-      spellSmall: 'Game susun kata bahasa Inggris',
+      spellMeta: 'Game susun kata Inggris',
       madeLead: 'Dibuat untuk',
       hintline: 'Untuk balita yang suka bertanya “kenapa?”',
       themeToLight: 'Ganti ke mode terang',
@@ -66,50 +50,34 @@
       docTitle: 'Little Lab · little science for kids',
       metaDesc: 'Little Lab — simple science simulations for kids. Made for Besta.',
       appsLabel: 'App list',
-      eyebrow: 'A little home for big curiosity',
       tagline: 'A little lab for big curiosity.',
-      meta: 'Simple science simulations for little ones',
-      tagsLabel: 'Why Little Lab',
-      tagOffline: 'No account',
-      tagNoAds: 'No ads',
-      tagFree: 'Free to play',
-      exploreKicker: 'Pick an adventure',
-      exploreTitle: 'Let’s explore',
-      exploreDesc: 'One tap, one new question. Everything is made to play together.',
       solarTitle: 'Solar System',
-      solarSmall: 'Tata Surya',
       solarAlt: 'Sun',
-      solarDesc: 'Tap a planet, see its real photo, and hear its name. Spin it and zoom in.',
       solarMeta: 'Real photos · ID/EN sound',
       hewanTitle: 'Animals',
-      hewanSmall: 'Mengenal Hewan',
       hewanAlt: 'Lion',
-      hewanDesc: 'Tap an animal to see its real photo, Indonesian and English names, and a short fact.',
       hewanMeta: 'Real photos · short facts',
+      alfabetTitle: 'Alphabet',
+      alfabetMeta: '26 letters · sound',
+      hijaiyahTitle: 'Hijaiyah Letters',
+      hijaiyahMeta: '28 letters · sound',
       moonTitle: 'Moon Phases',
-      moonSmall: 'Fase Bulan',
-      moonDesc: 'Watch the Moon change shape night after night.',
-      moonMeta: 'Coming soon',
-      open: 'Open →',
-      soon: 'Soon',
+      moonMeta: '8 phases · sound',
       wonderKicker: 'A little question for today',
       wonderNext: 'Another one',
-      parentsKicker: 'For grown-ups',
-      parentsTitle: 'Everything is ready. Take a breath.',
-      parentsDesc: 'No accounts, ads, or scores. Read the short guide, check privacy, or support Little Lab on the pages below.',
+      menuLabel: 'Menu for grown-ups',
+      mascotLabel: 'Say hi to the Little Lab mascot',
+      greeting: "Hi! Let's play!",
+      tonight: 'Tonight: ',
       parentsNavLabel: 'Pages for grown-ups',
       guideTitle: 'Parent Guide',
-      guideSmall: 'How to play & what to ask',
       termsTitle: 'Terms',
-      termsSmall: 'Fair use',
       privacyTitle: 'Privacy',
-      privacySmall: 'Safe & ad-free',
       donateTitle: 'Donate',
-      donateSmall: 'Support Little Lab',
       littleTitle: 'Meiword Little',
-      littleSmall: 'English flashcards for ages 3–6',
+      littleMeta: 'English flashcards · ages 3–6',
       spellTitle: 'Meiword Spell',
-      spellSmall: 'English word-building game',
+      spellMeta: 'English word-building game',
       madeLead: 'Made for',
       hintline: 'For little ones who love asking “why?”',
       themeToLight: 'Switch to light mode',
@@ -151,6 +119,38 @@
   const langBtns = Array.from(langSwitch.querySelectorAll('.lang-btn'));
   const wonderQ = document.getElementById('wonderQ');
   const btnWonder = document.getElementById('btnWonder');
+  const btnMenu = document.getElementById('btnMenu');
+  const menuPanel = document.getElementById('menuPanel');
+  const loveBtn = document.querySelector('.love-btn');
+  const btnMascot = document.getElementById('btnMascot');
+  const tonightText = document.getElementById('tonightText');
+  const tonightLit = document.getElementById('tonightLit');
+
+  const PHASE_NAMES = {
+    id: ['Bulan Baru', 'Sabit Muda', 'Paruh Pertama', 'Cembung Muda', 'Bulan Purnama', 'Cembung Tua', 'Paruh Terakhir', 'Sabit Tua'],
+    en: ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'],
+  };
+
+  /* fase kira-kira malam ini (siklus sinodis, sama seperti app bulan/) */
+  function tonightF() {
+    const synodic = 29.530588853;
+    const ref = Date.UTC(2000, 0, 6, 18, 14);
+    let age = ((Date.now() - ref) / 86400000) % synodic;
+    if (age < 0) age += synodic;
+    return age / synodic;
+  }
+  function litPath(f, cx, cy, r) {
+    const k = Math.cos(2 * Math.PI * f);
+    const rx = Math.max(0.01, r * Math.abs(k));
+    const top = cx + ' ' + (cy - r), bot = cx + ' ' + (cy + r);
+    if (f < 0.5) return 'M' + top + ' A' + r + ' ' + r + ' 0 0 1 ' + bot + ' A' + rx + ' ' + r + ' 0 0 ' + (k > 0 ? 0 : 1) + ' ' + top + ' Z';
+    return 'M' + top + ' A' + r + ' ' + r + ' 0 0 0 ' + bot + ' A' + rx + ' ' + r + ' 0 0 ' + (k > 0 ? 1 : 0) + ' ' + top + ' Z';
+  }
+  function renderTonight() {
+    const f = tonightF();
+    if (tonightLit) tonightLit.setAttribute('d', litPath(f, 30, 30, 24));
+    if (tonightText) tonightText.textContent = T().tonight + PHASE_NAMES[lang][Math.round(f * 8) % 8];
+  }
   let wonderIndex = 0;
   const i18nEls = Array.from(document.querySelectorAll('[data-i18n]'));
   const i18nAria = Array.from(document.querySelectorAll('[data-i18n-aria]'));
@@ -191,6 +191,10 @@
     if (btnWonder) btnWonder.setAttribute('aria-label', lang === 'en' ? 'Show another question' : 'Tampilkan pertanyaan lain');
 
     langSwitch.setAttribute('aria-label', t.langLabel);
+    if (btnMenu) btnMenu.setAttribute('aria-label', t.menuLabel);
+    if (loveBtn) { loveBtn.setAttribute('aria-label', t.donateTitle); loveBtn.title = t.donateTitle; }
+    if (btnMascot) btnMascot.setAttribute('aria-label', t.mascotLabel);
+    renderTonight();
     for (const b of langBtns) {
       const on = b.dataset.lang === lang;
       b.classList.toggle('on', on);
@@ -221,6 +225,60 @@
     btnWonder.classList.remove('spin');
     void btnWonder.offsetWidth;
     btnWonder.classList.add('spin');
+  });
+
+  function setMenu(open) {
+    if (!menuPanel || !btnMenu) return;
+    menuPanel.hidden = !open;
+    btnMenu.setAttribute('aria-expanded', String(open));
+  }
+  btnMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenu(menuPanel.hidden);
+  });
+  document.addEventListener('click', (e) => {
+    if (menuPanel && !menuPanel.hidden && !menuPanel.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  btnMascot?.addEventListener('click', () => {
+    btnMascot.classList.remove('jump');
+    void btnMascot.offsetWidth;
+    btnMascot.classList.add('jump');
+    const burst = document.getElementById('mascotBurst');
+    if (burst) {
+      burst.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const s = document.createElement('span');
+        const a = (i / 10) * Math.PI * 2;
+        s.style.setProperty('--dx', Math.cos(a) * 74 + 'px');
+        s.style.setProperty('--dy', Math.sin(a) * 74 + 'px');
+        burst.appendChild(s);
+      }
+      burst.classList.remove('go');
+      void burst.offsetWidth;
+      burst.classList.add('go');
+    }
+    /* suara sapaan: file Edge TTS di audio/ (generate dari Mac,
+       lihat WORKING.md); fallback suara browser bila file belum ada */
+    const greetingAudio = new Audio(lang === 'en' ? 'audio/hi-lets-play.mp3' : 'audio/halo-ayo-main.mp3');
+    greetingAudio.play().catch(() => speakGreeting());
+    function speakGreeting() {
+    try {
+      const u = new SpeechSynthesisUtterance(T().greeting);
+      u.lang = lang === 'en' ? 'en-US' : 'id-ID';
+      u.rate = 0.9;
+      u.pitch = 1.15;
+      const voices = window.speechSynthesis.getVoices();
+      for (const v of voices) {
+        if (v.lang && v.lang.toLowerCase().indexOf(u.lang.slice(0, 2)) === 0) { u.voice = v; break; }
+      }
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* suara tidak tersedia */ }
+    }
   });
 
   applyLang();
