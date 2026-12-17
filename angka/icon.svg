@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Angka &amp; Hitung">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2a5c" />
+      <stop offset="1" stop-color="#080d24" />
+    </linearGradient>
+    <radialGradient id="glow" cx="34%" cy="30%" r="68%">
+      <stop offset="0" stop-color="#ffd479" stop-opacity=".26" />
+      <stop offset="1" stop-color="#ffd479" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+  <rect width="64" height="64" rx="15" fill="url(#glow)" />
+  <path d="M11 25l6-4.5V49" fill="none" stroke="#ffd479" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M27 25c0-4 3-7 7-7s7 3 7 7c0 8-14 11-14 21h15" fill="none" stroke="#8ed1ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M49 20c3-3 9-3 11 1 1.5 3-.5 6-4 7 4 1 7 4 5 9-2 5-9 6-14 3" fill="none" stroke="#7ee0b2" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="52" cy="12" r="2.2" fill="#ffd479" opacity=".9" />
+  <circle cx="10" cy="56" r="1.7" fill="#8ed1ff" opacity=".8" />
+</svg>

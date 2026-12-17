@@ -66,6 +66,7 @@ html[data-theme="light"] .round-btn .ico-moon { display: block; }
   padding: 9px 13px; cursor: pointer;
 }
 .lang-btn.on { background: var(--gold); color: #3a2a00; }
+html[data-theme="light"] .lang-btn.on { background: #ffc94f; color: #3a2a00; }
 
 /* adegan langit: kiri terang, kanan gelap — tetap kontras di dua tema */
 .scene {

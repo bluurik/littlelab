@@ -14,7 +14,7 @@
   <meta property="og:title" content="Fase Bulan · Little Lab" />
   <meta property="og:description" content="Fase Bulan — lihat Bulan berubah bentuk dari malam ke malam: bulan baru, sabit, paruh, cembung, sampai purnama. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
   <meta property="og:url" content="https://bluurik.github.io/littlelab/bulan/" />
-  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/bulan/apple-touch-icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
@@ -93,12 +93,12 @@
                 <stop offset="60%" stop-color="#ffe3a3" />
                 <stop offset="100%" stop-color="#ffd479" />
               </radialGradient>
-              <clipPath id="moon-clip"><circle cx="150" cy="150" r="104" /></clipPath>
+              <clipPath id="moon-lit-clip"><path id="moonLitClip" d="" /></clipPath>
             </defs>
             <circle cx="150" cy="150" r="118" fill="#ffd479" opacity="0.14" />
             <circle cx="150" cy="150" r="104" fill="#232a4a" />
             <path id="moonLit" fill="url(#moon-lit)" d="" />
-            <g clip-path="url(#moon-clip)" fill="#e8c87e" opacity="0.55">
+            <g clip-path="url(#moon-lit-clip)" fill="#e8c87e" opacity="0.55">
               <circle cx="112" cy="118" r="15" />
               <circle cx="182" cy="98" r="10" />
               <circle cx="196" cy="176" r="17" />
@@ -109,7 +109,7 @@
           </svg>
           <span class="burst" id="burst" aria-hidden="true"></span>
         </button>
-        <p class="tonight" id="tonight" hidden></p>
+        <p class="tonight" id="tonight" role="status" hidden></p>
       </section>
 
       <section class="panel">

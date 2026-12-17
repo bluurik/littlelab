@@ -377,6 +377,163 @@ const ANIMALS = [
     },
     pron: { en: 'wulf', id: 'se-ree-GAH-lah' },
   },
+  {
+    id: 'beruang-kutub', group: 'liar',
+    name: { id: 'Beruang Kutub', en: 'Polar Bear' },
+    info: {
+      id: [['❄️', 'Tinggal di salju'], ['🏊', 'Berenang hebat']],
+      en: [['❄️', 'Lives in the snow'], ['🏊', 'Great swimmer']],
+    },
+    fact: {
+      id: 'Beruang kutub berbulu putih tebal supaya hangat di salju. Dia juga berenang sangat hebat.',
+      en: 'Polar bears have thick white fur to stay warm in the snow. They are great swimmers too.',
+    },
+    pron: { en: 'POH-ler bair', id: 'beh-roo-AHNG KOO-toob' },
+  },
+
+  {
+    id: 'koala', group: 'liar',
+    name: { id: 'Koala', en: 'Koala' },
+    info: {
+      id: [['🐨', 'Tinggal di pohon'], ['🌿', 'Makan daun']],
+      en: [['🐨', 'Lives in trees'], ['🌿', 'Eats leaves']],
+    },
+    fact: {
+      id: 'Koala suka tidur lama di pohon dan makan daun eukaliptus.',
+      en: 'Koalas sleep a long time in trees and eat eucalyptus leaves.',
+    },
+    pron: { en: 'koh-AH-luh', id: 'koh-AH-lah' },
+  },
+  {
+    id: 'flamingo', group: 'liar',
+    name: { id: 'Flamingo', en: 'Flamingo' },
+    info: {
+      id: [['🦩', 'Berwarna pink'], ['🦵', 'Kaki panjang']],
+      en: [['🦩', 'Pink feathers'], ['🦵', 'Long legs']],
+    },
+    fact: {
+      id: 'Bulu flamingo berwarna pink karena makanan yang dimakannya.',
+      en: 'A flamingo\'s feathers are pink because of the food it eats.',
+    },
+    pron: { en: 'fluh-MING-goh', id: 'flah-MING-goh' },
+  },
+  {
+    id: 'merak', group: 'liar',
+    name: { id: 'Merak', en: 'Peacock' },
+    info: {
+      id: [['🦚', 'Ekor indah'], ['👁️', 'Seperti mata']],
+      en: [['🦚', 'Beautiful tail'], ['👁️', 'Eye-like spots']],
+    },
+    fact: {
+      id: 'Merak jantan membuka ekornya yang indah seperti kipas besar.',
+      en: 'A male peacock opens its beautiful tail like a big fan.',
+    },
+    pron: { en: 'PEE-kok', id: 'meh-RAHK' },
+  },
+  {
+    id: 'kuda-nil', group: 'liar',
+    name: { id: 'Kuda Nil', en: 'Hippopotamus' },
+    info: {
+      id: [['🦛', 'Badan besar'], ['💧', 'Suka berendam']],
+      en: [['🦛', 'Big body'], ['💧', 'Loves the water']],
+    },
+    fact: {
+      id: 'Kuda nil suka berendam di air supaya badannya tetap sejuk.',
+      en: 'Hippos love to soak in water to keep their bodies cool.',
+    },
+    pron: { en: 'hip-uh-POT-uh-mus', id: 'KOO-dah NEEL' },
+  },
+  {
+    id: 'badak', group: 'liar',
+    name: { id: 'Badak', en: 'Rhinoceros' },
+    info: {
+      id: [['🦏', 'Punya cula'], ['🌿', 'Makan tumbuhan']],
+      en: [['🦏', 'Has a horn'], ['🌿', 'Eats plants']],
+    },
+    fact: {
+      id: 'Badak punya cula di hidungnya dan suka makan rumput serta daun.',
+      en: 'A rhinoceros has a horn on its nose and eats grass and leaves.',
+    },
+    pron: { en: 'ry-NOS-uh-rus', id: 'BAH-dahk' },
+  },
+  {
+    id: 'cheetah', group: 'liar',
+    name: { id: 'Cheetah', en: 'Cheetah' },
+    info: {
+      id: [['🐆', 'Berbintik'], ['💨', 'Lari cepat']],
+      en: [['🐆', 'Has spots'], ['💨', 'Runs fast']],
+    },
+    fact: {
+      id: 'Cheetah adalah hewan darat tercepat di dunia.',
+      en: 'The cheetah is the fastest land animal in the world.',
+    },
+    pron: { en: 'CHEE-tuh', id: 'CHEE-tah' },
+  },
+  {
+    id: 'gorila', group: 'liar',
+    name: { id: 'Gorila', en: 'Gorilla' },
+    info: {
+      id: [['🦍', 'Kuat sekali'], ['🌿', 'Makan tumbuhan']],
+      en: [['🦍', 'Very strong'], ['🌿', 'Eats plants']],
+    },
+    fact: {
+      id: 'Gorila adalah kera terbesar dan suka makan daun serta buah.',
+      en: 'Gorillas are the largest apes and love to eat leaves and fruit.',
+    },
+    pron: { en: 'guh-RIL-uh', id: 'goh-REE-lah' },
+  },
+  {
+    id: 'unta', group: 'liar',
+    name: { id: 'Unta', en: 'Camel' },
+    info: {
+      id: [['🐪', 'Punya punuk'], ['🏜️', 'Tinggal di gurun']],
+      en: [['🐪', 'Has a hump'], ['🏜️', 'Lives in the desert']],
+    },
+    fact: {
+      id: 'Punuk unta menyimpan lemak, jadi unta kuat berjalan jauh di gurun.',
+      en: 'A camel\'s hump stores fat, so it can walk far in the desert.',
+    },
+    pron: { en: 'KAM-uhl', id: 'OON-tah' },
+  },
+  {
+    id: 'rubah', group: 'liar',
+    name: { id: 'Rubah', en: 'Fox' },
+    info: {
+      id: [['🦊', 'Bulu oranye'], ['👂', 'Telinga tajam']],
+      en: [['🦊', 'Orange fur'], ['👂', 'Sharp ears']],
+    },
+    fact: {
+      id: 'Rubah berbulu oranye dan punya pendengaran yang sangat tajam.',
+      en: 'Foxes have orange fur and very sharp hearing.',
+    },
+    pron: { en: 'foks', id: 'ROO-bah' },
+  },
+  {
+    id: 'komodo', group: 'liar',
+    name: { id: 'Komodo', en: 'Komodo Dragon' },
+    info: {
+      id: [['🦎', 'Kadal besar'], ['🇮🇩', 'Dari Indonesia']],
+      en: [['🦎', 'Big lizard'], ['🇮🇩', 'From Indonesia']],
+    },
+    fact: {
+      id: 'Komodo adalah kadal terbesar di dunia dan tinggal di Indonesia.',
+      en: 'The Komodo dragon is the largest lizard in the world and lives in Indonesia.',
+    },
+    pron: { en: 'kuh-MOH-doh DRAG-uhn', id: 'koh-MOH-doh' },
+  },
+  {
+    id: 'elang', group: 'liar',
+    name: { id: 'Elang', en: 'Eagle' },
+    info: {
+      id: [['🦅', 'Terbang tinggi'], ['👀', 'Mata tajam']],
+      en: [['🦅', 'Flies high'], ['👀', 'Sharp eyes']],
+    },
+    fact: {
+      id: 'Elang terbang tinggi dan bisa melihat jauh dengan matanya yang tajam.',
+      en: 'Eagles fly high and can see far with their sharp eyes.',
+    },
+    pron: { en: 'EE-guhl', id: 'EH-lahng' },
+  },
 
   /* --- hewan air --- */
   {
@@ -522,6 +679,19 @@ const ANIMALS = [
       en: 'Penguins are birds that cannot fly, but they swim very well.',
     },
     pron: { en: 'peng-gwin', id: 'peng-GOO-een' },
+  },
+  {
+    id: 'anjing-laut', group: 'laut',
+    name: { id: 'Anjing Laut', en: 'Seal' },
+    info: {
+      id: [['❄️', 'Tinggal di es'], ['🏊', 'Berenang hebat']],
+      en: [['❄️', 'Lives on the ice'], ['🏊', 'Great swimmer']],
+    },
+    fact: {
+      id: 'Anjing laut berenang hebat di laut dingin dan beristirahat di atas es.',
+      en: 'Seals swim very well in the cold sea and rest on the ice.',
+    },
+    pron: { en: 'seel', id: 'AHN-jing LOWT' },
   },
   {
     id: 'buaya', group: 'laut',
@@ -706,6 +876,45 @@ const ANIMALS = [
       en: 'Tortoises live on land and walk slowly. Their shells are hard and strong.',
     },
     pron: { en: 'tor-tes', id: 'KOO-rah KOO-rah' },
+  },
+  {
+    id: 'landak', group: 'kecil',
+    name: { id: 'Landak', en: 'Hedgehog' },
+    info: {
+      id: [['🦔', 'Berduri'], ['🌙', 'Keluar malam']],
+      en: [['🦔', 'Has spines'], ['🌙', 'Out at night']],
+    },
+    fact: {
+      id: 'Landak bisa menggulung jadi bola berduri untuk melindungi diri.',
+      en: 'A hedgehog can curl into a spiky ball to protect itself.',
+    },
+    pron: { en: 'HEJ-hog', id: 'LAHN-dahk' },
+  },
+  {
+    id: 'tupai', group: 'kecil',
+    name: { id: 'Tupai', en: 'Squirrel' },
+    info: {
+      id: [['🐿️', 'Ekor lebat'], ['🌰', 'Suka kacang']],
+      en: [['🐿️', 'Bushy tail'], ['🌰', 'Loves nuts']],
+    },
+    fact: {
+      id: 'Tupai pandai memanjat pohon dan menyimpan kacang untuk dimakan nanti.',
+      en: 'Squirrels climb trees well and hide nuts to eat later.',
+    },
+    pron: { en: 'SKWUR-uhl', id: 'TOO-py' },
+  },
+  {
+    id: 'kelelawar', group: 'kecil',
+    name: { id: 'Kelelawar', en: 'Bat' },
+    info: {
+      id: [['🦇', 'Bisa terbang'], ['🙃', 'Tidur terbalik']],
+      en: [['🦇', 'Can fly'], ['🙃', 'Sleeps upside down']],
+    },
+    fact: {
+      id: 'Kelelawar adalah satu-satunya mamalia yang bisa terbang.',
+      en: 'Bats are the only mammals that can fly.',
+    },
+    pron: { en: 'bat', id: 'keh-leh-LAH-wahr' },
   },
 ];
 

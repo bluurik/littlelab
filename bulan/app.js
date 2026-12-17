@@ -85,6 +85,10 @@
   var UI = {
     id: {
       brand: 'Fase Bulan',
+      langLabel: 'Bahasa',
+      skyLabel: 'Langit malam',
+      moonLabel: 'Ketuk Bulan untuk mendengar nama fase',
+      minisLabel: 'Pilih fase Bulan',
       lead: 'Lihat Bulan berubah bentuk, malam demi malam.',
       explain: 'Sebenarnya Bulan tidak berubah bentuk. Cahaya Matahari menyinari Bulan, dan dari Bumi kita melihat bagian terangnya bergeser. Satu putaran penuh kira-kira 29 hari.',
       hint: 'Geser Bulan atau ketuk panah untuk berganti fase',
@@ -103,6 +107,10 @@
     },
     en: {
       brand: 'Moon Phases',
+      langLabel: 'Language',
+      skyLabel: 'Night sky',
+      moonLabel: 'Tap the Moon to hear its phase name',
+      minisLabel: 'Choose a Moon phase',
       lead: 'Watch the Moon change shape, night after night.',
       explain: 'The Moon does not really change shape. Sunlight shines on the Moon, and from Earth we see its bright part shift. One full cycle takes about 29 days.',
       hint: 'Swipe the Moon or tap the arrows to change phase',
@@ -133,9 +141,11 @@
   var CYCLE_MS = 18000;
 
   var $ = function (id) { return document.getElementById(id); };
-  var moonLit = $('moonLit'), pName = $('pName'), pEn = $('pEn'), pPron = $('pPron'),
+  var moonLit = $('moonLit'), moonLitClip = $('moonLitClip'),
+      pName = $('pName'), pEn = $('pEn'), pPron = $('pPron'),
       pFact = $('pFact'), pCount = $('pCount'), chipDay = $('chipDay'), chipLit = $('chipLit'),
       minis = $('minis'), tonightEl = $('tonight');
+  var miniBtns = [];
 
   /* Jalur bagian Bulan yang terang untuk posisi siklus f (0..1).
      Lingkaran pusat (cx,cy) jari-jari r; garis pemisah terang-gelap
@@ -198,14 +208,14 @@
     b.classList.add('go');
   }
 
-  function renderMinis() {
+  function buildMinis() {
     minis.innerHTML = '';
-    PHASES.forEach(function (p, i) {
+    miniBtns = PHASES.map(function (p, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'mini' + (i === idx ? ' on' : '');
+      btn.className = 'mini';
       btn.setAttribute('aria-label', p.name[lang]);
-      btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', 'false');
       btn.innerHTML =
         '<svg viewBox="0 0 60 60" aria-hidden="true">' +
         '<circle cx="30" cy="30" r="24" fill="#232a4a" />' +
@@ -214,13 +224,28 @@
         '</svg>';
       btn.addEventListener('click', function () { go(i); });
       minis.appendChild(btn);
+      return btn;
+    });
+  }
+
+  /* Tombol mini dibuat sekali supaya fokus keyboard tidak hilang
+     setiap fase berganti; render berikutnya hanya memperbarui status. */
+  function renderMinis() {
+    if (miniBtns.length !== PHASES.length) buildMinis();
+    miniBtns.forEach(function (btn, i) {
+      var on = i === idx;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', PHASES[i].name[lang]);
     });
   }
 
   function render() {
     var p = PHASES[idx], ui = UI[lang];
     var other = lang === 'id' ? 'en' : 'id';
-    moonLit.setAttribute('d', litPath(fCur, 150, 150, 104));
+    var path = litPath(fCur, 150, 150, 104);
+    moonLit.setAttribute('d', path);
+    moonLitClip.setAttribute('d', path);
     pName.textContent = p.name[lang];
     pEn.textContent = '(' + p.name[other] + ')';
     pPron.textContent = lang === 'id' ? '“' + p.pron.en + '”' : '“' + p.pron.id + '”';
@@ -248,6 +273,13 @@
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', ui.metaDesc);
     $('brandText').textContent = ui.brand;
+    $('langSwitch').setAttribute('aria-label', ui.langLabel);
+    document.querySelector('.sky').setAttribute('aria-label', ui.skyLabel);
+    $('moonBtn').setAttribute('aria-label', ui.moonLabel);
+    $('moonBtn').title = ui.moonLabel;
+    $('minis').setAttribute('aria-label', ui.minisLabel);
+    var appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appleTitle) appleTitle.setAttribute('content', ui.brand);
     $('lead').textContent = ui.lead;
     $('explain').textContent = ui.explain;
     $('hintline').textContent = ui.hint;
@@ -291,9 +323,15 @@
   function frame(ts) {
     if (!playing) return;
     if (lastTs !== null) {
-      fCur = (fCur + (ts - lastTs) / CYCLE_MS) % 1;
+      /* batasi delta supaya animasi tidak melompat setelah tab lama tidak aktif */
+      var delta = ts - lastTs;
+      if (delta < 0) delta = 0;
+      if (delta > 100) delta = 100;
+      fCur = (fCur + delta / CYCLE_MS) % 1;
       var nearest = Math.round(fCur * 8) % 8;
-      moonLit.setAttribute('d', litPath(fCur, 150, 150, 104));
+      var path = litPath(fCur, 150, 150, 104);
+      moonLit.setAttribute('d', path);
+      moonLitClip.setAttribute('d', path);
       chipDay.textContent = UI[lang].day(Math.round(fCur * 29.53) % 30);
       chipLit.textContent = UI[lang].lit(litPercent(fCur));
       if (nearest !== idx) { idx = nearest; render(); }

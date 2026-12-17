@@ -208,3 +208,27 @@ derivative work:  Durova (  talk ) | CC BY-SA 3.0 |
 ---
 
 Dibuat untuk **Besta** 💛 · © 2026 **Little Lab**
+
+## Hewan tambahan 2026-12-17 (beruang kutub, anjing laut + 14 hewan baru)
+
+- Beruang kutub: "Polar bear in Arctic Alaska.jpg" — Terry Debruyne, U.S. Fish and Wildlife Service — Public domain (Wikimedia Commons)
+- Anjing laut: "Weaned harp seal pup.jpg" — Lysogeny — CC BY-SA 4.0 (Wikimedia Commons)
+
+# Kredit foto hewan baru (Wikimedia Commons)
+
+Foto di-crop tengah dan di-resize 640×480 dari file aslinya.
+
+- **koala.jpg** — "Koala eucalyptus.JPG" oleh Pouts31 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Koala_eucalyptus.JPG
+- **flamingo.jpg** — "Flamingos Laguna Colorada.jpg" oleh Valdiney Pimenta — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Flamingos_Laguna_Colorada.jpg
+- **merak.jpg** — "Indian peafowl, commonly known as a peacock, with its vibrant tail feathers fully displayed.jpg" oleh Godwin Borg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Indian_peafowl,_commonly_known_as_a_peacock,_with_its_vibrant_tail_feathers_fully_displayed.jpg
+- **landak.jpg** — "Erinaceus europaeus (Linnaeus, 1758).jpg" oleh Michael Gäbler — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg
+- **tupai.jpg** — "Squirrel posing.jpg" oleh Peter Trimming — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg
+- **kelelawar.jpg** — "Fruit bat hanging from tree branch in city.jpg" oleh Tyler Regan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fruit_bat_hanging_from_tree_branch_in_city.jpg
+- **kuda-nil.jpg** — "Hippopotamus in water.jpg" oleh Tumwinekenneth — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hippopotamus_in_water.jpg
+- **badak.jpg** — "Rhinoceros in South Africa adjusted.jpg" oleh Komencanto, modified by ArtMechanic — Public domain — https://commons.wikimedia.org/wiki/File:Rhinoceros_in_South_Africa_adjusted.jpg
+- **cheetah.jpg** — "Cheetah (Acinonyx jubatus) female 2.jpg" oleh Charles J. Sharp — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_female_2.jpg
+- **gorila.jpg** — "Gorilla gorilla gorilla8.jpg" oleh tidak tercatat — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Gorilla_gorilla_gorilla8.jpg
+- **unta.jpg** — "Decorated one-humped Camel, Camelus dromedarius, at Puri Sea Beach, Odisha, India.jpg" oleh Joydeep Chakraborty — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Decorated_one-humped_Camel,_Camelus_dromedarius,_at_Puri_Sea_Beach,_Odisha,_India.jpg
+- **rubah.jpg** — "Alaska Red Fox (Vulpes vulpes).jpg" oleh Gregory "Slobirdr" Smith — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Alaska_Red_Fox_(Vulpes_vulpes).jpg
+- **komodo.jpg** — "Varanus komodoensis, Komodo Island, Indonesia, 20250822 1332 2808.jpg" oleh Jakub Hałun — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Varanus_komodoensis,_Komodo_Island,_Indonesia,_20250822_1332_2808.jpg
+- **elang.jpg** — "Weisskopf Seeadler haliaeetus leucocephalus 8 amk.jpg" oleh AngMoKio — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Weisskopf_Seeadler_haliaeetus_leucocephalus_8_amk.jpg

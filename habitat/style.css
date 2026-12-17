@@ -1,0 +1,119 @@
+/* Hewan & Rumahnya — Little Lab */
+:root {
+  --bg: #05081a; --ink: #f4f1e6; --muted: #aab3d6; --card: #111733;
+  --line: rgba(255,212,121,.22); --gold: #ffd479; --chip: rgba(255,212,121,.14);
+}
+html[data-theme="light"] {
+  --bg: #f7f3ea; --ink: #232038; --muted: #5d5a78; --card: #fffdf6;
+  --line: rgba(180,130,30,.3); --gold: #b97e10; --chip: rgba(255,190,60,.22);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 400px at 85% -5%, rgba(47,191,113,.18), transparent 60%),
+              radial-gradient(500px 360px at 0% 110%, rgba(58,134,255,.16), transparent 60%); }
+html[data-theme="light"] .bg { opacity: .5; }
+.wrap { position: relative; max-width: 640px; margin: 0 auto; padding: 18px 18px 30px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #141b3d; border: 1px solid var(--line); }
+.back { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .92rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.subbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 16px; }
+.lead { margin: 0; color: var(--muted); font-size: .98rem; }
+.toggles { display: flex; align-items: center; gap: 8px; flex: none; }
+.round-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.round-btn .ico-moon { display: none; }
+html[data-theme="light"] .round-btn .ico-sun { display: none; }
+html[data-theme="light"] .round-btn .ico-moon { display: block; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang-btn { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: .85rem; padding: 9px 13px; cursor: pointer; }
+.lang-btn.on { background: var(--gold); color: #3a2a00; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.tab {
+  font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+  padding: 15px 10px; border-radius: 999px; border: 2px solid var(--line);
+  background: var(--card); color: var(--muted);
+}
+.tab.on { background: var(--gold); border-color: var(--gold); color: #3a2a00; }
+
+.hab-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.hab-btn {
+  font: inherit; cursor: pointer; border-radius: 20px; padding: 12px 4px 10px;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-weight: 800; font-size: .86rem; line-height: 1.15; min-height: 92px;
+}
+.hab-btn svg { width: 40px; height: 40px; }
+.hab-btn.on { border-color: var(--gold); box-shadow: 0 0 0 3px var(--chip); }
+.hab-btn.pulse { animation: pulse-gold .55s ease-in-out 3; border-color: var(--gold); }
+@keyframes pulse-gold {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,212,121,0); transform: scale(1); }
+  50% { box-shadow: 0 0 0 8px rgba(255,212,121,.45); transform: scale(1.06); }
+}
+
+.scene { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px; }
+.scene svg { display: block; width: 100%; height: auto; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.animal-card {
+  font: inherit; cursor: pointer; padding: 0; overflow: hidden; text-align: center;
+  border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--ink);
+}
+.animal-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.animal-card span { display: block; padding: 8px 4px 10px; font-weight: 800; font-size: .92rem; }
+.animal-card.on { border-color: var(--gold); box-shadow: 0 0 0 3px var(--chip); }
+.animal-card:active { transform: scale(.97); }
+
+.panel { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 18px 20px 14px; text-align: center; }
+.name-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pname { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.15; }
+.pname.center, .psentence.center, .center { text-align: center; }
+.speak-btn { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--gold); color: #3a2a00; display: grid; place-items: center; cursor: pointer; }
+.pother { margin: 6px 0 0; color: var(--muted); font-weight: 700; }
+.psentence { margin: 10px 0 4px; font-size: 1.12rem; font-weight: 700; min-height: 1.4em; }
+
+.guess-q { text-align: center; font-size: 1.3rem; font-weight: 800; margin: 4px 0 12px; }
+.guess-photo { border-radius: 24px; overflow: hidden; border: 2px solid var(--line); max-width: 440px; margin: 0 auto 12px; }
+.guess-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.guess-photo.jump { animation: jump .6s ease; }
+@keyframes jump { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-18px) rotate(-1.5deg); } 65% { transform: translateY(0) rotate(1deg); } }
+.next-btn {
+  font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+  padding: 15px 28px; border-radius: 999px; border: 0;
+  background: var(--gold); color: #3a2a00; margin-top: 8px;
+}
+
+.parents { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px 20px; }
+.parents h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.parents p { margin: 0; color: var(--muted); line-height: 1.55; }
+.credit { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 20px; }
+
+@media (max-width: 480px) {
+  .hab-btn { font-size: .76rem; min-height: 84px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hab-btn.pulse, .guess-photo.jump { animation: none; }
+  .animal-card:active { transform: none; }
+}
+
+/* foto habitat asli (2026-12-17) */
+.scene { position: relative; margin: 0 0 14px; }
+.scene img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.scene-label {
+  position: absolute; left: 14px; bottom: 14px;
+  padding: 8px 18px; border-radius: 999px;
+  background: rgba(5,10,30,.62); color: #fff;
+  font-weight: 800; font-size: 1.25rem; line-height: 1.15;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.hab-btn { padding: 6px 6px 10px; }
+.hab-thumb {
+  display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover;
+  border-radius: 14px;
+}

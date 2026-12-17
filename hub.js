@@ -23,6 +23,12 @@
       alfabetMeta: '26 huruf · suara',
       hijaiyahTitle: 'Huruf Hijaiyah',
       hijaiyahMeta: '28 huruf · suara',
+      angkaTitle: 'Angka & Hitung',
+      angkaMeta: 'Angka 1–10 · hitung bintang',
+      bentukTitle: 'Bentuk di Sekitar Kita',
+      bentukMeta: '8 bentuk · contoh sehari-hari',
+      habitatTitle: 'Hewan & Rumahnya',
+      habitatMeta: 'Hutan · laut · kutub',
       moonTitle: 'Fase Bulan',
       moonMeta: '8 fase · suara',
       warnaTitle: 'Campur Warna',
@@ -33,6 +39,8 @@
       tenggelamMeta: 'Tebak & coba · 8 benda',
       cuacaTitle: 'Cuaca Hari Ini',
       cuacaMeta: '5 cuaca · suara',
+      hujanTitle: 'Hujan dari Mana?',
+      hujanMeta: 'Siklus air · 5 tahap',
       tanamTitle: 'Tanam & Tumbuh',
       tanamMeta: 'Siram sampai mekar',
       sikatTitle: 'Timer Sikat Gigi',
@@ -73,6 +81,12 @@
       alfabetMeta: '26 letters · sound',
       hijaiyahTitle: 'Hijaiyah Letters',
       hijaiyahMeta: '28 letters · sound',
+      angkaTitle: 'Numbers & Counting',
+      angkaMeta: 'Numbers 1–10 · count stars',
+      bentukTitle: 'Shapes Around Us',
+      bentukMeta: '8 shapes · everyday examples',
+      habitatTitle: 'Animal Homes',
+      habitatMeta: 'Forest · ocean · polar',
       moonTitle: 'Moon Phases',
       moonMeta: '8 phases · sound',
       warnaTitle: 'Color Mixing',
@@ -83,6 +97,8 @@
       tenggelamMeta: 'Guess & try · 8 objects',
       cuacaTitle: "Today's Weather",
       cuacaMeta: '5 weathers · sound',
+      hujanTitle: 'Where Does Rain Come From?',
+      hujanMeta: 'Water cycle · 5 steps',
       tanamTitle: 'Plant & Grow',
       tanamMeta: 'Water it till it blooms',
       sikatTitle: 'Toothbrushing Timer',
@@ -172,8 +188,10 @@
   }
   function renderTonight() {
     const f = tonightF();
-    if (tonightLit) tonightLit.setAttribute('d', litPath(f, 30, 30, 24));
-    if (tonightText) tonightText.textContent = T().tonight + PHASE_NAMES[lang][Math.round(f * 8) % 8];
+    const idx = Math.round(f * 8) % 8;
+    /* ikon memakai fase kanonik yang sama dengan teks dan tombol app */
+    if (tonightLit) tonightLit.setAttribute('d', litPath(idx / 8, 30, 30, 24));
+    if (tonightText) tonightText.textContent = T().tonight + PHASE_NAMES[lang][idx];
   }
   let wonderIndex = 0;
   const i18nEls = Array.from(document.querySelectorAll('[data-i18n]'));

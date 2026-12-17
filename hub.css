@@ -49,11 +49,15 @@ html[data-theme="dark"] {
   --moon-glow: rgba(164, 145, 255, 0.14);
   --alfabet-glow: rgba(255, 200, 80, 0.15);
   --hijaiyah-glow: rgba(71, 214, 152, 0.14);
+  --angka-glow: rgba(255, 200, 80, 0.14);
+  --bentuk-glow: rgba(255, 157, 118, 0.14);
   --solar-accent: #ffce72;
   --hewan-accent: #7ee0b2;
   --moon-accent: #c3b5ff;
   --alfabet-accent: #ffd479;
   --hijaiyah-accent: #7ee0b2;
+  --angka-accent: #8ed1ff;
+  --bentuk-accent: #ffb38a;
   --wonder-bg: linear-gradient(120deg, rgba(255, 208, 110, 0.10), rgba(140, 190, 255, 0.08));
   --parent-bg: rgba(255, 255, 255, 0.045);
 }
@@ -103,11 +107,15 @@ html[data-theme="light"] {
   --moon-glow: rgba(120, 100, 220, 0.10);
   --alfabet-glow: rgba(255, 180, 60, 0.16);
   --hijaiyah-glow: rgba(40, 180, 120, 0.12);
+  --angka-glow: rgba(255, 180, 60, 0.15);
+  --bentuk-glow: rgba(255, 150, 100, 0.15);
   --solar-accent: #c98400;
   --hewan-accent: #168a5c;
   --moon-accent: #6d5bd0;
   --alfabet-accent: #c98400;
   --hijaiyah-accent: #168a5c;
+  --angka-accent: #1f5fbf;
+  --bentuk-accent: #a84306;
   --wonder-bg: linear-gradient(120deg, rgba(255, 210, 120, 0.24), rgba(170, 205, 255, 0.20));
   --parent-bg: rgba(255, 255, 255, 0.52);
 }
@@ -451,6 +459,8 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 .app.hewan { --app-glow: var(--hewan-glow); --app-accent: var(--hewan-accent); }
 .app.alfabet { --app-glow: var(--alfabet-glow); --app-accent: var(--alfabet-accent); }
 .app.hijaiyah { --app-glow: var(--hijaiyah-glow); --app-accent: var(--hijaiyah-accent); }
+.app.angka { --app-glow: var(--angka-glow); --app-accent: var(--angka-accent); }
+.app.bentuk { --app-glow: var(--bentuk-glow); --app-accent: var(--bentuk-accent); }
 .app.moon { --app-glow: var(--moon-glow); --app-accent: var(--moon-accent); }
 
 a.app:hover {
@@ -488,6 +498,12 @@ a.app:active { transform: scale(0.985); }
 }
 .app.alfabet .thumb.alpha {
   box-shadow: 0 0 32px var(--alfabet-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
+}
+.app.angka .thumb.alpha {
+  box-shadow: 0 0 32px var(--angka-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
+}
+.app.bentuk .thumb.alpha {
+  box-shadow: 0 0 32px var(--bentuk-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
 }
 .app.hijaiyah .thumb.arabic {
   box-shadow: 0 0 32px var(--hijaiyah-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
@@ -997,4 +1013,18 @@ button.mascot {
 .tonight-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .mascot .eye, .mascot.jump svg { animation: none; }
+  .mascot-burst { display: none; }
+  .wonder-btn.spin svg { animation: none; }
 }
+
+/* link orang tua di footer (2026-12-17) */
+.footer-links {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 6px 22px; margin-bottom: 18px;
+}
+.footer-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 14px; font-weight: 700; padding: 6px 2px;
+}
+.footer-links a:hover { color: var(--ink); text-decoration: underline; }
+.footer-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }

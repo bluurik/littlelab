@@ -14,10 +14,19 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: GPL-3.0
 | Folder | App | Status |
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
-| `hewan/` | Mengenal Hewan (49 hewan, tab Semua + 4 kelompok; foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
+| `hewan/` | Mengenal Hewan (65 hewan, tab Semua + 4 kelompok; foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
 | `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, contoh, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, speaker ID/EN/Arab, mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan (8 fase, Bulan SVG diketuk/digeser, fase malam ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
+| `angka/` | Angka & Hitung (1–10, ketuk untuk menghitung, speaker ID/EN) | ✅ siap |
+| `bentuk/` | Bentuk di Sekitar Kita (8 bentuk + contoh sehari-hari, speaker ID/EN) | ✅ siap |
+| `habitat/` | Hewan & Rumahnya (jelajah + tebak habitat hutan/laut/padang rumput/kutub, latar foto asli) | ✅ siap |
+| `warna/` | Campur Warna (labu maskot, merah/kuning/biru jadi oranye/hijau/ungu) | ✅ siap |
+| `siang-malam/` | Siang & Malam (Bumi berputar, rumah masuk sisi gelap lampu menyala) | ✅ siap |
+| `tenggelam/` | Tenggelam atau Mengapung (tebak dulu, 8 benda, tanpa skor) | ✅ siap |
+| `cuaca/` | Cuaca Hari Ini (cerah/berawan/hujan/petir/pelangi) | ✅ siap |
+| `tanam/` | Tanam & Tumbuh (siram + sinar matahari, biji sampai bunga mekar) | ✅ siap |
+| `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
 
 ### Halaman untuk orang tua
 
@@ -156,7 +165,7 @@ internet saat dibuka. File lokal di perangkat bisa dibuka tanpa internet.
 Halaman Donasi memakai QRIS Meiword (`qris-meiword.png`, merchant
 `meiword_id`, nominal bebas) dan kontak email `info@meiword.id`. Hub juga
 menautkan Meiword Little (`meiword.id/little`) dan Meiword Spell
-(`meiword.id/spell`) di seksi orang tua.
+(`meiword.id/spell`) sebagai tile game di halaman depan.
 
 ## Ikon
 

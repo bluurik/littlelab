@@ -66,6 +66,7 @@ html[data-theme="light"] .round-btn .ico-moon { display: block; }
   padding: 9px 13px; cursor: pointer;
 }
 .lang-btn.on { background: var(--gold); color: #3a2a00; }
+html[data-theme="light"] .lang-btn.on { background: #ffc94f; color: #3a2a00; }
 
 /* langit malam: selalu gelap supaya Bulan bersinar, di tema apa pun */
 .sky {
@@ -173,6 +174,7 @@ html[data-theme="light"] .play-btn { background: #ffc94f; }
 
 @media (prefers-reduced-motion: reduce) {
   .moon-btn, .star { animation: none; }
+  .burst { display: none; }
 }
 @media (max-width: 420px) {
   .mini { width: 44px; height: 44px; border-radius: 13px; }

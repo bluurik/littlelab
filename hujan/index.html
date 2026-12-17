@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Hujan dari Mana? — ikuti perjalanan air: matahari memanaskan air, uap naik jadi awan, lalu hujan turun membasahi bunga. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <title>Hujan dari Mana? · Little Lab</title>
+  <link rel="canonical" href="https://bluurik.github.io/littlelab/hujan/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Hujan dari Mana? · Little Lab" />
+  <meta property="og:description" content="Hujan dari Mana? — ikuti perjalanan air: matahari memanaskan air, uap naik jadi awan, lalu hujan turun membasahi bunga. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <meta property="og:url" content="https://bluurik.github.io/littlelab/hujan/" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    // Pasang tema & bahasa sebelum render supaya tidak berkedip.
+    (function () {
+      try {
+        var l = localStorage.getItem('littlelab.lang');
+        var t = localStorage.getItem('littlelab.theme');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (l === 'en' || l === 'id') document.documentElement.lang = l;
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        if (m) m.setAttribute('content', t === 'light' ? '#f7f3ea' : '#0b1026');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-title" content="Hujan dari Mana?" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <a class="back" href="../index.html" id="btnBack">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="backLabel">Kembali</span>
+      </a>
+      <div class="bar-actions">
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="Ganti tema">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
+        <button class="lang-btn" id="btnLang" type="button" aria-label="Ganti bahasa / Switch language">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <h1 id="title">Hujan dari Mana?</h1>
+      <p class="subtitle" id="subtitle">Ikuti perjalanan air, dari matahari sampai hujan!</p>
+
+      <section class="stage" aria-live="polite">
+        <div class="scene" id="scene" data-stage="1" role="button" tabindex="0" aria-label="Lanjut">
+          <svg viewBox="0 0 360 320" aria-hidden="true">
+            <!-- pelangi kecil (tahap 5) -->
+            <g id="rainbow" fill="none" stroke-linecap="round" opacity="0">
+              <path d="M196 268a118 118 0 0 1 236 0" stroke="#e63946" stroke-width="10" transform="translate(-72 0)"/>
+              <path d="M208 268a106 106 0 0 1 212 0" stroke="#fb8500" stroke-width="10" transform="translate(-72 0)"/>
+              <path d="M220 268a94 94 0 0 1 188 0" stroke="#ffd23f" stroke-width="10" transform="translate(-72 0)"/>
+              <path d="M232 268a82 82 0 0 1 164 0" stroke="#2fbf71" stroke-width="10" transform="translate(-72 0)"/>
+              <path d="M244 268a70 70 0 0 1 140 0" stroke="#3a86ff" stroke-width="10" transform="translate(-72 0)"/>
+            </g>
+
+            <!-- matahari tersenyum kiri atas -->
+            <g id="sun">
+              <g id="sunRays" stroke="#ffd479" stroke-width="6" stroke-linecap="round">
+                <path d="M62 6v14M62 104v14M6 62h14M104 62h14M22 22l10 10M92 92l10 10M102 22L92 32M32 92L22 102"/>
+              </g>
+              <circle cx="62" cy="62" r="34" fill="#ffd23f"/>
+              <circle cx="51" cy="57" r="4" fill="#7a4a12"/>
+              <circle cx="73" cy="57" r="4" fill="#7a4a12"/>
+              <circle cx="52.5" cy="55.5" r="1.5" fill="#fff"/>
+              <circle cx="74.5" cy="55.5" r="1.5" fill="#fff"/>
+              <path d="M50 70q12 11 24 0" fill="none" stroke="#7a4a12" stroke-width="4.4" stroke-linecap="round"/>
+              <circle cx="40" cy="68" r="5.6" fill="#ffb3a0"/>
+              <circle cx="84" cy="68" r="5.6" fill="#ffb3a0"/>
+            </g>
+            <!-- berkas sinar ke air (tahap 1) -->
+            <g id="beam" opacity="0">
+              <path d="M84 88 L150 252 L216 252 L108 76Z" fill="#ffe9a8" opacity=".42"/>
+            </g>
+
+            <!-- awan tengah atas -->
+            <g id="cloud">
+              <g id="cloudBody" fill="#ffffff">
+                <ellipse cx="222" cy="84" rx="58" ry="30"/>
+                <ellipse cx="188" cy="66" rx="36" ry="26"/>
+                <ellipse cx="244" cy="60" rx="42" ry="30"/>
+              </g>
+              <circle cx="206" cy="82" r="4" fill="#42506b"/>
+              <circle cx="238" cy="82" r="4" fill="#42506b"/>
+              <path id="cloudMouth" d="M210 94q12 10 24 0" fill="none" stroke="#42506b" stroke-width="4.2" stroke-linecap="round"/>
+              <circle cx="192" cy="92" r="5.4" fill="#ffb3a0"/>
+              <circle cx="252" cy="92" r="5.4" fill="#ffb3a0"/>
+            </g>
+
+            <!-- uap naik (tahap 2) -->
+            <g id="vapor" fill="#cfe8ff" opacity="0"></g>
+
+            <!-- hujan (tahap 4) -->
+            <g id="rain" stroke="#8ed1ff" stroke-width="5" stroke-linecap="round" opacity="0"></g>
+
+            <!-- tanah tepi -->
+            <path d="M0 272q90-16 180-6t180 2v52H0Z" fill="#2fbf71" opacity=".55"/>
+            <path d="M0 284q90-14 180-4t180 0v40H0Z" fill="#27a35f" opacity=".7"/>
+
+            <!-- air / genangan -->
+            <g id="water">
+              <ellipse id="puddle" cx="168" cy="288" rx="118" ry="24" fill="#3a86ff"/>
+              <ellipse cx="168" cy="282" rx="104" ry="18" fill="#5aa2ff"/>
+              <path d="M92 282q14-7 28 0t28 0 28 0 28 0" fill="none" stroke="#cfe8ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+              <g id="ripples" fill="none" stroke="#cfe8ff" stroke-width="3.4" opacity="0">
+                <ellipse class="ripple" cx="120" cy="288" rx="16" ry="5"/>
+                <ellipse class="ripple" cx="196" cy="294" rx="20" ry="6"/>
+                <ellipse class="ripple" cx="158" cy="300" rx="13" ry="4"/>
+              </g>
+              <!-- gelombang panas di atas air (tahap 1) -->
+              <g id="heat" fill="none" stroke="#ffb703" stroke-width="4.4" stroke-linecap="round" opacity="0">
+                <path d="M116 258q6-10 0-20t0-20"/>
+                <path d="M168 262q6-10 0-20t0-20"/>
+                <path d="M220 258q6-10 0-20t0-20"/>
+              </g>
+            </g>
+
+            <!-- bunga di tepi kanan -->
+            <g id="flower">
+              <path d="M322 292q-2-34 2-56" fill="none" stroke="#27a35f" stroke-width="7" stroke-linecap="round"/>
+              <path d="M322 262q-22-6-30 8 18 10 30-8Z" fill="#43d17c"/>
+              <g id="bloom">
+                <g fill="#e63946">
+                  <ellipse cx="324" cy="204" rx="13" ry="19"/>
+                  <ellipse cx="324" cy="204" rx="13" ry="19" transform="rotate(72 324 224)"/>
+                  <ellipse cx="324" cy="204" rx="13" ry="19" transform="rotate(144 324 224)"/>
+                  <ellipse cx="324" cy="204" rx="13" ry="19" transform="rotate(216 324 224)"/>
+                  <ellipse cx="324" cy="204" rx="13" ry="19" transform="rotate(288 324 224)"/>
+                </g>
+                <circle cx="324" cy="224" r="17" fill="#ffd23f"/>
+                <circle cx="318" cy="221" r="2.8" fill="#7a4a12"/>
+                <circle cx="330" cy="221" r="2.8" fill="#7a4a12"/>
+                <path d="M317 229q7 6 14 0" fill="none" stroke="#7a4a12" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="310" cy="228" r="4.2" fill="#ffb3a0"/>
+                <circle cx="338" cy="228" r="4.2" fill="#ffb3a0"/>
+              </g>
+            </g>
+
+            <!-- pohon kecil tepi kiri -->
+            <g id="tree">
+              <rect x="26" y="238" width="11" height="40" rx="5" fill="#a9744f"/>
+              <circle cx="32" cy="214" r="30" fill="#2fbf71"/>
+              <circle cx="14" cy="230" r="19" fill="#43d17c"/>
+              <circle cx="50" cy="230" r="19" fill="#27a35f"/>
+              <circle cx="24" cy="212" r="3" fill="#14532d"/>
+              <circle cx="40" cy="212" r="3" fill="#14532d"/>
+              <path d="M25 221q7 6 14 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="result">
+          <p class="stage-name" id="stageName">Matahari</p>
+          <p class="stage-sub" id="stageSub">Sun · mah-tah-HAH-ree</p>
+          <p class="sentence" id="sentence">Matahari memanaskan air.</p>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <div class="result-actions">
+            <button class="pill-btn" id="btnSpeak" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.4 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span id="speakLabel">Dengar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="next-wrap">
+        <button class="next-btn" id="btnNext" type="button">
+          <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+            <g fill="#ffffff">
+              <ellipse cx="32" cy="26" rx="20" ry="12"/>
+              <ellipse cx="20" cy="19" rx="12" ry="9.5"/>
+              <ellipse cx="43" cy="18" rx="13" ry="10.5"/>
+            </g>
+            <circle cx="26" cy="25" r="2.2" fill="#42506b"/>
+            <circle cx="38" cy="25" r="2.2" fill="#42506b"/>
+            <path d="M26 31q6 5 12 0" fill="none" stroke="#42506b" stroke-width="2.8" stroke-linecap="round"/>
+            <g stroke="#8ed1ff" stroke-width="4" stroke-linecap="round">
+              <path d="M20 42l-3 9M32 44l-3 9M44 42l-3 9"/>
+            </g>
+          </svg>
+          <span id="nextLabel">Lanjut</span>
+        </button>
+      </section>
+      <p class="hint" id="hint"></p>
+
+      <section class="parents">
+        <h2 id="parentsTitle">Untuk orang tua</h2>
+        <p id="parentsText"></p>
+      </section>
+    </main>
+
+    <footer>Dibuat untuk Besta · © 2026 Little Lab</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
