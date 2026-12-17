@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05081a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Tenggelam atau Mengapung — tebak dulu, lalu jatuhkan bendanya ke bak air: bebek karet, batu, daun, sendok, dan lainnya. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <title>Tenggelam atau Mengapung · Little Lab</title>
+  <link rel="canonical" href="https://bluurik.github.io/littlelab/tenggelam/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Tenggelam atau Mengapung · Little Lab" />
+  <meta property="og:description" content="Tenggelam atau Mengapung — tebak dulu, lalu jatuhkan bendanya ke bak air: bebek karet, batu, daun, sendok, dan lainnya. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <meta property="og:url" content="https://bluurik.github.io/littlelab/tenggelam/" />
+  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    // Pasang tema & bahasa sebelum render supaya tidak berkedip.
+    (function () {
+      try {
+        var l = localStorage.getItem('littlelab.lang');
+        var t = localStorage.getItem('littlelab.theme');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (l === 'en' || l === 'id') document.documentElement.lang = l;
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        if (m) m.setAttribute('content', t === 'light' ? '#f7f3ea' : '#05081a');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-title" content="Tenggelam?" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand">
+        <span class="brand-ico" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="20" height="20">
+            <path d="M8 40q8-7 16 0t16 0 16 0v10q0 6-6 6H14q-6 0-6-6Z" fill="#3aa7e0"/>
+            <circle cx="32" cy="26" r="12" fill="#ffd23e"/>
+            <circle cx="28" cy="22" r="3.4" fill="#fff3c4"/>
+          </svg>
+        </span>
+        <span id="brandText">Tenggelam atau Mengapung</span>
+      </div>
+      <a class="back" href="../index.html">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        <span>Little Lab</span>
+      </a>
+    </header>
+
+    <div class="subbar">
+      <p class="lead" id="lead">Tebak dulu, lalu jatuhkan ke air!</p>
+      <div class="toggles">
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4" />
+          </svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
+          </svg>
+        </button>
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
+          <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="stage" id="stage" aria-label="Bak air">
+        <svg class="tank" viewBox="0 0 400 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="water-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#57c4f2" />
+              <stop offset="100%" stop-color="#1d7fc4" />
+            </linearGradient>
+            <clipPath id="tank-clip">
+              <path d="M46 118h308l-14 196a18 18 0 0 1-18 16H78a18 18 0 0 1-18-16Z" />
+            </clipPath>
+          </defs>
+          <!-- air -->
+          <g clip-path="url(#tank-clip)">
+            <rect x="30" y="196" width="340" height="150" fill="url(#water-grad)" opacity="0.92" />
+            <path class="wave" d="M-40 196q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0v18H-40Z" fill="#8fd8f7" opacity="0.85" />
+            <circle cx="96" cy="282" r="5" fill="#cdeffb" opacity="0.5" />
+            <circle cx="308" cy="262" r="7" fill="#cdeffb" opacity="0.45" />
+            <circle cx="272" cy="306" r="4" fill="#cdeffb" opacity="0.5" />
+            <circle cx="128" cy="240" r="4" fill="#cdeffb" opacity="0.4" />
+          </g>
+          <!-- kaca bak -->
+          <path d="M46 118h308l-14 196a18 18 0 0 1-18 16H78a18 18 0 0 1-18-16Z"
+                fill="rgba(255,255,255,0.05)" stroke="rgba(160,220,250,0.75)" stroke-width="5" stroke-linejoin="round" />
+          <rect x="38" y="106" width="324" height="16" rx="8" fill="rgba(160,220,250,0.55)" />
+        </svg>
+        <div class="ripples" id="ripples" aria-hidden="true"></div>
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="obj" id="obj" aria-hidden="true"></div>
+        <p class="obj-name" id="objName"></p>
+      </section>
+
+      <section class="panel">
+        <p class="question" id="question">Menurutmu, benda ini akan…</p>
+        <div class="guess-row" id="guessRow">
+          <button class="guess guess-float" id="btnFloat" type="button">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="7" r="3.4" fill="currentColor" stroke="none" />
+              <path d="M2.5 15q3.2-3 6.4 0t6.3 0 6.3 0" />
+              <path d="M2.5 20q3.2-3 6.4 0t6.3 0 6.3 0" opacity="0.6" />
+            </svg>
+            <span id="floatText">Mengapung</span>
+          </button>
+          <button class="guess guess-sink" id="btnSink" type="button">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v13" />
+              <path d="M6 11l6 6 6-6" />
+              <path d="M3 21.5h18" opacity="0.6" />
+            </svg>
+            <span id="sinkText">Tenggelam</span>
+          </button>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <p class="result-text" id="resultText" aria-live="polite"></p>
+          <div class="result-row">
+            <button class="say" id="btnSay" type="button" aria-label="Dengarkan kalimatnya" title="Dengarkan kalimatnya">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
+                <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
+              </svg>
+            </button>
+            <button class="next-btn" id="btnNext" type="button">
+              <span id="nextText">Benda Berikutnya</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="minis" id="minis" role="group" aria-label="Pilih benda"></div>
+      </section>
+
+      <section class="grownup">
+        <h2 id="grownTitle">Untuk orang tua</h2>
+        <p id="grownText"></p>
+      </section>
+    </main>
+
+    <footer class="foot" id="foot">Dibuat untuk Besta 💛 · © 2026 Little Lab</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

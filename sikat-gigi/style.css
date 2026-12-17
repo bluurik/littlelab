@@ -1,0 +1,209 @@
+/* Timer Sikat Gigi — Little Lab */
+:root {
+  --bg: #05081a;
+  --ink: #f4f1e6;
+  --muted: #aab3d6;
+  --card: #111733;
+  --line: rgba(142, 209, 255, 0.25);
+  --accent: #2fbf86;
+  --accent-ink: #06281a;
+  --gold: #ffd479;
+  --chip: rgba(142, 209, 255, 0.14);
+  --stage: linear-gradient(180deg, #0a2a3d 0%, #0d3a4a 70%, #10505c 100%);
+  --ring-track: rgba(255, 255, 255, 0.14);
+}
+html[data-theme="light"] {
+  --bg: #f7f3ea;
+  --ink: #232038;
+  --muted: #5d5a78;
+  --card: #fffdf6;
+  --line: rgba(31, 157, 110, 0.35);
+  --accent: #1f9d6e;
+  --accent-ink: #ffffff;
+  --gold: #b97e10;
+  --chip: rgba(47, 191, 134, 0.16);
+  --stage: linear-gradient(180deg, #cdeffd 0%, #a8e3f7 70%, #8ed8f2 100%);
+  --ring-track: rgba(35, 32, 56, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 85% -5%, rgba(47, 191, 134, 0.2), transparent 60%),
+    radial-gradient(500px 360px at 0% 110%, rgba(142, 209, 255, 0.18), transparent 60%);
+}
+html[data-theme="light"] .bg { opacity: 0.5; }
+.wrap { position: relative; max-width: 640px; margin: 0 auto; padding: 18px 18px 30px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-ico {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 11px; background: #0d3a4a; border: 1px solid var(--line);
+}
+.back {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+}
+.subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 14px 0 16px;
+}
+.lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.toggles { display: flex; align-items: center; gap: 8px; flex: none; }
+.round-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.round-btn .ico-moon { display: none; }
+html[data-theme="light"] .round-btn .ico-sun { display: none; }
+html[data-theme="light"] .round-btn .ico-moon { display: block; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-weight: 800; font-size: 0.85rem;
+  padding: 9px 13px; cursor: pointer;
+}
+.lang-btn.on { background: var(--accent); color: var(--accent-ink); }
+
+/* panggung gigi */
+.stage {
+  position: relative;
+  border-radius: 28px;
+  background: var(--stage);
+  border: 1px solid var(--line);
+  padding: 14px;
+  text-align: center;
+  overflow: hidden;
+}
+#scene { width: min(100%, 420px); height: auto; display: block; margin: 0 auto; }
+.ring-track { stroke: var(--ring-track); }
+.ring-fill { stroke: var(--accent); }
+#face { transform-origin: 180px 200px; }
+.tooth { fill: url(#tooth-grad); stroke: #d8c9c9; stroke-width: 1.6; }
+.stage.done .tooth { fill: #ffffff; }
+.stage.done #face { animation: tooth-happy 0.9s ease-in-out 3; }
+@keyframes tooth-happy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.03); }
+}
+#sparkles { transition: opacity 0.4s ease; }
+.stage.done #sparkles { opacity: 1; }
+.stage.done .spark { animation: spark-twinkle 0.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.stage.done .sp2 { animation-delay: 0.2s; }
+.stage.done .sp3 { animation-delay: 0.4s; }
+.stage.done .sp4 { animation-delay: 0.6s; }
+@keyframes spark-twinkle {
+  from { transform: scale(0.7); opacity: 0.6; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+
+/* sikat: posisi per zona, transisi halus; gerakan menyikat saat berjalan */
+#brushWrap { transition: transform 0.7s ease; }
+.stage[data-zone="0"] #brushWrap { transform: translate(196px, 138px) rotate(-6deg); }
+.stage[data-zone="1"] #brushWrap { transform: translate(164px, 262px) rotate(174deg); }
+.stage[data-zone="2"] #brushWrap { transform: translate(98px, 150px) rotate(-82deg); }
+.stage[data-zone="3"] #brushWrap { transform: translate(262px, 250px) rotate(82deg); }
+.stage.running #brushScrub { animation: scrub 0.55s ease-in-out infinite alternate; }
+@keyframes scrub {
+  from { transform: translateX(-13px); }
+  to { transform: translateX(13px); }
+}
+
+/* busa */
+#foam circle { opacity: 0; }
+.stage.running #foam circle { animation: foam-pop 1.6s ease-in-out infinite; }
+@keyframes foam-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  35% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.15); }
+}
+#foam circle { transform-box: fill-box; transform-origin: center; }
+
+/* ledakan gelembung saat selesai */
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst span {
+  position: absolute; left: 50%; top: 46%; width: 12px; height: 12px;
+  margin: -6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #8ed1ff);
+  opacity: 0;
+}
+.burst.go span { animation: burst-out 1s ease-out forwards; }
+@keyframes burst-out {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); }
+}
+
+/* panel */
+.panel {
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 18px;
+  text-align: center;
+}
+.zone { margin: 0; font-size: 1.35rem; font-weight: 800; min-height: 1.5em; }
+.count {
+  margin: 4px 0 14px;
+  font-size: 3.4rem; font-weight: 900; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.big-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font: inherit; font-size: 1.15rem; font-weight: 800;
+  min-height: 60px; padding: 14px 30px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--ink); cursor: pointer;
+}
+.big-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.big-btn:active { transform: scale(0.97); }
+.big-btn:focus-visible, .dur-btn:focus-visible, .round-btn:focus-visible, .lang-btn:focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 2px;
+}
+.durations {
+  margin-top: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+}
+.dur-label { color: var(--muted); font-weight: 700; font-size: 0.92rem; margin-right: 2px; }
+.dur-btn {
+  font: inherit; font-weight: 800; font-size: 0.98rem;
+  min-height: 48px; padding: 10px 20px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.dur-btn.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+.parent {
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 16px 18px;
+}
+.parent h2 { margin: 0 0 6px; font-size: 1.02rem; }
+.parent p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 0.95rem; }
+.foot { margin-top: 20px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  #brushWrap { transition: none; }
+  .stage.running #brushScrub,
+  .stage.running #foam circle,
+  .stage.done #face,
+  .stage.done .spark,
+  .burst.go span { animation: none; }
+  .stage.running #foam circle { opacity: 0.85; }
+  .burst.go span { opacity: 0; }
+}

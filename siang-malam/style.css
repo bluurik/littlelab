@@ -1,0 +1,138 @@
+/* Siang & Malam — Little Lab */
+:root {
+  --bg: #05081a;
+  --ink: #f4f1e6;
+  --muted: #aab3d6;
+  --card: #111733;
+  --line: rgba(140, 190, 255, 0.25);
+  --gold: #ffd479;
+  --chip: rgba(140, 190, 255, 0.14);
+}
+html[data-theme="light"] {
+  --bg: #f7f3ea;
+  --ink: #232038;
+  --muted: #5d5a78;
+  --card: #fffdf6;
+  --line: rgba(70, 110, 180, 0.3);
+  --gold: #b97e10;
+  --chip: rgba(90, 150, 240, 0.16);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 85% -5%, rgba(90, 140, 255, 0.22), transparent 60%),
+    radial-gradient(500px 360px at 0% 110%, rgba(255, 180, 60, 0.14), transparent 60%);
+}
+html[data-theme="light"] .bg { opacity: 0.5; }
+.wrap { position: relative; max-width: 640px; margin: 0 auto; padding: 18px 18px 30px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-ico {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 11px; background: #141b3d; border: 1px solid var(--line);
+}
+.back {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+}
+.subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 14px 0 16px;
+}
+.lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.toggles { display: flex; align-items: center; gap: 8px; flex: none; }
+.round-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.round-btn .ico-moon { display: none; }
+html[data-theme="light"] .round-btn .ico-sun { display: none; }
+html[data-theme="light"] .round-btn .ico-moon { display: block; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-weight: 800; font-size: 0.85rem;
+  padding: 9px 13px; cursor: pointer;
+}
+.lang-btn.on { background: var(--gold); color: #3a2a00; }
+
+/* adegan langit: kiri terang, kanan gelap — tetap kontras di dua tema */
+.scene {
+  position: relative;
+  border-radius: 28px;
+  border: 1px solid rgba(140, 190, 255, 0.3);
+  overflow: hidden;
+  text-align: center;
+}
+.scene-btn {
+  display: block; width: 100%; border: 0; padding: 0;
+  background: transparent; cursor: pointer;
+}
+.scene-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+#sceneSvg { display: block; width: 100%; height: auto; }
+.rays { transform-origin: 104px 210px; animation: rays-spin 40s linear infinite; }
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+.tw { animation: twinkle 2.6s ease-in-out infinite; }
+.tw.t2 { animation-delay: 0.9s; }
+.tw.t3 { animation-delay: 1.7s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.state-line {
+  margin: 0; padding: 12px 16px 16px;
+  background: linear-gradient(90deg, #dff2ff 0%, #bcd9f5 42%, #232a52 72%, #0a1030 100%);
+  display: flex; align-items: baseline; justify-content: center; gap: 10px;
+}
+.state-word { font-size: 1.9rem; font-weight: 900; color: #173a5e; }
+.state-sub { font-size: 1.15rem; font-weight: 700; color: #2c5a8a; }
+.scene.is-night .state-word { color: #ffe3a3; }
+.scene.is-night .state-sub { color: #c9d4ff; }
+
+.panel { margin-top: 16px; }
+.action-row {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+}
+.jump-btn, .play-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-weight: 800; font-size: 1rem;
+  padding: 13px 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  min-height: 52px;
+}
+.jump-btn.day { background: #ffd479; border-color: #ffd479; color: #5a3c00; }
+.jump-btn.night { background: #1d2560; border-color: #2a3568; color: #ffe3a3; }
+.jump-btn:active, .play-btn:active, .say:active { transform: scale(0.96); }
+.say {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.explain {
+  margin: 18px 4px 0; color: var(--muted);
+  font-size: 0.98rem; line-height: 1.55; text-align: center;
+}
+.hintline {
+  margin: 10px 0 0; color: var(--muted); opacity: 0.8;
+  font-size: 0.86rem; text-align: center;
+}
+.credit {
+  margin-top: 26px; display: flex; flex-direction: column; gap: 2px;
+  align-items: center; color: var(--muted); font-size: 0.92rem;
+}
+.copyright { opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rays, .tw { animation: none; }
+}
