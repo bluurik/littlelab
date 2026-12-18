@@ -376,6 +376,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.sikat {
   background: linear-gradient(165deg, #d0f8f4 0%, #aeeee8 100%);
 }
+.app-card .app.sampah {
+  background: linear-gradient(165deg, #e6f7c9 0%, #cdeea3 100%);
+}
 .app-card .app.little {
   background: linear-gradient(165deg, #fef5c8 0%, #fbe899 100%);
 }

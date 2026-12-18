@@ -16,32 +16,32 @@
 /* 1. DATA                                                    */
 /* ---------------------------------------------------------- */
 const LETTERS = [
-  { glyph: 'A', lower: 'a', say: { id: 'a', en: 'A' }, pron: { en: 'ei', id: 'ah' }, word: { id: 'Apel', en: 'Apple' }, vowel: true },
-  { glyph: 'B', lower: 'b', say: { id: 'be', en: 'B' }, pron: { en: 'bi', id: 'bay' }, word: { id: 'Bola', en: 'Ball' } },
-  { glyph: 'C', lower: 'c', say: { id: 'ce', en: 'C' }, pron: { en: 'si', id: 'chay' }, word: { id: 'Ceri', en: 'Cherry' } },
-  { glyph: 'D', lower: 'd', say: { id: 'de', en: 'D' }, pron: { en: 'di', id: 'day' }, word: { id: 'Donat', en: 'Donut' } },
-  { glyph: 'E', lower: 'e', say: { id: 'e', en: 'E' }, pron: { en: 'i', id: 'ay' }, word: { id: 'Elang', en: 'Eagle' }, vowel: true },
-  { glyph: 'F', lower: 'f', say: { id: 'ef', en: 'F' }, pron: { en: 'ef', id: 'eff' }, word: { id: 'Flamingo', en: 'Flamingo' } },
-  { glyph: 'G', lower: 'g', say: { id: 'ge', en: 'G' }, pron: { en: 'ji', id: 'gay' }, word: { id: 'Gitar', en: 'Guitar' } },
-  { glyph: 'H', lower: 'h', say: { id: 'ha', en: 'H' }, pron: { en: 'eich', id: 'hah' }, word: { id: 'Hati', en: 'Heart' } },
-  { glyph: 'I', lower: 'i', say: { id: 'i', en: 'I' }, pron: { en: 'ai', id: 'ee' }, word: { id: 'Iguana', en: 'Iguana' }, vowel: true },
-  { glyph: 'J', lower: 'j', say: { id: 'je', en: 'J' }, pron: { en: 'jei', id: 'jay' }, word: { id: 'Jaket', en: 'Jacket' } },
-  { glyph: 'K', lower: 'k', say: { id: 'ka', en: 'K' }, pron: { en: 'kei', id: 'kah' }, word: { id: 'Koala', en: 'Koala' } },
-  { glyph: 'L', lower: 'l', say: { id: 'el', en: 'L' }, pron: { en: 'el', id: 'ell' }, word: { id: 'Lampu', en: 'Lamp' } },
-  { glyph: 'M', lower: 'm', say: { id: 'em', en: 'M' }, pron: { en: 'em', id: 'em' }, word: { id: 'Monyet', en: 'Monkey' } },
-  { glyph: 'N', lower: 'n', say: { id: 'en', en: 'N' }, pron: { en: 'en', id: 'en' }, word: { id: 'Nugget', en: 'Nugget' } },
-  { glyph: 'O', lower: 'o', say: { id: 'o', en: 'O' }, pron: { en: 'ou', id: 'oh' }, word: { id: 'Oranye', en: 'Orange' }, vowel: true },
-  { glyph: 'P', lower: 'p', say: { id: 'pe', en: 'P' }, pron: { en: 'pi', id: 'pay' }, word: { id: 'Pensil', en: 'Pencil' } },
-  { glyph: 'Q', lower: 'q', say: { id: 'ki', en: 'Q' }, pron: { en: 'kyu', id: 'kee' }, word: { id: 'Quran', en: 'Quran' } },
-  { glyph: 'R', lower: 'r', say: { id: 'er', en: 'R' }, pron: { en: 'ar', id: 'air' }, word: { id: 'Robot', en: 'Robot' } },
-  { glyph: 'S', lower: 's', say: { id: 'es', en: 'S' }, pron: { en: 'es', id: 'ess' }, word: { id: 'Sepatu', en: 'Shoe' } },
-  { glyph: 'T', lower: 't', say: { id: 'te', en: 'T' }, pron: { en: 'ti', id: 'tay' }, word: { id: 'Tomat', en: 'Tomato' } },
-  { glyph: 'U', lower: 'u', say: { id: 'u', en: 'U' }, pron: { en: 'yu', id: 'oo' }, word: { id: 'Unicorn', en: 'Unicorn' }, vowel: true },
-  { glyph: 'V', lower: 'v', say: { id: 've', en: 'V' }, pron: { en: 'vi', id: 'fay' }, word: { id: 'Vas', en: 'Vase' } },
-  { glyph: 'W', lower: 'w', say: { id: 'we', en: 'W' }, pron: { en: 'dabel-yu', id: 'way' }, word: { id: 'Wafel', en: 'Waffle' } },
-  { glyph: 'X', lower: 'x', say: { id: 'eks', en: 'X' }, pron: { en: 'eks', id: 'eks' }, word: { id: 'Xilofon', en: 'Xylophone' } },
-  { glyph: 'Y', lower: 'y', say: { id: 'ye', en: 'Y' }, pron: { en: 'wai', id: 'yay' }, word: { id: 'Yoyo', en: 'Yo-yo' } },
-  { glyph: 'Z', lower: 'z', say: { id: 'zet', en: 'Z' }, pron: { en: 'zi', id: 'zet' }, word: { id: 'Zebra', en: 'Zebra' } },
+  { glyph: 'A', lower: 'a', say: { id: 'a', en: 'ay' }, pron: { en: 'ei', id: 'ah' }, word: { id: 'Apel', en: 'Apple' }, vowel: true },
+  { glyph: 'B', lower: 'b', say: { id: 'be', en: 'bee' }, pron: { en: 'bi', id: 'bay' }, word: { id: 'Bola', en: 'Ball' } },
+  { glyph: 'C', lower: 'c', say: { id: 'ce', en: 'see' }, pron: { en: 'si', id: 'chay' }, word: { id: 'Ceri', en: 'Cherry' } },
+  { glyph: 'D', lower: 'd', say: { id: 'de', en: 'dee' }, pron: { en: 'di', id: 'day' }, word: { id: 'Donat', en: 'Donut' } },
+  { glyph: 'E', lower: 'e', say: { id: 'e', en: 'ee' }, pron: { en: 'i', id: 'ay' }, word: { id: 'Elang', en: 'Eagle' }, vowel: true },
+  { glyph: 'F', lower: 'f', say: { id: 'ef', en: 'ef' }, pron: { en: 'ef', id: 'eff' }, word: { id: 'Flamingo', en: 'Flamingo' } },
+  { glyph: 'G', lower: 'g', say: { id: 'ge', en: 'jee' }, pron: { en: 'ji', id: 'gay' }, word: { id: 'Gitar', en: 'Guitar' } },
+  { glyph: 'H', lower: 'h', say: { id: 'ha', en: 'aitch' }, pron: { en: 'eich', id: 'hah' }, word: { id: 'Hati', en: 'Heart' } },
+  { glyph: 'I', lower: 'i', say: { id: 'i', en: 'eye' }, pron: { en: 'ai', id: 'ee' }, word: { id: 'Iguana', en: 'Iguana' }, vowel: true },
+  { glyph: 'J', lower: 'j', say: { id: 'je', en: 'jay' }, pron: { en: 'jei', id: 'jay' }, word: { id: 'Jaket', en: 'Jacket' } },
+  { glyph: 'K', lower: 'k', say: { id: 'ka', en: 'kay' }, pron: { en: 'kei', id: 'kah' }, word: { id: 'Koala', en: 'Koala' } },
+  { glyph: 'L', lower: 'l', say: { id: 'el', en: 'el' }, pron: { en: 'el', id: 'ell' }, word: { id: 'Lampu', en: 'Lamp' } },
+  { glyph: 'M', lower: 'm', say: { id: 'em', en: 'em' }, pron: { en: 'em', id: 'em' }, word: { id: 'Monyet', en: 'Monkey' } },
+  { glyph: 'N', lower: 'n', say: { id: 'en', en: 'en' }, pron: { en: 'en', id: 'en' }, word: { id: 'Nugget', en: 'Nugget' } },
+  { glyph: 'O', lower: 'o', say: { id: 'o', en: 'oh' }, pron: { en: 'ou', id: 'oh' }, word: { id: 'Oranye', en: 'Orange' }, vowel: true },
+  { glyph: 'P', lower: 'p', say: { id: 'pe', en: 'pee' }, pron: { en: 'pi', id: 'pay' }, word: { id: 'Pensil', en: 'Pencil' } },
+  { glyph: 'Q', lower: 'q', say: { id: 'ki', en: 'cue' }, pron: { en: 'kyu', id: 'kee' }, word: { id: 'Quran', en: 'Quran' } },
+  { glyph: 'R', lower: 'r', say: { id: 'er', en: 'ar' }, pron: { en: 'ar', id: 'air' }, word: { id: 'Robot', en: 'Robot' } },
+  { glyph: 'S', lower: 's', say: { id: 'es', en: 'ess' }, pron: { en: 'es', id: 'ess' }, word: { id: 'Sepatu', en: 'Shoe' } },
+  { glyph: 'T', lower: 't', say: { id: 'te', en: 'tee' }, pron: { en: 'ti', id: 'tay' }, word: { id: 'Tomat', en: 'Tomato' } },
+  { glyph: 'U', lower: 'u', say: { id: 'u', en: 'you' }, pron: { en: 'yu', id: 'oo' }, word: { id: 'Unicorn', en: 'Unicorn' }, vowel: true },
+  { glyph: 'V', lower: 'v', say: { id: 've', en: 'vee' }, pron: { en: 'vi', id: 'fay' }, word: { id: 'Vas', en: 'Vase' } },
+  { glyph: 'W', lower: 'w', say: { id: 'we', en: 'double you' }, pron: { en: 'dabel-yu', id: 'way' }, word: { id: 'Wafel', en: 'Waffle' } },
+  { glyph: 'X', lower: 'x', say: { id: 'eks', en: 'ex' }, pron: { en: 'eks', id: 'eks' }, word: { id: 'Xilofon', en: 'Xylophone' } },
+  { glyph: 'Y', lower: 'y', say: { id: 'ye', en: 'why' }, pron: { en: 'wai', id: 'yay' }, word: { id: 'Yoyo', en: 'Yo-yo' } },
+  { glyph: 'Z', lower: 'z', say: { id: 'zet', en: 'zee' }, pron: { en: 'zi', id: 'zet' }, word: { id: 'Zebra', en: 'Zebra' } },
 ];
 
 /* ---------------------------------------------------------- */
@@ -346,15 +346,17 @@ function renderDetail() {
   const pronGuide = dPron.querySelector('.pron-guide');
   const otherBtn = dPron.querySelector('.say');
   pronLead.textContent = t.pronLead;
-  pronWord.textContent = a.say[other];
+  pronWord.textContent = other === 'en' ? a.glyph : a.say[other];
   pronGuide.textContent = a.pron[other];
-  const otherLabel = t.listen(a.say[other]);
+  const otherLabel = t.listen(other === 'en' ? a.glyph : a.say[other]);
   otherBtn.setAttribute('aria-label', otherLabel);
   otherBtn.title = otherLabel;
 
   dExample.innerHTML = `<span class="ex-label">${esc(t.example)}</span>` +
     `<strong>${esc(a.word[lang])}</strong>` +
-    `<span class="ex-other">· ${esc(a.word[other])}</span>`;
+    `<button class="say say-sm" type="button" data-word-lang="${lang}" aria-label="${esc(t.listen(a.word[lang]))}" title="${esc(t.listen(a.word[lang]))}">${SAY_SVG}</button>` +
+    `<span class="ex-other">· ${esc(a.word[other])}</span>` +
+    `<button class="say say-sm" type="button" data-word-lang="${other}" aria-label="${esc(t.listen(a.word[other]))}" title="${esc(t.listen(a.word[other]))}">${SAY_SVG}</button>`;
   dChips.innerHTML = `<span class="chip">${esc(a.vowel ? t.kind.vowel : t.kind.consonant)}</span>` +
     `<span class="chip">${esc(t.letterNumber(openIndex + 1))}</span>`;
   dFact.textContent = t.fact(a.glyph, openIndex + 1);
@@ -395,6 +397,15 @@ dPron.addEventListener('click', (e) => {
   if (!a) return;
   const other = otherLang();
   speakText(a.say[other], other, btn);
+});
+
+dExample.addEventListener('click', (e) => {
+  const btn = e.target.closest('.say');
+  if (!btn) return;
+  const a = LETTERS[openIndex];
+  if (!a) return;
+  const code = btn.dataset.wordLang || lang;
+  speakText(a.word[code], code, btn);
 });
 
 dClose.addEventListener('click', () => {
