@@ -202,3 +202,49 @@ body {
     var(--bg);
   background-attachment: fixed;
 }
+
+/* Bingkai pemisah area simulasi (2026-12-18) */
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--glass);
+  padding: 18px 14px 14px;
+  margin-top: 6px;
+}
+
+/* Kalender Bulan Ini (2026-12-18) */
+.cal {
+  margin-top: 22px; border: 1px solid var(--line); border-radius: 28px;
+  background: var(--glass, rgba(255,255,255,0.04)); padding: 18px 14px 14px;
+}
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cal-title { margin: 0; font-size: 1.15rem; text-align: center; }
+.cal-month { display: block; font-size: 0.9rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.cal-nav {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; font: inherit;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+.cal-wd { text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted); padding: 2px 0; }
+.cal-empty { min-height: 44px; }
+.cal-day {
+  min-height: 56px; min-width: 44px; padding: 6px 2px 4px;
+  border: 1px solid transparent; border-radius: 14px; background: transparent;
+  color: var(--ink); font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.cal-day svg { width: 30px; height: 30px; }
+.cal-num { font-size: 0.82rem; font-weight: 700; line-height: 1.1; }
+.cal-day.today { border-color: #ffc94f; box-shadow: 0 0 0 2px #ffc94f inset; }
+.cal-day.sel { background: rgba(255, 212, 121, 0.16); }
+.cal-tonight { font-size: 0.62rem; font-weight: 800; color: #b8860b; line-height: 1.1; }
+html[data-theme="dark"] .cal-tonight, :root .cal-tonight { color: #ffd479; }
+html[data-theme="light"] .cal-tonight { color: #9a6b00; }
+.cal-info { min-height: 1.4em; margin: 12px 0 0; text-align: center; font-weight: 700; }
+.cal-note { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 420px) {
+  .cal-day { min-width: 0; min-height: 52px; }
+  .cal-day svg { width: 26px; height: 26px; }
+  .cal-grid { gap: 4px; }
+}

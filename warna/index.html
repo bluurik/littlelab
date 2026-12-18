@@ -65,8 +65,19 @@
     </div>
 
     <main>
+      <div class="mode-tabs" role="group" aria-label="Mode">
+        <button class="mode-btn on" id="modeFree" type="button" aria-pressed="true">Bebas</button>
+        <button class="mode-btn" id="modeGuess" type="button" aria-pressed="false">Tebak</button>
+      </div>
+      <div class="guess-prompt" id="guessPrompt" hidden>
+        <span class="target-blob" id="targetBlob" aria-hidden="true"></span>
+        <span id="guessText"></span>
+        <button class="pill-btn" id="btnNextTarget" type="button"><span id="nextLabel">Berikutnya</span></button>
+      </div>
 
       <section class="stage" aria-live="polite">
+        <svg class="rainbow" id="rainbow" viewBox="0 0 220 118" aria-hidden="true"></svg>
+        <p class="rainbow-label" id="rainbowLabel"></p>
         <div class="big-flask" id="bigFlask" aria-hidden="true">
           <svg viewBox="0 0 200 200">
             <defs>

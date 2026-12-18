@@ -14,12 +14,12 @@
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cuaca|habitat|hewan|hijaiyah|hujan|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)",
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)",
       "destination": "/:dir/",
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cuaca|habitat|hewan|hijaiyah|hujan|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)/index.html",
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)/index.html",
       "destination": "/:dir/",
       "permanent": true
     }

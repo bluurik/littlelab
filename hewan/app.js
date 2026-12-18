@@ -946,6 +946,15 @@ const TEXT = {
     themeToLight: 'Ganti ke mode terang',
     themeToDark: 'Ganti ke mode gelap',
     langLabel: 'Bahasa',
+    modeExplore: 'Jelajah',
+    modeShadow: 'Bayangan',
+    shadowPrompt: 'Hewan apa ini?',
+    shadowReveal: 'Lihat!',
+    shadowNext: 'Hewan Berikutnya',
+    shadowPhotoAria: 'Lihat hewan ini',
+    shadowBetul: (n) => 'Betul! Ini ' + n.toLowerCase() + '!',
+    shadowHmm: 'Hmm, coba lihat ya…',
+    shadowIni: (n) => 'Ini ' + n + '!',
   },
   en: {
     docTitle: 'Animals · Little Lab',
@@ -966,6 +975,15 @@ const TEXT = {
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',
     langLabel: 'Language',
+    modeExplore: 'Explore',
+    modeShadow: 'Shadow',
+    shadowPrompt: 'What animal is this?',
+    shadowReveal: 'Reveal!',
+    shadowNext: 'Next Animal',
+    shadowPhotoAria: 'Reveal this animal',
+    shadowBetul: (n) => "That's right! It's a " + n.toLowerCase() + '!',
+    shadowHmm: "Hmm, let's take a look…",
+    shadowIni: (n) => "It's a " + n + '!',
   },
 };
 
@@ -1002,6 +1020,18 @@ const dPrev = document.getElementById('dPrev');
 const dNext = document.getElementById('dNext');
 const dCount = document.getElementById('dCount');
 const hintlineEl = document.getElementById('hintline');
+const modeTabsEl = document.getElementById('modeTabs');
+const modeExploreEl = document.getElementById('modeExplore');
+const modeShadowEl = document.getElementById('modeShadow');
+const shadowStageEl = document.getElementById('shadowStage');
+const shadowPromptEl = document.getElementById('shadowPrompt');
+const shadowPhotoEl = document.getElementById('shadowPhoto');
+const shadowImgEl = document.getElementById('shadowImg');
+const shadowChoicesEl = document.getElementById('shadowChoices');
+const shadowResultEl = document.getElementById('shadowResult');
+const shadowFactEl = document.getElementById('shadowFact');
+const shadowRevealEl = document.getElementById('shadowReveal');
+const shadowNextEl = document.getElementById('shadowNext');
 
 /* ---------------------------------------------------------- */
 /* 4. PENYIMPANAN & TEMA / BAHASA                             */
@@ -1054,6 +1084,7 @@ function applyLang() {
   applyTheme();
   buildTabs();
   renderGrid();
+  renderShadowLabels();
   if (!detailEl.hidden && openIndex >= 0) renderDetail();
 }
 
@@ -1152,6 +1183,10 @@ let suppressPhotoClick = false;
 let suppressCardClick = false;
 let openedAt = 0;          // waktu popup dibuka, untuk menahan klik "hantu"
 let cardPress = null;      // sentuhan yang sedang berlangsung di kartu
+let mode = 'jelajah';      // 'jelajah' | 'bayangan'
+let shadowAnimal = null;
+let shadowChoices = [];
+let shadowRevealed = false;
 const ghostClick = () => performance.now() - openedAt < 400;
 
 /* ---------------------------------------------------------- */
@@ -1173,6 +1208,7 @@ function selectGroup(groupId) {
     tab.setAttribute('aria-selected', String(tab.dataset.group === groupId));
   }
   renderGrid();
+  if (mode === 'bayangan') newShadow();
 }
 
 function animalsOf(groupId) {
@@ -1493,6 +1529,118 @@ dPhoto.addEventListener('click', (e) => {
     y = rect.top + rect.height / 2;
   }
   sparkle(x - rect.left, y - rect.top);
+});
+
+
+/* ---------------------------------------------------------- */
+/* 10b. MODE TEBAK BAYANGAN                                   */
+/* Foto yang sama jadi siluet murni lewat filter brightness(0); */
+/* tanpa gambar tambahan. Tanpa skor: semua tebakan dirayakan. */
+/* ---------------------------------------------------------- */
+function shadowPool() { return animalsOf(activeGroup); }
+
+function pickShadowChoices(answer) {
+  const pool = ANIMALS.filter((a) => a.id !== answer.id);
+  const picks = [answer];
+  while (picks.length < 3 && pool.length) {
+    const i = Math.floor(Math.random() * pool.length);
+    picks.push(pool.splice(i, 1)[0]);
+  }
+  for (let i = picks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picks[i], picks[j]] = [picks[j], picks[i]];
+  }
+  return picks;
+}
+
+function newShadow() {
+  const pool = shadowPool();
+  let next = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1) {
+    while (shadowAnimal && next.id === shadowAnimal.id) {
+      next = pool[Math.floor(Math.random() * pool.length)];
+    }
+  }
+  shadowAnimal = next;
+  shadowChoices = pickShadowChoices(next);
+  shadowRevealed = false;
+  renderShadow();
+}
+
+function renderShadowLabels() {
+  const t = T();
+  modeExploreEl.textContent = t.modeExplore;
+  modeShadowEl.textContent = t.modeShadow;
+  shadowPromptEl.textContent = t.shadowPrompt;
+  shadowRevealEl.textContent = t.shadowReveal;
+  shadowNextEl.textContent = t.shadowNext;
+  shadowPhotoEl.setAttribute('aria-label', t.shadowPhotoAria);
+  if (mode === 'bayangan' && shadowAnimal) renderShadow(true);
+}
+
+function renderShadow(keepResult) {
+  if (!shadowAnimal) return;
+  const t = T();
+  shadowStageEl.classList.toggle('revealed', shadowRevealed);
+  shadowImgEl.src = PHOTO(shadowAnimal);
+  shadowImgEl.alt = shadowRevealed ? t.photoAlt(shadowAnimal.name[lang]) : '';
+  shadowChoicesEl.innerHTML = shadowChoices.map((a) =>
+    `<button class="shadow-choice" type="button" data-id="${a.id}">${a.name[lang]}</button>`).join('');
+  shadowRevealEl.hidden = shadowRevealed;
+  shadowNextEl.hidden = !shadowRevealed;
+  shadowFactEl.hidden = !shadowRevealed;
+  if (shadowRevealed) {
+    shadowFactEl.textContent = shadowAnimal.fact[lang];
+    if (!keepResult) shadowResultEl.textContent = t.shadowIni(shadowAnimal.name[lang]);
+  } else if (!keepResult) {
+    shadowResultEl.textContent = '';
+    shadowFactEl.textContent = '';
+  }
+}
+
+function revealShadow(message) {
+  if (!shadowAnimal || shadowRevealed) return;
+  shadowRevealed = true;
+  renderShadow(true);
+  shadowResultEl.textContent = message || T().shadowIni(shadowAnimal.name[lang]);
+  speakName(shadowAnimal.name[lang], lang, null);
+}
+
+function setMode(next) {
+  if (next === mode) return;
+  mode = next;
+  for (const tab of modeTabsEl.querySelectorAll('.mode-tab')) {
+    const on = tab.dataset.mode === mode;
+    tab.classList.toggle('on', on);
+    tab.setAttribute('aria-selected', String(on));
+  }
+  const shadow = mode === 'bayangan';
+  gridEl.hidden = shadow;
+  shadowStageEl.hidden = !shadow;
+  if (shadow && !shadowAnimal) newShadow();
+  else if (shadow) renderShadow(true);
+}
+
+modeTabsEl.addEventListener('click', (e) => {
+  const tab = e.target.closest('.mode-tab');
+  if (tab) setMode(tab.dataset.mode);
+});
+
+shadowPhotoEl.addEventListener('click', () => revealShadow());
+shadowRevealEl.addEventListener('click', () => revealShadow());
+shadowNextEl.addEventListener('click', () => newShadow());
+
+shadowChoicesEl.addEventListener('click', (e) => {
+  const chip = e.target.closest('.shadow-choice');
+  if (!chip || !shadowAnimal || shadowRevealed) return;
+  if (chip.dataset.id === shadowAnimal.id) {
+    revealShadow(T().shadowBetul(shadowAnimal.name[lang]));
+  } else {
+    shadowResultEl.textContent = T().shadowHmm;
+    const correct = shadowChoicesEl.querySelector(`[data-id="${shadowAnimal.id}"]`);
+    if (correct) correct.classList.add('pulse');
+    setTimeout(() => revealShadow(), 900);
+  }
 });
 
 /* ---------------------------------------------------------- */

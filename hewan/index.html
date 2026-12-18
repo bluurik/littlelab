@@ -83,9 +83,28 @@
       </div>
     </div>
 
+    <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Mode">
+      <button class="mode-tab on" type="button" role="tab" data-mode="jelajah" aria-selected="true"><span id="modeExplore">Jelajah</span></button>
+      <button class="mode-tab" type="button" role="tab" data-mode="bayangan" aria-selected="false"><span id="modeShadow">Bayangan</span></button>
+    </div>
+
     <nav class="tabs" id="tabs" role="tablist" aria-label="Kelompok hewan"></nav>
 
     <main class="grid" id="grid" role="tabpanel"></main>
+
+    <section class="shadow-stage" id="shadowStage" hidden>
+      <p class="shadow-prompt" id="shadowPrompt">Hewan apa ini?</p>
+      <button class="shadow-photo" id="shadowPhoto" type="button" aria-label="Lihat hewan ini">
+        <img id="shadowImg" alt="" width="640" height="480" decoding="async" draggable="false" />
+      </button>
+      <div class="shadow-choices" id="shadowChoices"></div>
+      <p class="shadow-result" id="shadowResult" aria-live="polite"></p>
+      <p class="shadow-fact" id="shadowFact" hidden></p>
+      <div class="shadow-actions">
+        <button class="shadow-btn primary" id="shadowReveal" type="button">Lihat!</button>
+        <button class="shadow-btn" id="shadowNext" type="button" hidden>Hewan Berikutnya</button>
+      </div>
+    </section>
 
     <footer class="credit">
       <span><span id="creditLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></span>

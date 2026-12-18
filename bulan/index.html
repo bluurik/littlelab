@@ -166,6 +166,21 @@
         <p class="explain" id="explain"></p>
         <p class="hintline" id="hintline">Geser Bulan atau ketuk panah untuk berganti fase</p>
       </section>
+
+      <section class="cal" aria-labelledby="calTitle">
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <h2 class="cal-title"><span id="calTitle">Kalender Bulan Ini</span><span class="cal-month" id="calMonth"></span></h2>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="group" aria-label="Kalender fase Bulan"></div>
+        <p class="cal-info" id="calInfo" role="status"></p>
+        <p class="cal-note" id="calNote">Kira-kira — fase sebenarnya bisa beda sedikit.</p>
+      </section>
     </main>
 
     <footer class="credit">

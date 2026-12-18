@@ -101,6 +101,14 @@
       say: function (name) { return 'Dengarkan ' + name; },
       prev: 'Fase sebelumnya', next: 'Fase berikutnya',
       themeLight: 'Ganti ke mode terang', themeDark: 'Ganti ke mode gelap',
+      calTitle: 'Kalender Bulan Ini',
+      calPrev: 'Bulan sebelumnya', calNext: 'Bulan berikutnya',
+      calGridLabel: 'Kalender fase Bulan',
+      calNote: 'Kira-kira — fase sebenarnya bisa beda sedikit.',
+      calTonight: 'Malam ini',
+      calInfo: function (d, name, pct) { return 'Tanggal ' + d + ': ' + name + ' · ' + pct + '% terang'; },
+      weekdays: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+      months: ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
       creditLead: 'Dibuat untuk',
       title: 'Fase Bulan · Little Lab',
       metaDesc: 'Fase Bulan — lihat Bulan berubah bentuk dari malam ke malam: bulan baru, sabit, paruh, cembung, sampai purnama. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
@@ -123,6 +131,14 @@
       say: function (name) { return 'Listen to ' + name; },
       prev: 'Previous phase', next: 'Next phase',
       themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode',
+      calTitle: "This Month's Moon",
+      calPrev: 'Previous month', calNext: 'Next month',
+      calGridLabel: 'Moon phase calendar',
+      calNote: 'Approximate — the real phase may differ slightly.',
+      calTonight: 'Tonight',
+      calInfo: function (d, name, pct) { return 'Day ' + d + ': ' + name + ' · ' + pct + '% lit'; },
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
       creditLead: 'Made for',
       title: 'Moon Phases · Little Lab',
       metaDesc: 'Moon Phases — watch the Moon change shape night after night: new moon, crescent, quarter, gibbous, and full moon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
@@ -175,6 +191,62 @@
     var age = ((Date.now() - ref) / 86400000) % synodic;
     if (age < 0) age += synodic;
     return Math.round(age / synodic * 8) % 8;
+  }
+
+
+  /* Posisi siklus (0..1) untuk suatu tanggal, perkiraan sinodis yang sama */
+  function phaseFrac(date) {
+    var synodic = 29.530588853;
+    var ref = Date.UTC(2000, 0, 6, 18, 14);
+    var age = ((date.getTime() - ref) / 86400000) % synodic;
+    if (age < 0) age += synodic;
+    return age / synodic;
+  }
+
+  var calNow = new Date();
+  var calY = calNow.getFullYear(), calM = calNow.getMonth();
+  var calSel = null; /* tanggal terpilih {y,m,d} */
+
+  function renderCal() {
+    var ui = UI[lang];
+    $('calTitle').textContent = ui.calTitle;
+    $('calMonth').textContent = ui.months[calM] + ' ' + calY;
+    $('calPrev').setAttribute('aria-label', ui.calPrev);
+    $('calNext').setAttribute('aria-label', ui.calNext);
+    $('calGrid').setAttribute('aria-label', ui.calGridLabel);
+    $('calNote').textContent = ui.calNote;
+    var today = new Date();
+    var first = new Date(calY, calM, 1);
+    var lead = (first.getDay() + 6) % 7; /* Senin = kolom pertama */
+    var days = new Date(calY, calM + 1, 0).getDate();
+    var html = ui.weekdays.map(function (w) {
+      return '<span class="cal-wd" aria-hidden="true">' + w + '</span>';
+    }).join('');
+    for (var i = 0; i < lead; i++) html += '<span class="cal-empty"></span>';
+    for (var d = 1; d <= days; d++) {
+      /* fase malam tanggal itu: pukul 20.00 waktu setempat */
+      var f = phaseFrac(new Date(calY, calM, d, 20, 0));
+      var pIdx = Math.round(f * 8) % 8;
+      var isToday = calY === today.getFullYear() && calM === today.getMonth() && d === today.getDate();
+      var isSel = calSel && calSel.y === calY && calSel.m === calM && calSel.d === d;
+      html += '<button type="button" class="cal-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') +
+        '" data-d="' + d + '" aria-label="' + d + ' ' + ui.months[calM] + ': ' + PHASES[pIdx].name[lang] +
+        (isToday ? ' (' + ui.calTonight + ')' : '') + '">' +
+        '<svg viewBox="0 0 60 60" aria-hidden="true">' +
+        '<circle cx="30" cy="30" r="24" fill="#232a4a" />' +
+        '<path d="' + litPath(f, 30, 30, 24) + '" fill="#ffd479" />' +
+        '<circle cx="30" cy="30" r="24" fill="none" stroke="#ffd479" stroke-width="1.6" opacity="0.5" /></svg>' +
+        '<span class="cal-num">' + d + '</span>' +
+        (isToday ? '<span class="cal-tonight">' + ui.calTonight + '</span>' : '') +
+        '</button>';
+    }
+    $('calGrid').innerHTML = html;
+    if (calSel && calSel.y === calY && calSel.m === calM) {
+      var sf = phaseFrac(new Date(calY, calM, calSel.d, 20, 0));
+      $('calInfo').textContent = ui.calInfo(calSel.d, PHASES[Math.round(sf * 8) % 8].name[lang], litPercent(sf));
+    } else {
+      $('calInfo').textContent = '';
+    }
   }
 
   function speak(text, l) {
@@ -293,6 +365,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     updateThemeLabel();
+    renderCal();
     render();
   }
 
@@ -387,6 +460,24 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', next === 'light' ? '#f7f3ea' : '#05081a');
     updateThemeLabel();
+  });
+
+
+  $('calPrev').addEventListener('click', function () {
+    calM--; if (calM < 0) { calM = 11; calY--; }
+    renderCal();
+  });
+  $('calNext').addEventListener('click', function () {
+    calM++; if (calM > 11) { calM = 0; calY++; }
+    renderCal();
+  });
+  $('calGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('.cal-day');
+    if (!b) return;
+    calSel = { y: calY, m: calM, d: Number(b.getAttribute('data-d')) };
+    renderCal();
+    var f = phaseFrac(new Date(calY, calM, calSel.d, 20, 0));
+    speak(PHASES[Math.round(f * 8) % 8].name[lang], lang);
   });
 
   /* geser + keyboard */
