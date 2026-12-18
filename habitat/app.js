@@ -77,7 +77,7 @@ let lastSentence = '';
 const $ = (id) => document.getElementById(id);
 const T = () => UI[lang];
 const habById = (id) => HABITATS.find((h) => h.id === id);
-const photoSrc = (a) => (a.photo.startsWith('img/') ? a.photo : '../hewan/img/' + a.photo);
+const photoSrc = (a) => 'https://cdn.littlelab.my.id/hewan/img/' + a.photo.replace(/^img\//, '');
 
 function speak(text) {
   lastSentence = text;

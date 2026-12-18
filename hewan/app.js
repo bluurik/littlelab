@@ -1,6 +1,6 @@
 /* ============================================================
    Mengenal Hewan — Little Lab
-   Foto asli (folder img/), nama Indonesia + Inggris,
+   Foto asli (CDN cdn.littlelab.my.id/hewan/img/), nama Indonesia + Inggris,
    satu fakta singkat, panduan cara baca (teks), dan kelompok.
 
    - 5 tab: Semua, Rumahan, Liar, Air, Kecil (49 hewan).
@@ -921,7 +921,7 @@ const ANIMALS = [
 const GROUP_BY_ID = {};
 for (const g of GROUPS) GROUP_BY_ID[g.id] = g;
 
-const PHOTO = (animal) => 'img/' + animal.id + '.jpg';
+const PHOTO = (animal) => 'https://cdn.littlelab.my.id/hewan/img/' + animal.id + '.jpg';
 
 /* ---------------------------------------------------------- */
 /* 2. TEKS ANTARMUKA (ID / EN)                                */

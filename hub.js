@@ -377,7 +377,7 @@
     }
     /* suara sapaan: file Edge TTS di audio/ (generate dari Mac,
        lihat WORKING.md); fallback suara browser bila file belum ada */
-    const greetingAudio = new Audio(lang === 'en' ? 'audio/hi-lets-play.mp3' : 'audio/halo-ayo-main.mp3');
+    const greetingAudio = new Audio(lang === 'en' ? 'https://cdn.littlelab.my.id/audio/hi-lets-play.mp3' : 'https://cdn.littlelab.my.id/audio/halo-ayo-main.mp3');
     greetingAudio.play().catch(() => speakText(T().greeting, 0.9, 1.15));
   });
 
