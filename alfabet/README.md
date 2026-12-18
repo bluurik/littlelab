@@ -44,4 +44,4 @@ teks, contoh, dan ikon dibuat untuk Little Lab.
 ## Kredit
 
 Dibuat untuk **Besta** — © 2026 **Little Lab**. Kode mengikuti lisensi
-GPL-3.0 repo utama (lihat [`../LICENSE`](../LICENSE)).
+MIT repo utama (lihat [`../LICENSE`](../LICENSE)).

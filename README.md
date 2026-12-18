@@ -6,7 +6,7 @@ Kumpulan simulasi sains sederhana untuk balita.
 Semua app tanpa akun, tanpa iklan, tanpa skor, dan tanpa "kalah" —
 cukup buka dan main.
 
-Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: GPL-3.0
+Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 (lihat [`LICENSE`](LICENSE)).
 
 ## Isi
@@ -25,6 +25,7 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: GPL-3.0
 | `siang-malam/` | Siang & Malam (Bumi berputar, rumah masuk sisi gelap lampu menyala) | ✅ siap |
 | `tenggelam/` | Tenggelam atau Mengapung (tebak dulu, 8 benda, tanpa skor) | ✅ siap |
 | `cuaca/` | Cuaca Hari Ini (cerah/berawan/hujan/petir/pelangi) | ✅ siap |
+| `hujan/` | Hujan dari Mana? (siklus air 5 tahap diketuk berurutan: matahari → uap → awan → hujan → genangan; bilingual, tanpa skor, reduced-motion) | ✅ siap |
 | `tanam/` | Tanam & Tumbuh (siram + sinar matahari, biji sampai bunga mekar) | ✅ siap |
 | `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
 
@@ -148,19 +149,21 @@ Cek `git status` dulu sebelum `git add -A` — pastikan tidak ada file pribadi
 atau file kerja sementara yang ikut ter-commit (`.gitignore` saat ini hanya
 mengecualikan `.DS_Store` dan file `_*.html`).
 
-GitHub Pages (sekali saja, kalau belum aktif): di repo GitHub buka
-**Settings → Pages → Branch: `main` / `(root)` → Save**. Setelah aktif,
-alamatnya:
+Hosting utama memakai Vercel pada domain **<https://littlelab.my.id>**
+(konfigurasi di `vercel.json`: `cleanUrls` tanpa `.html` di address bar,
+redirect trailing slash folder app, serta header keamanan HSTS, CSP,
+`X-Frame-Options`, `X-Content-Type-Options`, dan `Referrer-Policy`):
 
-- Hub: `https://bluurik.github.io/littlelab/`
-- Tata Surya: `https://bluurik.github.io/littlelab/solar/`
-- Mengenal Hewan: `https://bluurik.github.io/littlelab/hewan/`
-- Alfabet: `https://bluurik.github.io/littlelab/alfabet/`
-- Huruf Hijaiyah: `https://bluurik.github.io/littlelab/hijaiyah/`
-- Panduan orang tua: `https://bluurik.github.io/littlelab/panduan.html`
+- Hub: `https://littlelab.my.id/`
+- Tata Surya: `https://littlelab.my.id/solar/`
+- Mengenal Hewan: `https://littlelab.my.id/hewan/`
+- Alfabet: `https://littlelab.my.id/alfabet/`
+- Huruf Hijaiyah: `https://littlelab.my.id/hijaiyah/`
+- Panduan orang tua: `https://littlelab.my.id/panduan`
 
-Catatan: belum ada manifest/service worker, jadi versi GitHub Pages butuh
-internet saat dibuka. File lokal di perangkat bisa dibuka tanpa internet.
+Catatan: sudah mendukung PWA (`manifest.webmanifest` + `sw.js`) sehingga
+aset lokal disimpan untuk mode offline setelah kunjungan pertama. File
+lokal di perangkat juga tetap bisa dibuka langsung tanpa internet.
 
 Halaman Donasi memakai QRIS Meiword (`qris-meiword.png`, merchant
 `meiword_id`, nominal bebas) dan kontak email `info@meiword.id`. Hub juga
@@ -197,5 +200,26 @@ lisensinya ada di [`solar/README.md`](solar/README.md). Foto hewan juga dari
 Wikimedia Commons dengan lisensi bebas — daftar lengkapnya ada di
 [`hewan/README.md`](hewan/README.md).
 
-Kode Little Lab berlisensi GPL-3.0 (lihat [`LICENSE`](LICENSE)); foto-foto
+Kode Little Lab berlisensi MIT (lihat [`LICENSE`](LICENSE)); foto-foto
 tetap mengikuti lisensi masing-masing seperti tercantum di README tiap app.
+
+### Pengecualian merek & aset
+
+Lisensi MIT di atas berlaku untuk kode sumber, **bukan** untuk aset merek
+dan identitas proyek. Nama **Little Lab** dan **Meiword**, logo, ikon, dan
+maskot Little Lab (`icon.svg`, `apple-touch-icon.png`, serta ilustrasi logo
+di halaman), nama **Meiword**, serta berkas QRIS `qris-meiword.png` dan
+identitas merchant `meiword_id` tetap menjadi milik pemiliknya dan tidak
+diberikan hak pakai oleh lisensi MIT.
+
+Anda tidak boleh memakai aset merek tersebut untuk nama, logo, atau promosi
+produk/layanan lain, atau dengan cara yang menyiratkan afiliasi, dukungan,
+atau kerja sama dengan Little Lab/Meiword tanpa izin tertulis. Menyebut nama
+Little Lab secara wajar untuk merujuk atau mengkreditkan proyek asli
+(misalnya tautan ke repo ini) tetap diperbolehkan.
+
+*English summary: The MIT license covers the source code only. The “Little
+Lab” and “Meiword” names, logos, icons, mascot illustrations, `qris-meiword.png`,
+and the `meiword_id` merchant identity are not licensed under MIT and may not
+be used to brand or promote other products or imply endorsement without
+written permission.*

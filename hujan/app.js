@@ -45,11 +45,11 @@
       text: { id: 'Air kembali ke tanah. Bunga senang!', en: 'Water returns to the ground. The flower is happy!' } }
   ];
 
-  var lang = 'id';
-  var theme = 'dark';
+  var lang = 'en';
+  var theme = 'light';
   try {
-    if (localStorage.getItem('littlelab.lang') === 'en') lang = 'en';
-    if (localStorage.getItem('littlelab.theme') === 'light') theme = 'light';
+    if (localStorage.getItem('littlelab.lang') === 'id') lang = 'id';
+    if (localStorage.getItem('littlelab.theme') === 'dark') theme = 'dark';
   } catch (e) { /* abaikan */ }
 
   var stage = 1;            // 1..5

@@ -52,6 +52,8 @@
       greeting: 'Halo! Ayo main!',
       tonight: 'Malam ini: ',
       parentsNavLabel: 'Halaman untuk orang tua',
+      parentsZoneTitle: 'Zona Orang Tua',
+      speakPrefix: 'Dengarkan ',
       guideTitle: 'Panduan Orang Tua',
       termsTitle: 'Ketentuan',
       privacyTitle: 'Privasi',
@@ -65,6 +67,11 @@
       themeToLight: 'Ganti ke mode terang',
       themeToDark: 'Ganti ke mode gelap',
       langLabel: 'Bahasa',
+      filterLabel: 'Filter kategori aplikasi',
+      filterAll: 'Semua',
+      filterScience: 'Alam & Sains',
+      filterLearn: 'Huruf & Angka',
+      filterPlay: 'Kebiasaan & Game',
     },
     en: {
       docTitle: 'Little Lab · little science for kids',
@@ -110,6 +117,8 @@
       greeting: "Hi! Let's play!",
       tonight: 'Tonight: ',
       parentsNavLabel: 'Pages for grown-ups',
+      parentsZoneTitle: 'Parents Zone',
+      speakPrefix: 'Listen to ',
       guideTitle: 'Parent Guide',
       termsTitle: 'Terms',
       privacyTitle: 'Privacy',
@@ -123,6 +132,11 @@
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
       langLabel: 'Language',
+      filterLabel: 'Filter app categories',
+      filterAll: 'All',
+      filterScience: 'Nature & Science',
+      filterLearn: 'Letters & Numbers',
+      filterPlay: 'Habits & Games',
     },
   };
 
@@ -165,6 +179,9 @@
   const btnMascot = document.getElementById('btnMascot');
   const tonightText = document.getElementById('tonightText');
   const tonightLit = document.getElementById('tonightLit');
+  const cardSpeakBtns = Array.from(document.querySelectorAll('.card-speak'));
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+  const appCards = Array.from(document.querySelectorAll('.app-card'));
 
   const PHASE_NAMES = {
     id: ['Bulan Baru', 'Sabit Muda', 'Paruh Pertama', 'Cembung Muda', 'Bulan Purnama', 'Cembung Tua', 'Paruh Terakhir', 'Sabit Tua'],
@@ -193,24 +210,31 @@
     if (tonightLit) tonightLit.setAttribute('d', litPath(idx / 8, 30, 30, 24));
     if (tonightText) tonightText.textContent = T().tonight + PHASE_NAMES[lang][idx];
   }
-  let wonderIndex = 0;
-  const i18nEls = Array.from(document.querySelectorAll('[data-i18n]'));
-  const i18nAria = Array.from(document.querySelectorAll('[data-i18n-aria]'));
-  const i18nAlt = Array.from(document.querySelectorAll('[data-i18n-alt]'));
-
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
   };
 
-  let lang = store.get('littlelab.lang') === 'en' ? 'en' : 'id';
-  let theme = store.get('littlelab.theme') === 'light' ? 'light' : 'dark';
+  let wonderIndex = (() => {
+    const len = QUESTIONS.id.length;
+    const prev = parseInt(store.get('littlelab.wonderLast'), 10);
+    let idx = Math.floor(Math.random() * len);
+    if (!Number.isNaN(prev) && len > 1 && idx === prev) idx = (idx + 1) % len;
+    store.set('littlelab.wonderLast', String(idx));
+    return idx;
+  })();
+  const i18nEls = Array.from(document.querySelectorAll('[data-i18n]'));
+  const i18nAria = Array.from(document.querySelectorAll('[data-i18n-aria]'));
+  const i18nAlt = Array.from(document.querySelectorAll('[data-i18n-alt]'));
+
+  let lang = store.get('littlelab.lang') === 'id' ? 'id' : 'en';
+  let theme = store.get('littlelab.theme') === 'dark' ? 'dark' : 'light';
 
   const T = () => TEXT[lang];
 
   function applyTheme() {
     root.dataset.theme = theme;
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f7f3ea' : '#05081a');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f7f3ea' : '#0d1238');
     const t = T();
     const toLight = theme === 'dark';
     const label = toLight ? t.themeToLight : t.themeToDark;
@@ -236,6 +260,10 @@
     if (btnMenu) btnMenu.setAttribute('aria-label', t.menuLabel);
     if (loveBtn) { loveBtn.setAttribute('aria-label', t.donateTitle); loveBtn.title = t.donateTitle; }
     if (btnMascot) btnMascot.setAttribute('aria-label', t.mascotLabel);
+    for (const btn of cardSpeakBtns) {
+      const title = t[btn.dataset.speakKey] || '';
+      btn.setAttribute('aria-label', t.speakPrefix + title);
+    }
     renderTonight();
     for (const b of langBtns) {
       const on = b.dataset.lang === lang;
@@ -263,11 +291,26 @@
 
   btnWonder?.addEventListener('click', () => {
     wonderIndex = (wonderIndex + 1) % QUESTIONS[lang].length;
+    store.set('littlelab.wonderLast', String(wonderIndex));
     wonderQ.textContent = QUESTIONS[lang][wonderIndex];
     btnWonder.classList.remove('spin');
     void btnWonder.offsetWidth;
     btnWonder.classList.add('spin');
   });
+
+  for (const pill of filterBtns) {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.filter || 'all';
+      for (const b of filterBtns) {
+        const on = b === pill;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      for (const card of appCards) {
+        card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+      }
+    });
+  }
 
   function setMenu(open) {
     if (!menuPanel || !btnMenu) return;
@@ -284,6 +327,35 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMenu(false);
   });
+
+  function speakText(text, rate, pitch) {
+    try {
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === 'en' ? 'en-US' : 'id-ID';
+      u.rate = rate;
+      u.pitch = pitch;
+      const voices = window.speechSynthesis.getVoices();
+      for (const v of voices) {
+        if (v.lang && v.lang.toLowerCase().indexOf(u.lang.slice(0, 2)) === 0) { u.voice = v; break; }
+      }
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* suara tidak tersedia */ }
+  }
+
+  for (const btn of cardSpeakBtns) {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const title = T()[btn.dataset.speakKey];
+      if (!title) return;
+      btn.classList.remove('speaking');
+      void btn.offsetWidth;
+      btn.classList.add('speaking');
+      speakText(title, 0.92, 1.08);
+    });
+  }
 
   btnMascot?.addEventListener('click', () => {
     btnMascot.classList.remove('jump');
@@ -306,22 +378,14 @@
     /* suara sapaan: file Edge TTS di audio/ (generate dari Mac,
        lihat WORKING.md); fallback suara browser bila file belum ada */
     const greetingAudio = new Audio(lang === 'en' ? 'audio/hi-lets-play.mp3' : 'audio/halo-ayo-main.mp3');
-    greetingAudio.play().catch(() => speakGreeting());
-    function speakGreeting() {
-    try {
-      const u = new SpeechSynthesisUtterance(T().greeting);
-      u.lang = lang === 'en' ? 'en-US' : 'id-ID';
-      u.rate = 0.9;
-      u.pitch = 1.15;
-      const voices = window.speechSynthesis.getVoices();
-      for (const v of voices) {
-        if (v.lang && v.lang.toLowerCase().indexOf(u.lang.slice(0, 2)) === 0) { u.voice = v; break; }
-      }
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* suara tidak tersedia */ }
-    }
+    greetingAudio.play().catch(() => speakText(T().greeting, 0.9, 1.15));
   });
 
   applyLang();
+
+  if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();

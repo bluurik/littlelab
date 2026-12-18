@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,13 +8,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="description" content="Timer Sikat Gigi — pendamping menyikat gigi 2 menit untuk balita: mulut terbuka bergigi atas dan bawah, sikat bergerak, pengingat zona atas, bawah, kiri, kanan dengan suara Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
   <title>Timer Sikat Gigi · Little Lab</title>
-  <link rel="canonical" href="https://bluurik.github.io/littlelab/sikat-gigi/" />
+  <link rel="canonical" href="https://littlelab.my.id/sikat-gigi/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Little Lab" />
   <meta property="og:title" content="Timer Sikat Gigi · Little Lab" />
   <meta property="og:description" content="Timer Sikat Gigi — pendamping menyikat gigi 2 menit untuk balita: mulut terbuka bergigi atas dan bawah, sikat bergerak, pengingat zona atas, bawah, kiri, kanan dengan suara Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
-  <meta property="og:url" content="https://bluurik.github.io/littlelab/sikat-gigi/" />
-  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta property="og:url" content="https://littlelab.my.id/sikat-gigi/" />
+  <meta property="og:image" content="https://littlelab.my.id/solar/img/sun.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
@@ -23,11 +23,11 @@
         var l = localStorage.getItem('littlelab.lang');
         var t = localStorage.getItem('littlelab.theme');
         var m = document.querySelector('meta[name="theme-color"]');
-        if (l === 'en' || l === 'id') document.documentElement.lang = l;
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
-        if (m) m.setAttribute('content', t === 'light' ? '#f7f3ea' : '#05081a');
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        if (m) m.setAttribute('content', t === 'dark' ? '#05081a' : '#f7f3ea');
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.theme = 'light';
       }
     })();
   </script>

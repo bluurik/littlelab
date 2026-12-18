@@ -83,7 +83,7 @@
     });
   }
 
-  var lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var lang = document.documentElement.lang === 'id' ? 'id' : 'en';
   var duration = 120;          // detik
   var state = 'idle';          // idle | running | paused | done
   var remainingMs = duration * 1000;

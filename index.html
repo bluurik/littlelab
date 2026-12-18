@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#05081a" />
+  <meta name="theme-color" content="#f7f3ea" />
   <meta name="description" content="Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta." />
   <title>Little Lab · sains kecil untuk anak</title>
-  <link rel="canonical" href="https://bluurik.github.io/littlelab/" />
+  <link rel="canonical" href="https://littlelab.my.id/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Little Lab" />
   <meta property="og:title" content="Little Lab · sains kecil untuk anak" />
   <meta property="og:description" content="Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta." />
-  <meta property="og:url" content="https://bluurik.github.io/littlelab/" />
-  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta property="og:url" content="https://littlelab.my.id/" />
+  <meta property="og:image" content="https://littlelab.my.id/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
@@ -21,18 +21,21 @@
         var l = localStorage.getItem('littlelab.lang');
         var t = localStorage.getItem('littlelab.theme');
         var m = document.querySelector('meta[name="theme-color"]');
-        if (l === 'en' || l === 'id') document.documentElement.lang = l;
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
-        if (m) m.setAttribute('content', t === 'light' ? '#f7f3ea' : '#05081a');
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        if (m) m.setAttribute('content', t === 'dark' ? '#0d1238' : '#f7f3ea');
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.theme = 'light';
       }
     })();
   </script>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="apple-mobile-web-app-title" content="Little Lab" />
   <link rel="stylesheet" href="hub.css" />
+  <link rel="stylesheet" href="hub-redesign.css" />
+  <link rel="stylesheet" href="hub-filters.css" />
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -46,9 +49,10 @@
         </svg>
       </button>
       <a class="round-btn love-btn" href="donasi.html" aria-label="Donasi" title="Donasi">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
           <path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z" />
         </svg>
+        <span class="love-label" data-i18n="donateTitle">Donasi</span>
       </a>
       <nav class="menu-panel" id="menuPanel" aria-label="Halaman untuk orang tua" data-i18n-aria="parentsNavLabel" hidden>
         <a href="panduan.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10.5h6" /></svg><span data-i18n="guideTitle">Panduan Orang Tua</span></a>
@@ -58,65 +62,140 @@
       </nav>
     </div>
     <div class="hud-right">
-    <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
-      <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.1" />
-        <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4" />
-      </svg>
-      <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
-      </svg>
-    </button>
-    <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
-      <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
-      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
+      <button class="round-btn theme-pill" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+        <span class="theme-opt theme-opt-sun" aria-hidden="true">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none" />
+            <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+          </svg>
+        </span>
+        <span class="theme-opt theme-opt-moon" aria-hidden="true">
+          <svg class="ico ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+            <path d="M20.4 14.4A8.5 8.5 0 0 1 9.6 3.6a8.5 8.5 0 1 0 10.8 10.8Z" />
+          </svg>
+        </span>
+      </button>
+      <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
+        <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 
   <header class="hero">
-    <button class="mascot" id="btnMascot" type="button" aria-label="Sapa maskot Little Lab">
-        <svg viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <div class="hero-stage">
+      <!-- Benda langit & bintang dekoratif di sekitar maskot -->
+      <svg class="hero-orbit" viewBox="0 0 420 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="planet-grad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#c3b5ff" />
+            <stop offset="100%" stop-color="#6c5ce7" />
+          </radialGradient>
+          <linearGradient id="star-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe58f" />
+            <stop offset="100%" stop-color="#ffb830" />
+          </linearGradient>
+        </defs>
+        <!-- Planet bercincin kiri -->
+        <g transform="translate(58 76)">
+          <g class="float-slow">
+            <ellipse cx="0" cy="4" rx="34" ry="10" fill="none" stroke="#c8b6ff" stroke-width="4" opacity=".6" transform="rotate(-18)" />
+            <circle cx="0" cy="0" r="20" fill="url(#planet-grad)" />
+            <path d="M-32 10c14 7 42 5 64-5" fill="none" stroke="#e4dcff" stroke-width="4" stroke-linecap="round" opacity=".88" transform="rotate(-18)" />
+          </g>
+        </g>
+        <!-- Bintang tersenyum kanan -->
+        <g transform="translate(348 74)">
+          <g class="float-alt">
+            <path d="M0-24 7-8 24-6 11 6 15 23 0 14-15 23-11 6-24-6-7-8Z" fill="url(#star-grad)" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="-5.5" cy="-1" r="2" fill="#2a1c00" />
+            <circle cx="5.5" cy="-1" r="2" fill="#2a1c00" />
+            <path d="M-4 4q4 4 8 0" fill="none" stroke="#2a1c00" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </g>
+        <!-- Bintang kecil kiri bawah -->
+        <g transform="translate(76 168)">
+          <g class="float-alt">
+            <path d="M0-14 4-4 14-3 6 4 8 14 0 9-8 14-6 4-14-3-4-4Z" fill="#ffd966" />
+            <circle cx="-3" cy="0" r="1.3" fill="#2a1c00" />
+            <circle cx="3" cy="0" r="1.3" fill="#2a1c00" />
+          </g>
+        </g>
+        <!-- Kilau bintang -->
+        <g fill="#ffe28a">
+          <path d="M126 30l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2Z" />
+          <path d="M294 26l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8Z" opacity=".9" />
+          <path d="M362 152l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2Z" fill="#9bf3cb" />
+          <circle cx="110" cy="126" r="3" fill="#8ed1ff" opacity=".8" />
+          <circle cx="314" cy="122" r="3.5" fill="#ffd479" opacity=".85" />
+        </g>
+      </svg>
+
+      <button class="mascot" id="btnMascot" type="button" aria-label="Sapa maskot Little Lab">
+        <svg viewBox="0 0 220 210" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <defs>
+            <linearGradient id="mascot-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8f5ff" stop-opacity=".85" />
+              <stop offset="100%" stop-color="#b4dcff" stop-opacity=".32" />
+            </linearGradient>
             <linearGradient id="mascot-liquid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9bf3cb"/>
-              <stop offset="100%" stop-color="#2fbf86"/>
+              <stop offset="0%" stop-color="#b2ff59" />
+              <stop offset="55%" stop-color="#4ade80" />
+              <stop offset="100%" stop-color="#16a34a" />
             </linearGradient>
             <clipPath id="mascot-clip">
-              <path d="M84 26h32v34l34 86a16 16 0 0 1-15 22H65a16 16 0 0 1-15-22l34-86Z"/>
+              <path d="M90 38h40v38l40 86a18 18 0 0 1-16 26H66a18 18 0 0 1-16-26l40-86Z" />
             </clipPath>
           </defs>
-          <!-- bintang kecil -->
-          <g fill="#ffd479">
-            <path d="M34 44l2.6 6.8 7 2.7-7 2.7-2.6 6.8-2.6-6.8-7-2.7 7-2.7Z"/>
-            <circle cx="166" cy="58" r="4"/>
-            <circle cx="158" cy="120" r="3" opacity=".75"/>
-          </g>
-          <!-- badan labu -->
-          <path d="M84 26h32v34l34 86a16 16 0 0 1-15 22H65a16 16 0 0 1-15-22l34-86Z"
-                fill="rgba(255,255,255,.07)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <!-- cairan -->
+          <!-- Gelembung melayang di atas mulut labu -->
+          <circle class="bubble b1" cx="104" cy="16" r="5" fill="#86efac" opacity=".9" />
+          <circle class="bubble b2" cx="122" cy="10" r="3.5" fill="#fde047" opacity=".85" />
+          <!-- Tangan kiri & kanan menyapa -->
+          <path d="M68 122c-16-6-26-18-30-31" fill="none" stroke="#c8e6ff" stroke-width="8" stroke-linecap="round" />
+          <circle cx="36" cy="87" r="7.5" fill="#b2ff59" stroke="#ffffff" stroke-width="2" />
+          <path d="M152 122c16-6 26-18 30-31" fill="none" stroke="#c8e6ff" stroke-width="8" stroke-linecap="round" />
+          <circle cx="184" cy="87" r="7.5" fill="#b2ff59" stroke="#ffffff" stroke-width="2" />
+          <!-- Badan labu kaca -->
+          <path d="M90 38h40v38l40 86a18 18 0 0 1-16 26H66a18 18 0 0 1-16-26l40-86Z"
+                fill="url(#mascot-glass)" stroke="#e6f4ff" stroke-width="5.5" stroke-linejoin="round" />
+          <!-- Cairan hijau cerah -->
           <g clip-path="url(#mascot-clip)">
-            <path d="M40 118q20-12 40 0t40 0 40 0v62H40Z" fill="url(#mascot-liquid)"/>
-            <circle class="bubble b1" cx="82" cy="146" r="6" fill="#d9ffe9" opacity=".85"/>
-            <circle class="bubble b2" cx="112" cy="158" r="4.4" fill="#d9ffe9" opacity=".8"/>
-            <circle class="bubble b3" cx="98" cy="136" r="3.4" fill="#d9ffe9" opacity=".75"/>
+            <path d="M36 98q22-12 44 0t44 0 44 0 44 0v98H36Z" fill="url(#mascot-liquid)" />
+            <path d="M36 98q22-12 44 0t44 0 44 0 44 0" fill="none" stroke="#dcfce7" stroke-width="3.5" opacity=".7" />
+            <circle class="bubble b1" cx="76" cy="160" r="7" fill="#ecfccb" opacity=".8" />
+            <circle class="bubble b2" cx="144" cy="154" r="5" fill="#ecfccb" opacity=".75" />
+            <circle class="bubble b3" cx="110" cy="172" r="4" fill="#ecfccb" opacity=".7" />
           </g>
-          <!-- mulut labu -->
-          <rect x="78" y="16" width="44" height="14" rx="7" fill="currentColor" opacity=".65"/>
-          <!-- wajah -->
-          <circle class="eye" cx="88" cy="92" r="5.4" fill="currentColor"/>
-          <circle class="eye" cx="112" cy="92" r="5.4" fill="currentColor"/>
-          <circle cx="90" cy="90" r="1.8" fill="#fff"/>
-          <circle cx="114" cy="90" r="1.8" fill="#fff"/>
-          <path d="M88 104q12 10 24 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="72" cy="102" r="7" fill="#ffb3a0" opacity=".85"/>
-          <circle cx="128" cy="102" r="7" fill="#ffb3a0" opacity=".85"/>
+          <!-- Kilau kaca -->
+          <path d="M97 46v28l-28 60" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".55" />
+          <!-- Leher/mulut labu -->
+          <rect x="82" y="26" width="56" height="14" rx="7" fill="#e0f2fe" stroke="#bae6fd" stroke-width="2.5" />
+          <!-- Wajah kawaii -->
+          <ellipse cx="81" cy="136" rx="8" ry="5" fill="#fb7185" opacity=".72" />
+          <ellipse cx="139" cy="136" rx="8" ry="5" fill="#fb7185" opacity=".72" />
+          <circle class="eye" cx="94" cy="122" r="7.5" fill="#17203c" />
+          <circle class="eye" cx="126" cy="122" r="7.5" fill="#17203c" />
+          <circle cx="96.5" cy="119.5" r="2.6" fill="#ffffff" />
+          <circle cx="128.5" cy="119.5" r="2.6" fill="#ffffff" />
+          <circle cx="91.5" cy="124.5" r="1.3" fill="#ffffff" />
+          <circle cx="123.5" cy="124.5" r="1.3" fill="#ffffff" />
+          <path d="M101 135q9 11 18 0Z" fill="#be123c" stroke="#17203c" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M105 140q5 4 10 0" fill="#fda4af" />
         </svg>
-      <span class="mascot-burst" id="mascotBurst" aria-hidden="true"></span>
-    </button>
+        <span class="mascot-burst" id="mascotBurst" aria-hidden="true"></span>
+      </button>
+    </div>
+
     <div class="hero-copy">
-      <h1>Little Lab</h1>
+      <div class="title-wrap">
+        <svg class="title-spark sp-l" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z" fill="#ffe28a" />
+        </svg>
+        <h1>Little Lab</h1>
+        <svg class="title-spark sp-r" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z" fill="#ffe28a" />
+        </svg>
+      </div>
       <p class="tagline" data-i18n="tagline">Laboratorium kecil untuk rasa ingin tahu yang besar.</p>
       <a class="tonight-chip" href="bulan/index.html">
         <svg id="tonightMoon" viewBox="0 0 60 60" width="26" height="26" aria-hidden="true">
@@ -125,317 +204,857 @@
           <circle cx="30" cy="30" r="24" fill="none" stroke="#ffd479" stroke-width="2" opacity="0.55" />
         </svg>
         <span id="tonightText">Bulan malam ini</span>
-        <span aria-hidden="true">→</span>
+        <span class="chip-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </header>
 
   <main class="wrap">
-<section class="grid" id="apps" aria-label="Daftar aplikasi" data-i18n-aria="appsLabel">
-      <a class="app solar wide" href="solar/index.html">
-        <div class="thumb photo">
-          <img src="solar/img/sun.webp" alt="Matahari" data-i18n-alt="solarAlt" />
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="solarTitle">Tata Surya</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="solarMeta">Foto asli · suara ID/EN</span>
-        </div>
-      </a>
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori aplikasi" data-i18n-aria="filterLabel">
+      <button class="filter-pill on" type="button" data-filter="all" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" />
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+        </svg>
+        <span data-i18n="filterAll">Semua</span>
+      </button>
+      <button class="filter-pill" type="button" data-filter="science" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" />
+          <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-24 12 12)" />
+        </svg>
+        <span data-i18n="filterScience">Alam &amp; Sains</span>
+      </button>
+      <button class="filter-pill" type="button" data-filter="learn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 17 8.5 7 13 17M5.7 13.5h5.6" />
+          <path d="M16 9l2-2v10" />
+        </svg>
+        <span data-i18n="filterLearn">Huruf &amp; Angka</span>
+      </button>
+      <button class="filter-pill" type="button" data-filter="play" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9Z" />
+        </svg>
+        <span data-i18n="filterPlay">Kebiasaan &amp; Game</span>
+      </button>
+    </div>
 
-      <a class="app hewan" href="hewan/index.html">
-        <div class="thumb photo">
-          <img src="hewan/img/singa.jpg" alt="Singa" data-i18n-alt="hewanAlt" />
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="hewanTitle">Mengenal Hewan</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="hewanMeta">Foto asli · fakta singkat</span>
-        </div>
-      </a>
+    <section class="grid" id="apps" aria-label="Daftar aplikasi" data-i18n-aria="appsLabel">
 
-      <a class="app alfabet" href="alfabet/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <path d="M14 46 25 18l11 28M18.5 36h13" fill="none" stroke="#ffd479" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="46" cy="40" r="6" fill="none" stroke="#8ed1ff" stroke-width="3.6" />
-            <path d="M52 31v18" fill="none" stroke="#8ed1ff" stroke-width="3.6" stroke-linecap="round" />
+      <!-- 1. Tata Surya (kartu lebar cosmos) -->
+      <article class="app-card solar wide" data-cat="science">
+        <a class="app solar wide" href="solar/index.html">
+          <div class="card-art solar-art" aria-hidden="true">
+            <svg viewBox="0 0 420 170" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff3a8" />
+                  <stop offset="45%" stop-color="#ffb703" />
+                  <stop offset="100%" stop-color="#fb8500" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="sun-face" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffe66d" />
+                  <stop offset="100%" stop-color="#f77f00" />
+                </radialGradient>
+                <radialGradient id="earth-grad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </radialGradient>
+              </defs>
+              <!-- bintang kecil -->
+              <g fill="#fff8d6" opacity=".8">
+                <circle cx="36" cy="24" r="1.8" /><circle cx="176" cy="20" r="2" /><circle cx="295" cy="18" r="1.6" />
+                <circle cx="395" cy="36" r="2" /><circle cx="378" cy="136" r="1.8" /><circle cx="188" cy="144" r="1.5" />
+                <circle cx="26" cy="142" r="1.5" /><circle cx="322" cy="150" r="1.6" />
+              </g>
+              <!-- cincin orbit -->
+              <ellipse cx="120" cy="96" rx="115" ry="44" fill="none" stroke="#9cc0ff" stroke-width="1.3" stroke-dasharray="4 5" opacity=".38" />
+              <ellipse cx="145" cy="96" rx="168" ry="62" fill="none" stroke="#9cc0ff" stroke-width="1.3" stroke-dasharray="4 5" opacity=".3" />
+              <ellipse cx="165" cy="96" rx="228" ry="80" fill="none" stroke="#9cc0ff" stroke-width="1.3" stroke-dasharray="4 5" opacity=".25" />
+              <!-- Matahari tersenyum -->
+              <g transform="translate(86 86)">
+                <circle r="66" fill="url(#sun-glow)" opacity=".5" />
+                <g stroke="#ffb703" stroke-width="5.5" stroke-linecap="round" opacity=".9">
+                  <path d="M0-46v-8M0 46v8M-46 0h-8M46 0h8M-33-33l-6-6M33 33l6 6M33-33l6-6M-33 33l-6 6" />
+                </g>
+                <circle r="40" fill="url(#sun-face)" stroke="#fde047" stroke-width="2.5" />
+                <circle cx="-13" cy="-5" r="3.4" fill="#451a03" />
+                <circle cx="13" cy="-5" r="3.4" fill="#451a03" />
+                <circle cx="-11.8" cy="-6.2" r="1.2" fill="#fff" />
+                <circle cx="14.2" cy="-6.2" r="1.2" fill="#fff" />
+                <ellipse cx="-20" cy="4" rx="5" ry="3" fill="#fb7185" opacity=".65" />
+                <ellipse cx="20" cy="4" rx="5" ry="3" fill="#fb7185" opacity=".65" />
+                <path d="M-9 7q9 8 18 0" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <!-- Merkurius / Venus kecil -->
+              <circle cx="170" cy="116" r="8" fill="#cbd5e1" />
+              <!-- Bumi -->
+              <g transform="translate(226 56)">
+                <circle r="19" fill="url(#earth-grad)" />
+                <path d="M-9-6c5-2 10 2 8 7s-8 7-11 2c-2-3-1-8 3-9ZM6 2c4-1 8 3 6 8-2 3-7 3-8 0s0-7 2-8Z" fill="#4ade80" />
+                <ellipse cx="-6" cy="-8" rx="7" ry="2.6" fill="#fff" opacity=".6" />
+              </g>
+              <!-- Saturnus -->
+              <g transform="translate(278 106)">
+                <ellipse cx="0" cy="1" rx="33" ry="9" fill="none" stroke="#fcd34d" stroke-width="4.5" opacity=".75" transform="rotate(-14)" />
+                <circle r="17" fill="#f59e0b" />
+                <path d="M-15-4h30M-16 3h32" stroke="#fde68a" stroke-width="2.2" opacity=".65" />
+                <path d="M-31 7c15 7 44 5 62-4" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" transform="rotate(-14)" />
+              </g>
+              <!-- Mars -->
+              <g transform="translate(336 130)">
+                <circle r="12" fill="#ef4444" />
+                <circle cx="-4" cy="-3" r="3" fill="#fca5a5" opacity=".55" />
+              </g>
+              <!-- Neptunus / Uranus -->
+              <g transform="translate(362 66)">
+                <circle r="15" fill="#38bdf8" />
+                <ellipse cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#bae6fd" stroke-width="2.2" opacity=".65" transform="rotate(20)" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="solarTitle">Tata Surya</h2>
+            <span class="app-meta" data-i18n="solarMeta">Foto asli · suara ID/EN</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="solarTitle" aria-label="Dengarkan Tata Surya">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="alfabetTitle">Alfabet</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="alfabetMeta">26 huruf · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app hijaiyah" href="hijaiyah/index.html">
-        <div class="thumb arabic">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <path d="M25 16v32" fill="none" stroke="#7ee0b2" stroke-width="5" stroke-linecap="round" />
-            <path d="M38 27c4.5-4.8 10.5-4.8 14.5-.5" fill="none" stroke="#ffd479" stroke-width="3.6" stroke-linecap="round" />
-            <circle cx="52" cy="19" r="2.8" fill="#ffd479" />
+      <!-- 2. Mengenal Hewan -->
+      <article class="app-card hewan" data-cat="science">
+        <a class="app hewan" href="hewan/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Singa kecil tersenyum -->
+              <g transform="translate(52 60)">
+                <!-- ekor -->
+                <path d="M-24 22c-14 0-18-12-10-20" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+                <circle cx="-35" cy="1" r="4.5" fill="#b45309" />
+                <!-- badan -->
+                <ellipse cx="-2" cy="18" rx="22" ry="18" fill="#fbbf24" stroke="#92400e" stroke-width="2" />
+                <ellipse cx="-2" cy="21" rx="12" ry="11" fill="#fef3c7" />
+                <!-- surai -->
+                <circle cx="0" cy="-12" r="28" fill="#d97706" stroke="#92400e" stroke-width="2" />
+                <circle cx="-18" cy="-32" r="6" fill="#fbbf24" stroke="#92400e" stroke-width="2" />
+                <circle cx="18" cy="-32" r="6" fill="#fbbf24" stroke="#92400e" stroke-width="2" />
+                <!-- muka -->
+                <circle cx="0" cy="-11" r="19" fill="#fcd34d" stroke="#92400e" stroke-width="2" />
+                <circle cx="-7" cy="-14" r="2.6" fill="#1e293b" />
+                <circle cx="7" cy="-14" r="2.6" fill="#1e293b" />
+                <circle cx="-6" cy="-15" r="1" fill="#fff" />
+                <circle cx="8" cy="-15" r="1" fill="#fff" />
+                <ellipse cx="0" cy="-7" rx="4.2" ry="3" fill="#92400e" />
+                <path d="M-5-2q5 5 10 0" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" />
+                <circle cx="-12" cy="-7" r="3" fill="#fb7185" opacity=".6" />
+                <circle cx="12" cy="-7" r="3" fill="#fb7185" opacity=".6" />
+              </g>
+              <!-- Anak anjing lucu -->
+              <g transform="translate(114 68)">
+                <ellipse cx="0" cy="14" rx="16" ry="15" fill="#fff7ed" stroke="#7c2d12" stroke-width="2" />
+                <!-- telinga -->
+                <ellipse cx="-16" cy="-8" rx="6" ry="12" fill="#9a3412" transform="rotate(14 -16 -8)" />
+                <ellipse cx="16" cy="-8" rx="6" ry="12" fill="#9a3412" transform="rotate(-14 16 -8)" />
+                <!-- kepala -->
+                <circle cx="0" cy="-10" r="16" fill="#fed7aa" stroke="#7c2d12" stroke-width="2" />
+                <circle cx="-6" cy="-13" r="5" fill="#9a3412" opacity=".35" />
+                <circle cx="-6" cy="-13" r="2.3" fill="#1e293b" />
+                <circle cx="6" cy="-13" r="2.3" fill="#1e293b" />
+                <ellipse cx="0" cy="-7" rx="3.5" ry="2.4" fill="#451a03" />
+                <path d="M-4-3q4 4 8 0" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round" />
+                <ellipse cx="0" cy="0" rx="2.5" ry="3.2" fill="#fb7185" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="hewanTitle">Mengenal Hewan</h2>
+            <span class="app-meta" data-i18n="hewanMeta">Foto asli · fakta singkat</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="hewanTitle" aria-label="Dengarkan Mengenal Hewan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="hijaiyahTitle">Huruf Hijaiyah</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="hijaiyahMeta">28 huruf · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app angka" href="angka/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <path d="M11 25l6-4.5V49" fill="none" stroke="#ffd479" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M27 25c0-4 3-7 7-7s7 3 7 7c0 8-14 11-14 21h15" fill="none" stroke="#8ed1ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M49 20c3-3 9-3 11 1 1.5 3-.5 6-4 7 4 1 7 4 5 9-2 5-9 6-14 3" fill="none" stroke="#7ee0b2" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- 3. Alfabet -->
+      <article class="app-card alfabet" data-cat="learn">
+        <a class="app alfabet" href="alfabet/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Balok B -->
+              <g transform="translate(30 50)">
+                <rect width="46" height="44" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="2.5" />
+                <rect x="4" y="4" width="38" height="12" rx="6" fill="#fda4af" opacity=".5" />
+                <text x="23" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff" font-family="system-ui, sans-serif">B</text>
+              </g>
+              <!-- Balok C -->
+              <g transform="translate(84 50)">
+                <rect width="46" height="44" rx="10" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" />
+                <rect x="4" y="4" width="38" height="12" rx="6" fill="#fef9c3" opacity=".6" />
+                <text x="23" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#854d0e" font-family="system-ui, sans-serif">C</text>
+              </g>
+              <!-- Balok A di atas -->
+              <g transform="translate(57 12)">
+                <rect width="46" height="44" rx="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" />
+                <rect x="4" y="4" width="38" height="12" rx="6" fill="#bae6fd" opacity=".55" />
+                <text x="23" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff" font-family="system-ui, sans-serif">A</text>
+              </g>
+              <!-- kilau -->
+              <circle cx="24" cy="30" r="3" fill="#ffffff" opacity=".8" />
+              <circle cx="138" cy="34" r="3.5" fill="#fde047" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="alfabetTitle">Alfabet</h2>
+            <span class="app-meta" data-i18n="alfabetMeta">26 huruf · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="alfabetTitle" aria-label="Dengarkan Alfabet">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="angkaTitle">Angka &amp; Hitung</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="angkaMeta">Angka 1–10 · hitung bintang</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app bentuk" href="bentuk/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <circle cx="23" cy="25" r="12.5" fill="#ffd479" />
-            <rect x="11" y="38" width="23" height="23" rx="4.5" fill="#8ed1ff" />
-            <path d="M45 19 59.5 53H30.5Z" fill="#7ee0b2" />
+      <!-- 4. Huruf Hijaiyah -->
+      <article class="app-card hijaiyah" data-cat="learn">
+        <a class="app hijaiyah" href="hijaiyah/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Kartu kiri -->
+              <g transform="rotate(-10 42 60)">
+                <rect x="20" y="24" width="46" height="62" rx="10" fill="#ffffff" stroke="#f472b6" stroke-width="2.8" />
+                <text x="43" y="64" text-anchor="middle" font-size="30" font-weight="700" fill="#db2777" font-family="system-ui, sans-serif">خ</text>
+              </g>
+              <!-- Kartu kanan -->
+              <g transform="rotate(10 118 60)">
+                <rect x="94" y="24" width="46" height="62" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="2.8" />
+                <text x="117" y="64" text-anchor="middle" font-size="30" font-weight="700" fill="#2563eb" font-family="system-ui, sans-serif">ن</text>
+              </g>
+              <!-- Kartu tengah -->
+              <g>
+                <rect x="56" y="16" width="48" height="66" rx="11" fill="#ffffff" stroke="#34d399" stroke-width="3" />
+                <text x="80" y="58" text-anchor="middle" font-size="32" font-weight="700" fill="#059669" font-family="system-ui, sans-serif">ب</text>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="hijaiyahTitle">Huruf Hijaiyah</h2>
+            <span class="app-meta" data-i18n="hijaiyahMeta">28 huruf · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="hijaiyahTitle" aria-label="Dengarkan Huruf Hijaiyah">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="bentukTitle">Bentuk di Sekitar Kita</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="bentukMeta">8 bentuk · contoh sehari-hari</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app habitat" href="habitat/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
-            <path d="M32 8 14 34h11l-9 14h32l-9-14h11Z" fill="#2fbf71" />
-            <rect x="29" y="48" width="6" height="8" rx="2" fill="#a9744f" />
-            <path d="M6 58q7-5 14 0t14 0 14 0 10-3" stroke="#8ed1ff" stroke-width="3.6" stroke-linecap="round" />
+      <!-- 5. Angka & Hitung -->
+      <article class="app-card angka" data-cat="learn">
+        <a class="app angka" href="angka/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- bintang kecil -->
+              <path d="M26 30l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1Z" fill="#fde047" />
+              <path d="M134 26l2.5 5 5 .8-3.5 3.5.8 5-4.8-2.6-4.8 2.6.8-5-3.5-3.5 5-.8Z" fill="#fde047" />
+              <path d="M84 94l2 4 4.5.7-3.2 3 .8 4.4-4-2.2-4 2.2.8-4.4-3.2-3 4.5-.7Z" fill="#fde047" />
+              <!-- Angka 1 2 3 berwarna -->
+              <text x="42" y="78" text-anchor="middle" font-size="56" font-weight="900" fill="#f43f5e" stroke="#ffffff" stroke-width="3" font-family="system-ui, sans-serif" transform="rotate(-7 42 58)">1</text>
+              <text x="82" y="74" text-anchor="middle" font-size="58" font-weight="900" fill="#f59e0b" stroke="#ffffff" stroke-width="3" font-family="system-ui, sans-serif">2</text>
+              <text x="122" y="78" text-anchor="middle" font-size="56" font-weight="900" fill="#3b82f6" stroke="#ffffff" stroke-width="3" font-family="system-ui, sans-serif" transform="rotate(7 122 58)">3</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="angkaTitle">Angka &amp; Hitung</h2>
+            <span class="app-meta" data-i18n="angkaMeta">Angka 1–10 · hitung bintang</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="angkaTitle" aria-label="Dengarkan Angka & Hitung">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="habitatTitle">Hewan &amp; Rumahnya</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="habitatMeta">Hutan · laut · kutub</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app moon" href="bulan/index.html">
-        <div class="thumb moon">
-          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-            <defs>
-              <mask id="ll-moon-cut">
-                <rect width="64" height="64" fill="#fff" />
-                <circle cx="43" cy="23" r="17" fill="#000" />
-              </mask>
-            </defs>
-            <circle cx="32" cy="32" r="21" fill="#ffd479" mask="url(#ll-moon-cut)" />
-            <circle cx="19" cy="17" r="1.6" fill="#ffd479" opacity=".85" />
-            <circle cx="48" cy="47" r="1.2" fill="#ffd479" opacity=".7" />
+      <!-- 6. Bentuk di Sekitar Kita -->
+      <article class="app-card bentuk" data-cat="learn">
+        <a class="app bentuk" href="bentuk/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Kotak kuning -->
+              <g transform="translate(60 14)">
+                <rect width="40" height="40" rx="9" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" />
+                <circle cx="14" cy="18" r="2.2" fill="#1e293b" />
+                <circle cx="26" cy="18" r="2.2" fill="#1e293b" />
+                <path d="M16 25q4 4 8 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- Lingkaran biru -->
+              <g transform="translate(46 72)">
+                <circle r="23" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" />
+                <circle cx="-7" cy="-3" r="2.3" fill="#1e293b" />
+                <circle cx="7" cy="-3" r="2.3" fill="#1e293b" />
+                <path d="M-5 5q5 5 10 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- Segitiga hijau -->
+              <g transform="translate(114 70)">
+                <path d="M0-24 25 22H-25Z" fill="#4ade80" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="-6" cy="3" r="2.2" fill="#1e293b" />
+                <circle cx="6" cy="3" r="2.2" fill="#1e293b" />
+                <path d="M-4 10q4 4 8 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="bentukTitle">Bentuk di Sekitar Kita</h2>
+            <span class="app-meta" data-i18n="bentukMeta">8 bentuk · contoh sehari-hari</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="bentukTitle" aria-label="Dengarkan Bentuk di Sekitar Kita">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="moonTitle">Fase Bulan</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="moonMeta">8 fase · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app warna" href="warna/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <circle cx="24" cy="26" r="13" fill="#e63946" opacity=".85" />
-            <circle cx="40" cy="26" r="13" fill="#ffd23f" opacity=".85" />
-            <circle cx="32" cy="40" r="13" fill="#3a86ff" opacity=".8" />
+      <!-- 7. Hewan & Rumahnya -->
+      <article class="app-card habitat" data-cat="science">
+        <a class="app habitat" href="habitat/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- laut di kanan -->
+              <path d="M72 54q20-8 44 0t32 0v48H72Z" fill="#38bdf8" />
+              <path d="M74 62q16-6 32 0t34 0" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" />
+              <!-- paus kecil -->
+              <g transform="translate(110 74)">
+                <ellipse rx="18" ry="11" fill="#1d4ed8" />
+                <path d="M14 2l10-6v12Z" fill="#1d4ed8" />
+                <circle cx="-8" cy="-2" r="2" fill="#fff" />
+                <path d="M-4-12c-2-7-8-8-8-8M-2-12c2-7 8-8 8-8" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- pulau & pohon dengan rumah pohon -->
+              <path d="M14 96c14-12 52-12 68 0v6H14Z" fill="#4ade80" />
+              <rect x="44" y="48" width="12" height="46" rx="4" fill="#9a5b32" />
+              <circle cx="50" cy="34" r="26" fill="#22c55e" />
+              <circle cx="32" cy="40" r="17" fill="#16a34a" />
+              <circle cx="68" cy="40" r="17" fill="#16a34a" />
+              <!-- rumah pohon -->
+              <rect x="37" y="42" width="26" height="20" rx="3" fill="#fde68a" stroke="#92400e" stroke-width="2" />
+              <path d="M33 43 50 29 67 43Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round" />
+              <rect x="46" y="49" width="8" height="9" rx="2" fill="#78350f" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="habitatTitle">Hewan &amp; Rumahnya</h2>
+            <span class="app-meta" data-i18n="habitatMeta">Hutan · laut · kutub</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="habitatTitle" aria-label="Dengarkan Hewan & Rumahnya">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="warnaTitle">Campur Warna</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="warnaMeta">Eksperimen warna · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app siang" href="siang-malam/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <circle cx="32" cy="32" r="19" fill="#8ed1ff" />
-            <path d="M32 13a19 19 0 0 1 0 38Z" fill="#232a4a" />
-            <circle cx="42" cy="24" r="1.8" fill="#ffd479" />
-            <circle cx="46" cy="36" r="1.4" fill="#ffd479" />
-            <circle cx="24" cy="28" r="5" fill="#2fbf71" opacity=".9" />
+      <!-- 8. Fase Bulan -->
+      <article class="app-card moon" data-cat="science">
+        <a class="app moon" href="bulan/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <defs>
+                <mask id="card-crescent">
+                  <rect width="160" height="112" fill="#fff" />
+                  <circle cx="94" cy="46" r="24" fill="#000" />
+                </mask>
+              </defs>
+              <!-- bintang malam -->
+              <g fill="#fde68a">
+                <circle cx="24" cy="24" r="2" /><circle cx="136" cy="26" r="2" />
+                <path d="M44 24l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8Z" />
+                <circle cx="118" cy="84" r="1.8" />
+              </g>
+              <!-- mini fase kiri & kanan -->
+              <circle cx="32" cy="60" r="12" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+              <path d="M32 48a12 12 0 0 1 0 24Z" fill="#fde047" />
+              <circle cx="130" cy="60" r="12" fill="#fde047" />
+              <!-- bulan sabit besar tersenyum -->
+              <circle cx="80" cy="54" r="29" fill="#fde047" mask="url(#card-crescent)" />
+              <circle cx="63" cy="52" r="2.2" fill="#451a03" />
+              <path d="M63 60q5 4 9 0" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="moonTitle">Fase Bulan</h2>
+            <span class="app-meta" data-i18n="moonMeta">8 fase · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="moonTitle" aria-label="Dengarkan Fase Bulan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="siangTitle">Siang &amp; Malam</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="siangMeta">Bumi berputar · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app tenggelam" href="tenggelam/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
-            <path d="M8 34q8-7 16 0t16 0 16 0" stroke="#8ed1ff" stroke-width="4" stroke-linecap="round" />
-            <path d="M8 47q8-7 16 0t16 0 16 0" stroke="#3a86ff" stroke-width="4" stroke-linecap="round" opacity=".75" />
-            <circle cx="32" cy="20" r="8" fill="#ffd23f" />
-            <circle cx="29.5" cy="18" r="1.4" fill="#1b2440" />
-            <circle cx="34.5" cy="18" r="1.4" fill="#1b2440" />
+      <!-- 9. Campur Warna -->
+      <article class="app-card warna" data-cat="science">
+        <a class="app warna" href="warna/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <defs>
+                <linearGradient id="rainbow-liq" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f43f5e" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="70%" stop-color="#22c55e" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <clipPath id="warna-clip">
+                  <path d="M68 24h24v20l26 44a10 10 0 0 1-8.5 15h-59A10 10 0 0 1 42 88l26-44Z" />
+                </clipPath>
+              </defs>
+              <!-- tetesan & bola warna melayang -->
+              <circle cx="34" cy="40" r="9" fill="#ef4444" />
+              <circle cx="128" cy="36" r="10" fill="#3b82f6" />
+              <circle cx="132" cy="70" r="7" fill="#a855f7" />
+              <circle cx="28" cy="74" r="7" fill="#eab308" />
+              <!-- labu kaca -->
+              <path d="M68 24h24v20l26 44a10 10 0 0 1-8.5 15h-59A10 10 0 0 1 42 88l26-44Z"
+                    fill="rgba(255,255,255,.65)" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+              <g clip-path="url(#warna-clip)">
+                <path d="M32 62q16-8 32 0t32 0 32 0v46H32Z" fill="url(#rainbow-liq)" />
+                <circle cx="66" cy="82" r="4" fill="#ffffff" opacity=".6" />
+                <circle cx="92" cy="76" r="3" fill="#ffffff" opacity=".6" />
+              </g>
+              <rect x="64" y="18" width="32" height="8" rx="4" fill="#ffffff" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="warnaTitle">Campur Warna</h2>
+            <span class="app-meta" data-i18n="warnaMeta">Eksperimen warna · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="warnaTitle" aria-label="Dengarkan Campur Warna">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="tenggelamTitle">Tenggelam atau Mengapung</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="tenggelamMeta">Tebak &amp; coba · 8 benda</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app cuaca" href="cuaca/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <circle cx="24" cy="24" r="11" fill="#ffd23f" />
-            <ellipse cx="40" cy="40" rx="17" ry="11" fill="#eaf1ff" />
-            <ellipse cx="28" cy="44" rx="13" ry="9" fill="#c9d6f2" />
+      <!-- 10. Siang & Malam -->
+      <article class="app-card siang" data-cat="science">
+        <a class="app siang" href="siang-malam/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <defs>
+                <clipPath id="siang-frame">
+                  <rect x="10" y="10" width="140" height="88" rx="18" />
+                </clipPath>
+                <mask id="night-moon">
+                  <rect width="160" height="112" fill="#fff" />
+                  <circle cx="122" cy="48" r="16" fill="#000" />
+                </mask>
+              </defs>
+              <g clip-path="url(#siang-frame)">
+                <!-- sisi siang -->
+                <polygon points="10,10 92,10 68,98 10,98" fill="#bae6fd" />
+                <!-- sisi malam -->
+                <polygon points="92,10 150,10 150,98 68,98" fill="#1e2959" />
+                <!-- bintang malam -->
+                <circle cx="100" cy="24" r="1.8" fill="#fde047" />
+                <circle cx="136" cy="28" r="1.6" fill="#fde047" />
+                <circle cx="130" cy="80" r="1.5" fill="#fde047" />
+                <!-- matahari tersenyum -->
+                <g transform="translate(46 54)">
+                  <g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">
+                    <path d="M0-27v-5M0 27v5M-27 0h-5M27 0h5M-19-19l-4-4M19 19l4 4M19-19l4-4M-19 19l-4 4" />
+                  </g>
+                  <circle r="20" fill="#fde047" stroke="#f59e0b" stroke-width="2" />
+                  <circle cx="-6" cy="-2" r="2" fill="#451a03" />
+                  <circle cx="6" cy="-2" r="2" fill="#451a03" />
+                  <path d="M-5 5q5 4 10 0" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <!-- bulan tidur -->
+                <circle cx="114" cy="54" r="19" fill="#fef08a" mask="url(#night-moon)" />
+                <path d="M104 54q3 2 6 0" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="siangTitle">Siang &amp; Malam</h2>
+            <span class="app-meta" data-i18n="siangMeta">Bumi berputar · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="siangTitle" aria-label="Dengarkan Siang & Malam">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="cuacaTitle">Cuaca Hari Ini</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="cuacaMeta">5 cuaca · suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app hujan" href="hujan/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
-            <path d="M18 38a11 11 0 0 1 2-21.8A13 13 0 0 1 45 21a9.5 9.5 0 0 1-1 17Z" fill="#c7d7f5" />
-            <circle cx="28" cy="30" r="2.2" fill="#26324d" />
-            <circle cx="38" cy="30" r="2.2" fill="#26324d" />
-            <path d="M29 35q4 3 8 0" stroke="#26324d" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M22 44l-2.4 6M33 44l-2.4 6M44 44l-2.4 6" stroke="#8ed1ff" stroke-width="3.6" stroke-linecap="round" />
+      <!-- 11. Tenggelam atau Mengapung -->
+      <article class="app-card tenggelam" data-cat="science">
+        <a class="app tenggelam" href="tenggelam/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- air -->
+              <path d="M12 56q18-7 36 0t36 0 36 0 28 0v46H12Z" fill="#60a5fa" opacity=".55" />
+              <path d="M12 56q18-7 36 0t36 0 36 0 28 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+              <!-- bebek karet mengapung -->
+              <g transform="translate(50 42)">
+                <ellipse cx="0" cy="8" rx="20" ry="13" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+                <circle cx="8" cy="-8" r="12" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+                <path d="M18-8l9 2-9 4Z" fill="#f97316" />
+                <circle cx="11" cy="-10" r="2" fill="#1e293b" />
+                <path d="M-9 8c6-4 13-1 13 4s-8 5-13 0Z" fill="#facc15" />
+              </g>
+              <!-- batu tenggelam -->
+              <g transform="translate(114 78)">
+                <path d="M-18 6c-3-11 8-18 19-16 11 1 19 8 17 17-1 8-11 10-20 10-10 0-14-4-16-11Z" fill="#64748b" stroke="#334155" stroke-width="2" />
+                <circle cx="-10" cy="-20" r="3" fill="#e0f2fe" opacity=".85" />
+                <circle cx="4" cy="-26" r="2.2" fill="#e0f2fe" opacity=".85" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="tenggelamTitle">Tenggelam atau Mengapung</h2>
+            <span class="app-meta" data-i18n="tenggelamMeta">Tebak &amp; coba · 8 benda</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="tenggelamTitle" aria-label="Dengarkan Tenggelam atau Mengapung">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="hujanTitle">Hujan dari Mana?</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="hujanMeta">Siklus air · 5 tahap</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app tanam" href="tanam/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
-            <path d="M32 44V28" stroke="#2fbf71" stroke-width="4" stroke-linecap="round" />
-            <path d="M32 32c-8 1-13-4-13-12 8-1 13 4 13 12Z" fill="#2fbf71" />
-            <path d="M32 28c8 1 13-4 13-12-8-1-13 4-13 12Z" fill="#7ee0b2" />
-            <path d="M18 44h28l-3.5 13h-21Z" fill="#e07a4a" />
+      <!-- 12. Cuaca Hari Ini -->
+      <article class="app-card cuaca" data-cat="science">
+        <a class="app cuaca" href="cuaca/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- pelangi -->
+              <path d="M64 62a34 34 0 0 1 68 0" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+              <path d="M70 62a28 28 0 0 1 56 0" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+              <path d="M76 62a22 22 0 0 1 44 0" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round" />
+              <path d="M82 62a16 16 0 0 1 32 0" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+              <!-- matahari -->
+              <g transform="translate(46 42)">
+                <g stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round">
+                  <path d="M0-24v-4M-24 0h-4M-17-17l-3-3M17-17l3-3" />
+                </g>
+                <circle r="18" fill="#fde047" stroke="#f59e0b" stroke-width="2" />
+                <circle cx="-5" cy="-2" r="2" fill="#451a03" />
+                <circle cx="5" cy="-2" r="2" fill="#451a03" />
+                <path d="M-4 4q4 4 8 0" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+              <!-- awan tersenyum -->
+              <path d="M44 78a14 14 0 0 1 4-27 18 18 0 0 1 34-2 14 14 0 0 1 20 11 12 12 0 0 1-3 22H46a10 10 0 0 1-2-4Z" fill="#ffffff" stroke="#93c5fd" stroke-width="2.5" />
+              <circle cx="68" cy="64" r="2.2" fill="#1e293b" />
+              <circle cx="84" cy="64" r="2.2" fill="#1e293b" />
+              <path d="M72 70q4 4 8 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              <!-- tetes hujan -->
+              <g stroke="#38bdf8" stroke-width="3" stroke-linecap="round">
+                <path d="M56 89l-2 6M74 91l-2 6M92 89l-2 6" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="cuacaTitle">Cuaca Hari Ini</h2>
+            <span class="app-meta" data-i18n="cuacaMeta">5 cuaca · suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="cuacaTitle" aria-label="Dengarkan Cuaca Hari Ini">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="tanamTitle">Tanam &amp; Tumbuh</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="tanamMeta">Siram sampai mekar</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app sikat" href="sikat-gigi/index.html">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-            <path d="M20 14h24a6 6 0 0 1 6 6c0 12-4 16-6 30a5 5 0 0 1-10 0c-1-6-3-6-4 0a5 5 0 0 1-10 0c-2-14-6-18-6-30a6 6 0 0 1 6-6Z" fill="#ffffff" />
-            <circle cx="27" cy="27" r="2" fill="#1b2440" />
-            <circle cx="37" cy="27" r="2" fill="#1b2440" />
-            <path d="M27 34q5 4 10 0" fill="none" stroke="#1b2440" stroke-width="2.6" stroke-linecap="round" />
+      <!-- 13. Hujan dari Mana? -->
+      <article class="app-card hujan" data-cat="science">
+        <a class="app hujan" href="hujan/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- awan hujan ceria -->
+              <path d="M40 62a16 16 0 0 1 4-31 21 21 0 0 1 40-3 16 16 0 0 1 26 12 14 14 0 0 1-3 26H44a12 12 0 0 1-4-4Z" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2.8" />
+              <circle cx="68" cy="46" r="2.6" fill="#1e293b" />
+              <circle cx="90" cy="46" r="2.6" fill="#1e293b" />
+              <circle cx="62" cy="51" r="3" fill="#fda4af" opacity=".8" />
+              <circle cx="96" cy="51" r="3" fill="#fda4af" opacity=".8" />
+              <path d="M74 52q5 5 10 0" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+              <!-- tetesan air -->
+              <g fill="#38bdf8" stroke="#0284c7" stroke-width="1.5">
+                <path d="M52 74c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11Z" />
+                <path d="M80 78c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11Z" />
+                <path d="M108 74c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11Z" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="hujanTitle">Hujan dari Mana?</h2>
+            <span class="app-meta" data-i18n="hujanMeta">Siklus air · 5 tahap</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="hujanTitle" aria-label="Dengarkan Hujan dari Mana?">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="sikatTitle">Timer Sikat Gigi</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="sikatMeta">2 menit · panduan suara</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app little" href="https://www.meiword.id/little" target="_blank" rel="noopener">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#ffd479" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="10" y="18" width="30" height="36" rx="6" transform="rotate(-7 25 36)" />
-            <rect x="24" y="10" width="30" height="36" rx="6" transform="rotate(6 39 28)" fill="rgba(255,212,121,.14)" />
-            <path d="m39 20 2.4 4.9 5.4.7-3.9 3.8.9 5.3-4.8-2.5-4.7 2.5.9-5.3-3.9-3.8 5.3-.7Z" fill="#ffd479" stroke="none" />
+      <!-- 14. Tanam & Tumbuh -->
+      <article class="app-card tanam" data-cat="science">
+        <a class="app tanam" href="tanam/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- pot terakota -->
+              <path d="M36 66h46l-7 34H43Z" fill="#ea580c" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" />
+              <rect x="32" y="58" width="54" height="10" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="2.4" />
+              <!-- tunas hijau -->
+              <path d="M59 58V28" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M59 38c-16 0-24-10-22-22 14-2 22 8 22 22Z" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+              <path d="M59 32c16 0 24-10 22-22-14-2-22 8-22 22Z" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+              <!-- gembor biru -->
+              <g transform="translate(114 34) rotate(-18)">
+                <rect x="-14" y="-8" width="28" height="24" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2" />
+                <path d="M-14 4l-16-8v-5l16 7" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" stroke-linejoin="round" />
+                <path d="M14-4c8 0 10 14 0 16" fill="none" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+              <!-- tetes air -->
+              <circle cx="84" cy="40" r="2.6" fill="#0284c7" />
+              <circle cx="78" cy="48" r="2.2" fill="#0284c7" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="tanamTitle">Tanam &amp; Tumbuh</h2>
+            <span class="app-meta" data-i18n="tanamMeta">Siram sampai mekar</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="tanamTitle" aria-label="Dengarkan Tanam & Tumbuh">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="littleTitle">Meiword Little</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="littleMeta">Flashcard Inggris · usia 3–6</span>
-        </div>
-      </a>
+        </button>
+      </article>
 
-      <a class="app spell" href="https://www.meiword.id/spell" target="_blank" rel="noopener">
-        <div class="thumb alpha">
-          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#8ed1ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="8" y="34" width="20" height="20" rx="5" />
-            <rect x="36" y="34" width="20" height="20" rx="5" />
-            <rect x="22" y="10" width="20" height="20" rx="5" fill="rgba(142,209,255,.14)" />
-            <path d="M32 16v8M28 20h8M18 40v8M46 40v8" />
+      <!-- 15. Timer Sikat Gigi -->
+      <article class="app-card sikat" data-cat="play">
+        <a class="app sikat" href="sikat-gigi/index.html">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Sikat gigi -->
+              <g transform="translate(38 54) rotate(-18)">
+                <rect x="-5" y="-26" width="10" height="68" rx="5" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+                <rect x="-3" y="-34" width="16" height="14" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <path d="M3-34v14M8-34v14" stroke="#93c5fd" stroke-width="1.5" />
+              </g>
+              <!-- Gigi putih ceria -->
+              <path d="M62 24h36a12 12 0 0 1 12 12c0 18-6 24-9 48a8 8 0 0 1-16 0c-2-10-8-10-10 0a8 8 0 0 1-16 0c-3-24-9-30-9-48a12 12 0 0 1 12-12Z"
+                    fill="#ffffff" stroke="#38bdf8" stroke-width="3" />
+              <circle cx="71" cy="50" r="3" fill="#1e293b" />
+              <circle cx="89" cy="50" r="3" fill="#1e293b" />
+              <ellipse cx="64" cy="56" rx="4" ry="2.5" fill="#fda4af" />
+              <ellipse cx="96" cy="56" rx="4" ry="2.5" fill="#fda4af" />
+              <path d="M73 59q7 7 14 0" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+              <!-- kilau bersih & busa -->
+              <circle cx="122" cy="40" r="5" fill="#ffffff" opacity=".9" />
+              <circle cx="130" cy="50" r="3.5" fill="#ffffff" opacity=".8" />
+              <path d="M120 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fde047" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="sikatTitle">Timer Sikat Gigi</h2>
+            <span class="app-meta" data-i18n="sikatMeta">2 menit · panduan suara</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="sikatTitle" aria-label="Dengarkan Timer Sikat Gigi">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
           </svg>
-        </div>
-        <div class="txt">
-          <h2><span data-i18n="spellTitle">Meiword Spell</span></h2>
-        </div>
-        <div class="app-foot">
-          <span class="app-meta" data-i18n="spellMeta">Game susun kata Inggris</span>
-        </div>
-      </a>
+        </button>
+      </article>
+
+      <!-- 16. Meiword Little -->
+      <article class="app-card little" data-cat="play">
+        <a class="app little" href="https://www.meiword.id/little" target="_blank" rel="noopener">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Kartu kiri (singa) -->
+              <g transform="rotate(-12 42 58)">
+                <rect x="20" y="24" width="44" height="60" rx="9" fill="#ffffff" stroke="#fbbf24" stroke-width="2.8" />
+                <circle cx="42" cy="48" r="13" fill="#d97706" />
+                <circle cx="42" cy="48" r="9" fill="#fcd34d" />
+                <circle cx="39" cy="47" r="1.5" fill="#1e293b" />
+                <circle cx="45" cy="47" r="1.5" fill="#1e293b" />
+                <rect x="30" y="68" width="24" height="5" rx="2.5" fill="#fcd34d" />
+              </g>
+              <!-- Kartu kanan (gajah) -->
+              <g transform="rotate(12 118 58)">
+                <rect x="96" y="24" width="44" height="60" rx="9" fill="#ffffff" stroke="#34d399" stroke-width="2.8" />
+                <ellipse cx="107" cy="48" rx="6" ry="9" fill="#94a3b8" />
+                <ellipse cx="129" cy="48" rx="6" ry="9" fill="#94a3b8" />
+                <circle cx="118" cy="48" r="9" fill="#cbd5e1" />
+                <rect x="106" y="68" width="24" height="5" rx="2.5" fill="#6ee7b7" />
+              </g>
+              <!-- Kartu tengah (koala) -->
+              <g>
+                <rect x="56" y="16" width="48" height="66" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="3" />
+                <circle cx="67" cy="39" r="7" fill="#94a3b8" />
+                <circle cx="93" cy="39" r="7" fill="#94a3b8" />
+                <circle cx="80" cy="44" r="11" fill="#cbd5e1" />
+                <ellipse cx="80" cy="46" rx="3" ry="4" fill="#334155" />
+                <circle cx="75" cy="42" r="1.6" fill="#1e293b" />
+                <circle cx="85" cy="42" r="1.6" fill="#1e293b" />
+                <rect x="66" y="64" width="28" height="6" rx="3" fill="#7dd3fc" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="littleTitle">Meiword Little</h2>
+            <span class="app-meta" data-i18n="littleMeta">Flashcard Inggris · usia 3–6</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="littleTitle" aria-label="Dengarkan Meiword Little">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- 17. Meiword Spell -->
+      <article class="app-card spell" data-cat="play">
+        <a class="app spell" href="https://www.meiword.id/spell" target="_blank" rel="noopener">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <!-- Kucing oranye mengintip di belakang balok -->
+              <g transform="translate(80 34)">
+                <path d="M-20-6l-4-16 14 8Z" fill="#fb923c" stroke="#9a3412" stroke-width="2" stroke-linejoin="round" />
+                <path d="M20-6l4-16-14 8Z" fill="#fb923c" stroke="#9a3412" stroke-width="2" stroke-linejoin="round" />
+                <ellipse cx="0" cy="4" rx="22" ry="17" fill="#fdba74" stroke="#9a3412" stroke-width="2" />
+                <circle cx="-8" cy="1" r="2.4" fill="#1e293b" />
+                <circle cx="8" cy="1" r="2.4" fill="#1e293b" />
+                <path d="M-3 7l3 3 3-3Z" fill="#fb7185" />
+                <path d="M-26 3h10M-26 8h10M26 3H16M26 8H16" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <!-- Balok C A T -->
+              <g transform="translate(26 52)">
+                <rect width="34" height="36" rx="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2" />
+                <text x="17" y="26" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff" font-family="system-ui, sans-serif">C</text>
+              </g>
+              <g transform="translate(63 52)">
+                <rect width="34" height="36" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2.2" />
+                <text x="17" y="26" text-anchor="middle" font-size="22" font-weight="900" fill="#854d0e" font-family="system-ui, sans-serif">A</text>
+              </g>
+              <g transform="translate(100 52)">
+                <rect width="34" height="36" rx="8" fill="#f472b6" stroke="#be185d" stroke-width="2.2" />
+                <text x="17" y="26" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff" font-family="system-ui, sans-serif">T</text>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="spellTitle">Meiword Spell</h2>
+            <span class="app-meta" data-i18n="spellMeta">Game susun kata Inggris</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="spellTitle" aria-label="Dengarkan Meiword Spell">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+      </article>
+
     </section>
 
+    <!-- Kartu Pertanyaan Kecil -->
     <section class="wonder" aria-labelledby="wonderTitle">
-      <span class="wonder-badge" aria-hidden="true">?</span>
-      <div class="wonder-copy">
+      <svg class="wonder-sky" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M180 180a120 120 0 0 1 240 0" fill="none" stroke="#fda4af" stroke-width="10" opacity=".32" />
+        <path d="M194 180a106 106 0 0 1 212 0" fill="none" stroke="#fde047" stroke-width="10" opacity=".32" />
+        <path d="M208 180a92 92 0 0 1 184 0" fill="none" stroke="#7dd3fc" stroke-width="10" opacity=".32" />
+        <path d="M0 155c25-24 65-20 84-2 18-16 52-10 66 8 24-12 52-4 64 19H0ZM410 180c12-22 44-28 66-14 16-20 52-18 68 2 22-14 48-6 56 12Z" fill="#ffffff" opacity=".82" />
+      </svg>
+
+      <div class="wonder-head">
         <p class="wonder-kicker" id="wonderTitle" data-i18n="wonderKicker">Pertanyaan kecil hari ini</p>
-        <p class="wonder-q" id="wonderQ" aria-live="polite">Kenapa langit berwarna biru?</p>
-      </div>
-      <button class="wonder-btn" id="btnWonder" type="button" aria-label="Ganti pertanyaan">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 11a8 8 0 1 0-2.3 5.7" />
-          <path d="M20 4v7h-7" />
+        <svg class="wonder-bang" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#ef4444" />
+          <path d="M12 7v6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="12" cy="16.8" r="1.4" fill="#ffffff" />
         </svg>
-        <span data-i18n="wonderNext">Tanya lagi</span>
-      </button>
+      </div>
+
+      <p class="wonder-q" id="wonderQ" aria-live="polite">Kenapa langit berwarna biru?</p>
+
+      <div class="wonder-actions">
+        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="22" rx="11" fill="#fde047" />
+          <path d="M10 22l-4 7 9-5Z" fill="#fde047" />
+          <circle cx="13" cy="13" r="2" fill="#92400e" />
+          <circle cx="21" cy="13" r="2" fill="#92400e" />
+          <circle cx="29" cy="13" r="2" fill="#92400e" />
+        </svg>
+
+        <button class="wonder-btn" id="btnWonder" type="button" aria-label="Ganti pertanyaan">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+            <path d="M20 4v7h-7" />
+          </svg>
+          <span data-i18n="wonderNext">Tanya lagi</span>
+        </button>
+
+        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="22" rx="11" fill="#7dd3fc" />
+          <path d="M32 22l4 7-9-5Z" fill="#7dd3fc" />
+          <circle cx="13" cy="13" r="2" fill="#075985" />
+          <circle cx="21" cy="13" r="2" fill="#075985" />
+          <circle cx="29" cy="13" r="2" fill="#075985" />
+        </svg>
+      </div>
     </section>
 
   </main>
 
   <footer class="credit">
-    <nav class="footer-links" aria-label="Untuk orang tua">
-      <a href="panduan.html"><span data-i18n="guideTitle">Panduan Orang Tua</span></a>
-      <a href="ketentuan.html"><span data-i18n="termsTitle">Ketentuan</span></a>
-      <a href="privasi.html"><span data-i18n="privacyTitle">Privasi</span></a>
-      <a href="donasi.html"><span data-i18n="donateTitle">Donasi</span></a>
-    </nav>
+    <div class="parents-box">
+      <p class="parents-box-title">
+        <span data-i18n="parentsZoneTitle">Zona Orang Tua</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity=".22" />
+          <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+        </svg>
+      </p>
+      <nav class="footer-links" aria-label="Untuk orang tua" data-i18n-aria="parentsNavLabel">
+        <a href="panduan.html"><span data-i18n="guideTitle">Panduan Orang Tua</span></a>
+        <a href="ketentuan.html"><span data-i18n="termsTitle">Ketentuan</span></a>
+        <a href="privasi.html"><span data-i18n="privacyTitle">Privasi</span></a>
+        <a href="donasi.html"><span data-i18n="donateTitle">Donasi</span></a>
+      </nav>
+    </div>
     <p class="made"><span data-i18n="madeLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></p>
     <p class="hintline" data-i18n="hintline">Untuk balita yang suka bertanya “kenapa?”</p>
     <p class="copyright">© 2026 Little Lab</p>

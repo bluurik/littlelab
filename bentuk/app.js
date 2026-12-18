@@ -231,7 +231,7 @@
   var root = document.documentElement;
   function $(id) { return document.getElementById(id); }
 
-  var lang = root.dataset.lang === 'en' ? 'en' : 'id';
+  var lang = root.dataset.lang === 'id' ? 'id' : 'en';
   var idx = 0;
   var shapeBtns = [];
   var popTimer = null;

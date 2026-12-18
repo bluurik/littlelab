@@ -149,7 +149,7 @@
   };
 
   /* ---------- state ---------- */
-  var lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var lang = document.documentElement.lang === 'id' ? 'id' : 'en';
   var index = 0;
   var phase = 'ready'; /* ready | dropped */
   var lastGuess = null;

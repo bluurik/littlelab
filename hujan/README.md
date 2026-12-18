@@ -25,7 +25,7 @@ App statis untuk anak 2–4 tahun: mengikuti siklus air sederhana dalam
 - Semua teks dwibahasa via dictionary di `app.js`.
 - `prefers-reduced-motion` dihormati: tidak ada animasi berjalan,
   elemen akhir tiap tahap langsung tampil diam.
-- OG/canonical `https://bluurik.github.io/littlelab/hujan/`,
+- OG/canonical `https://littlelab.my.id/hujan/`,
   og:image `../solar/img/sun.jpg`, favicon `icon.svg`,
   `apple-touch-icon.png` dirujuk (digenerate saat instalasi).
 

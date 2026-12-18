@@ -5,12 +5,12 @@
   'use strict';
 
   var COLORS = {
-    merah:  { hex: '#e63946', deep: '#c1121f', id: 'Merah',  en: 'Red',    pronId: 'meh-rah',  pronEn: 'red' },
-    kuning: { hex: '#ffd23f', deep: '#f0b90b', id: 'Kuning', en: 'Yellow', pronId: 'koo-ning', pronEn: 'yeh-loh' },
-    biru:   { hex: '#3a86ff', deep: '#1d5fd1', id: 'Biru',   en: 'Blue',   pronId: 'bee-roo',  pronEn: 'bloo' },
-    oranye: { hex: '#fb8500', deep: '#fb8500', id: 'Oranye', en: 'Orange', pronId: 'oh-ran-yeh', pronEn: 'or-inj' },
-    hijau:  { hex: '#2fbf71', deep: '#2fbf71', id: 'Hijau',  en: 'Green',  pronId: 'hee-jow',  pronEn: 'green' },
-    ungu:   { hex: '#8338ec', deep: '#8338ec', id: 'Ungu',   en: 'Purple', pronId: 'oong-oo',  pronEn: 'per-pul' },
+    merah:  { hex: '#e63946', deep: '#c1121f', textLight: '#c1121f', id: 'Merah',  en: 'Red',    pronId: 'meh-rah',  pronEn: 'red' },
+    kuning: { hex: '#ffd23f', deep: '#f0b90b', textLight: '#7a5600', id: 'Kuning', en: 'Yellow', pronId: 'koo-ning', pronEn: 'yeh-loh' },
+    biru:   { hex: '#3a86ff', deep: '#1d5fd1', textLight: '#1d5fd1', id: 'Biru',   en: 'Blue',   pronId: 'bee-roo',  pronEn: 'bloo' },
+    oranye: { hex: '#fb8500', deep: '#fb8500', textLight: '#a84306', id: 'Oranye', en: 'Orange', pronId: 'oh-ran-yeh', pronEn: 'or-inj' },
+    hijau:  { hex: '#2fbf71', deep: '#2fbf71', textLight: '#136b4c', id: 'Hijau',  en: 'Green',  pronId: 'hee-jow',  pronEn: 'green' },
+    ungu:   { hex: '#8338ec', deep: '#8338ec', textLight: '#6d28d9', id: 'Ungu',   en: 'Purple', pronId: 'oong-oo',  pronEn: 'per-pul' },
   };
   var PRIMARY = ['merah', 'kuning', 'biru'];
   var MIX = {
@@ -54,11 +54,11 @@
     },
   };
 
-  var lang = 'id';
-  var theme = 'dark';
+  var lang = 'en';
+  var theme = 'light';
   try {
-    if (localStorage.getItem('littlelab.lang') === 'en') lang = 'en';
-    if (localStorage.getItem('littlelab.theme') === 'light') theme = 'light';
+    if (localStorage.getItem('littlelab.lang') === 'id') lang = 'id';
+    if (localStorage.getItem('littlelab.theme') === 'dark') theme = 'dark';
   } catch (e) { /* localStorage tidak tersedia */ }
 
   var picks = [];        // warna yang sudah diketuk (0, 1, atau 2)
@@ -155,7 +155,7 @@
     var deep = picks.length === 2 && picks[0] === picks[1];
     liquid.setAttribute('fill', deep ? COLORS[resultKey].deep : COLORS[resultKey].hex);
     $('colorName').textContent = nameOf(resultKey);
-    $('colorName').style.color = COLORS[resultKey].hex;
+    $('colorName').style.color = theme === 'light' ? COLORS[resultKey].textLight : COLORS[resultKey].hex;
     $('colorSub').textContent = otherNameOf(resultKey) + ' · ' + pronOf(resultKey);
 
     if (picks.length === 2) {

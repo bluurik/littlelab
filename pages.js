@@ -17,8 +17,8 @@
     set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
   };
 
-  let lang = store.get('littlelab.lang') === 'en' ? 'en' : 'id';
-  let theme = store.get('littlelab.theme') === 'light' ? 'light' : 'dark';
+  let lang = store.get('littlelab.lang') === 'id' ? 'id' : 'en';
+  let theme = store.get('littlelab.theme') === 'dark' ? 'dark' : 'light';
 
   const UI = {
     id: {

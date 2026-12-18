@@ -36,4 +36,4 @@ yang cepat basi.
 - `icon.svg` — ikon app (Matahari + Bumi separuh gelap).
 
 Tanpa library, tanpa build step, tanpa akun/iklan/skor. Canonical:
-https://bluurik.github.io/littlelab/siang-malam/
+https://littlelab.my.id/siang-malam/

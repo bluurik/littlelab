@@ -142,6 +142,7 @@ html[data-theme="light"] .brand-ico { background: #fff; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 44px;
   color: var(--muted);
   text-decoration: none;
   font-weight: 700;
@@ -176,8 +177,8 @@ html[data-theme="light"] .brand-ico { background: #fff; }
   margin-left: auto;
 }
 .round-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--card);
@@ -201,6 +202,10 @@ html[data-theme="light"] .round-btn .ico-moon { display: block; }
   background: var(--card);
 }
 .lang-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -501,7 +506,7 @@ html[data-theme="light"] .round-btn .ico-moon { display: block; }
 
 @media (min-width: 560px) {
   .minis { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
-  .mini { min-height: 42px; }
+  .mini { min-height: 44px; }
 }
 
 @media (max-width: 420px) {

@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101a45"/>
-  <path d="M8 40q8-7 16 0t16 0 16 0v10q0 6-6 6H14q-6 0-6-6Z" fill="#3aa7e0"/>
-  <path d="M8 40q8-7 16 0t16 0 16 0" fill="none" stroke="#8fd8f7" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="32" cy="25" r="12" fill="#ffd23e"/>
-  <circle cx="28" cy="21" r="3.4" fill="#fff3c4"/>
-  <circle cx="28" cy="26" r="1.8" fill="#26304d"/>
-  <circle cx="36" cy="26" r="1.8" fill="#26304d"/>
-  <path d="M28 31q4 3 8 0" fill="none" stroke="#26304d" stroke-width="2.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tenggelam atau Mengapung">
+  <defs>
+    <clipPath id="bg-clip">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#101a45"/>
+  <g clip-path="url(#bg-clip)">
+    <path d="M0 40q11-6 22 0t22 0 22 0v26H0Z" fill="#2c92d5"/>
+    <path d="M0 40q11-6 22 0t22 0 22 0" fill="none" stroke="#8fd8f7" stroke-width="3"/>
+  </g>
+  <!-- bebek kuning mengapung -->
+  <ellipse cx="29" cy="34" rx="13" ry="8.5" fill="#ffd23e"/>
+  <circle cx="34" cy="22.5" r="7.8" fill="#ffd23e"/>
+  <path d="M40.5 22.5l6.5 1.8-6.5 2.5Z" fill="#f97316"/>
+  <circle cx="36" cy="21" r="1.5" fill="#1e293b"/>
+  <path d="M22.5 34c4-2.5 9-.5 9 2.5s-5.5 3.5-9 0Z" fill="#f59e0b"/>
 </svg>

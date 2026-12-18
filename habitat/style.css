@@ -21,16 +21,16 @@ html[data-theme="light"] .bg { opacity: .5; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
 .brand-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #141b3d; border: 1px solid var(--line); }
-.back { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .92rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .92rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
 .subbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 16px; }
 .lead { margin: 0; color: var(--muted); font-size: .98rem; }
 .toggles { display: flex; align-items: center; gap: 8px; flex: none; }
-.round-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .round-btn .ico-moon { display: none; }
 html[data-theme="light"] .round-btn .ico-sun { display: none; }
 html[data-theme="light"] .round-btn .ico-moon { display: block; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.lang-btn { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: .85rem; padding: 9px 13px; cursor: pointer; }
+.lang-btn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: .85rem; padding: 9px 13px; cursor: pointer; }
 .lang-btn.on { background: var(--gold); color: #3a2a00; }
 
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }

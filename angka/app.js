@@ -44,7 +44,7 @@
       star: function (i) { return 'Bintang ' + i; },
       minisPick: function (n, word) { return 'Pilih angka ' + n + ', ' + word; },
       countStatus: function (c, total) { return c + ' dari ' + total + ' bintang'; },
-      allDone: function (total) { return 'Semua ' + total + ' bintang sudah dihitung!'; },
+      allDone: function (total) { return total === 1 ? 'Bintangnya sudah dihitung!' : 'Semua ' + total + ' bintang sudah dihitung!'; },
       countAll: 'Hitung semua',
       stop: 'Berhenti',
       reset: 'Ulangi',
@@ -73,8 +73,8 @@
       sayLabel: 'Listen',
       star: function (i) { return 'Star ' + i; },
       minisPick: function (n, word) { return 'Choose number ' + n + ', ' + word; },
-      countStatus: function (c, total) { return c + ' of ' + total + ' stars'; },
-      allDone: function (total) { return 'All ' + total + ' stars counted!'; },
+      countStatus: function (c, total) { return c + ' of ' + total + (total === 1 ? ' star' : ' stars'); },
+      allDone: function (total) { return 'All ' + total + (total === 1 ? ' star' : ' stars') + ' counted!'; },
       countAll: 'Count all',
       stop: 'Stop',
       reset: 'Reset',
@@ -99,7 +99,7 @@
   var root = document.documentElement;
   function $(id) { return document.getElementById(id); }
 
-  var lang = root.dataset.lang === 'en' ? 'en' : 'id';
+  var lang = root.dataset.lang === 'id' ? 'id' : 'en';
   var idx = 0;
   var counted = [];
   var i;

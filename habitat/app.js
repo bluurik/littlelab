@@ -66,7 +66,7 @@ const UI = {
   },
 };
 
-let lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+let lang = document.documentElement.lang === 'id' ? 'id' : 'en';
 let mode = 'explore';
 let currentHab = 'hutan';
 let selected = null;

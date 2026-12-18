@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bentuk di Sekitar Kita">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b2a5c" />
-      <stop offset="1" stop-color="#080d24" />
+      <stop offset="0" stop-color="#1b2a5c"/>
+      <stop offset="1" stop-color="#080d24"/>
     </linearGradient>
     <radialGradient id="glow" cx="34%" cy="30%" r="68%">
-      <stop offset="0" stop-color="#ffbe8a" stop-opacity=".26" />
-      <stop offset="1" stop-color="#ffbe8a" stop-opacity="0" />
+      <stop offset="0" stop-color="#ffbe8a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ffbe8a" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#bg)" />
-  <rect width="64" height="64" rx="15" fill="url(#glow)" />
-  <circle cx="23" cy="25" r="12.5" fill="#ffd479" />
-  <rect x="11" y="38" width="23" height="23" rx="4.5" fill="#8ed1ff" />
-  <path d="M45 19 59.5 53H30.5Z" fill="#7ee0b2" />
-  <circle cx="51" cy="12" r="2.1" fill="#ffd479" opacity=".9" />
-  <circle cx="9" cy="13" r="1.6" fill="#8ed1ff" opacity=".8" />
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <circle cx="22.5" cy="22" r="10.5" fill="#ffd479"/>
+  <rect x="12" y="34.5" width="20" height="20" rx="4" fill="#8ed1ff"/>
+  <path d="M43 20.5 55 51H31Z" fill="#7ee0b2"/>
+  <circle cx="50" cy="12" r="2" fill="#ffd479" opacity=".9"/>
+  <circle cx="10.5" cy="12.5" r="1.5" fill="#8ed1ff" opacity=".8"/>
 </svg>

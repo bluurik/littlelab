@@ -1,17 +1,23 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="14" fill="#0d3a4a"/>
-  <ellipse cx="32" cy="36" rx="21" ry="16" fill="#f28ba8"/>
-  <ellipse cx="32" cy="36" rx="17" ry="12.5" fill="#8e2f47"/>
-  <ellipse cx="32" cy="45" rx="9" ry="4.5" fill="#f28ba8"/>
-  <g fill="#ffffff">
-    <rect x="19" y="26" width="5.4" height="8" rx="2.4"/>
-    <rect x="25.4" y="25" width="6" height="9.5" rx="2.6"/>
-    <rect x="32.6" y="25" width="6" height="9.5" rx="2.6"/>
-    <rect x="39.8" y="26" width="5.4" height="8" rx="2.4"/>
-    <rect x="22" y="40" width="5" height="6.5" rx="2.2"/>
-    <rect x="28.4" y="41" width="5.6" height="7" rx="2.4"/>
-    <rect x="35.2" y="41" width="5.6" height="7" rx="2.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Timer Sikat Gigi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4c5c"/>
+      <stop offset="1" stop-color="#082733"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <!-- sikat gigi -->
+  <g transform="translate(17 33) rotate(-14)">
+    <rect x="-2.6" y="-12" width="5.2" height="34" rx="2.6" fill="#fb7185"/>
+    <rect x="-1.5" y="-18" width="8.5" height="7.5" rx="2.2" fill="#ffffff"/>
+    <path d="M1.5-18v7.5M4.5-18v7.5" stroke="#7dd3fc" stroke-width="1.2"/>
   </g>
-  <circle cx="24" cy="14" r="2.6" fill="#ffffff"/>
-  <circle cx="40" cy="14" r="2.6" fill="#ffffff"/>
+  <!-- gigi tersenyum -->
+  <path d="M27 16h18a6.5 6.5 0 0 1 6.5 6.5c0 9-3 12-4.5 24.5a4.2 4.2 0 0 1-8.4 0c-1-5-4.2-5-5.2 0a4.2 4.2 0 0 1-8.4 0c-1.5-12.5-4.5-15.5-4.5-24.5A6.5 6.5 0 0 1 27 16Z" fill="#ffffff"/>
+  <circle cx="31.5" cy="29.5" r="2" fill="#0f172a"/>
+  <circle cx="40.5" cy="29.5" r="2" fill="#0f172a"/>
+  <circle cx="28" cy="33" r="2.2" fill="#fda4af"/>
+  <circle cx="44" cy="33" r="2.2" fill="#fda4af"/>
+  <path d="M32.5 34.5q3.5 3.6 7 0" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M51 12l1.3 3.2 3.2 1.3-3.2 1.3L51 21l-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#fde047"/>
 </svg>

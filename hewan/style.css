@@ -197,6 +197,7 @@ html[data-theme="light"] .bg { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  min-height: 44px;
   padding: 9px 13px;
   border-radius: 999px;
   background: var(--back-bg);
@@ -237,8 +238,8 @@ html[data-theme="light"] .bg { display: none; }
 }
 
 .round-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -270,7 +271,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 0;
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--line-strong);
@@ -279,8 +280,8 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   -webkit-backdrop-filter: blur(8px);
 }
 .lang-btn {
-  min-width: 42px;
-  height: 34px;
+  min-width: 44px;
+  height: 44px;
   padding: 0 10px;
   display: grid;
   place-items: center;
@@ -399,7 +400,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   letter-spacing: -0.005em;
 }
 .animal .en {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--faint);
@@ -445,7 +446,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 .credit .copyright {
   display: block;
   margin-top: 7px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--faint);
 }
@@ -648,8 +649,8 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   50% { box-shadow: 0 0 0 9px rgba(255, 212, 121, 0.04); }
 }
 .say-sm {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   margin-left: 6px;
   vertical-align: middle;
 }
@@ -764,7 +765,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   .dname { font-size: clamp(26px, 7.4vw, 34px); }
   .name-row { gap: 8px; }
   .say { width: 44px; height: 44px; }
-  .say-sm { width: 40px; height: 40px; }
+  .say-sm { width: 44px; height: 44px; }
   .nav { margin-top: 2px; }
   .navbtn { width: 58px; height: 58px; }
   .navbtn svg { width: 24px; height: 24px; }
@@ -792,9 +793,9 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   .panel { gap: 6px; padding: 30px 0 0; }
   .dname { font-size: clamp(20px, 4vw, 26px); }
   .name-row { gap: 6px; }
-  .say { width: 42px; height: 42px; }
+  .say { width: 44px; height: 44px; }
   .say svg { width: 20px; height: 20px; }
-  .say-sm { width: 34px; height: 34px; margin-left: 4px; }
+  .say-sm { width: 40px; height: 40px; margin-left: 4px; }
   .say-sm svg { width: 16px; height: 16px; }
   .pron { padding: 2px 9px; font-size: 11.5px; border-radius: 10px; }
   .chip { font-size: 11px; padding: 3px 8px; }
@@ -834,8 +835,6 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   }
   .subbar { gap: 8px; margin-left: 0; margin-right: 0; }
   .lead { font-size: 13.5px; }
-  .round-btn { width: 42px; height: 42px; }
-  .lang-btn { min-width: 40px; height: 34px; padding: 0 8px; font-size: 12px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .animal { padding: 6px 6px 9px; border-radius: 20px; }
   .animal .photo { border-radius: 15px; }

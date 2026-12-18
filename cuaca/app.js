@@ -91,7 +91,7 @@
     }
   };
 
-  var lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var lang = document.documentElement.lang === 'id' ? 'id' : 'en';
   var current = WEATHERS[0];
   var flashTimer = null;
 

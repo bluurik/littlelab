@@ -19,4 +19,4 @@ bak air dan lihat apakah mengapung atau tenggelam.
   bak mandi dengan pengawasan (benda kecil jauh dari mulut anak).
 
 File: `index.html`, `style.css`, `app.js`, `icon.svg`.
-Canonical: https://bluurik.github.io/littlelab/tenggelam/
+Canonical: https://littlelab.my.id/tenggelam/

@@ -220,6 +220,7 @@ html[data-theme="light"] .bg { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  min-height: 44px;
   padding: 9px 13px;
   border-radius: 999px;
   background: var(--back-bg);
@@ -260,8 +261,8 @@ html[data-theme="light"] .bg { display: none; }
 }
 
 .round-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -289,7 +290,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 0;
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--line-strong);
@@ -297,8 +298,8 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   -webkit-backdrop-filter: blur(8px);
 }
 .lang-btn {
-  min-width: 42px;
-  height: 34px;
+  min-width: 44px;
+  height: 44px;
   padding: 0 10px;
   display: grid;
   place-items: center;
@@ -470,7 +471,7 @@ html[data-theme="light"] .letter .nm { color: hsl(var(--h) 60% 45%); }
 .credit .copyright {
   display: block;
   margin-top: 7px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--faint);
 }
@@ -690,8 +691,8 @@ html[data-theme="light"] .glyph-btn .glyph {
 }
 .say svg { display: block; width: 22px; height: 22px; }
 .say-sm {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   margin-left: 2px;
 }
 .say-sm svg { width: 18px; height: 18px; }
@@ -848,7 +849,7 @@ html[data-theme="light"] .glyph-btn .glyph {
   .dname { font-size: clamp(26px, 7.4vw, 34px); }
   .name-row { gap: 8px; }
   .say { width: 44px; height: 44px; }
-  .say-sm { width: 40px; height: 40px; }
+  .say-sm { width: 44px; height: 44px; }
   .nav { margin-top: 2px; }
   .navbtn { width: 58px; height: 58px; }
   .navbtn svg { width: 24px; height: 24px; }
@@ -882,9 +883,9 @@ html[data-theme="light"] .glyph-btn .glyph {
   .panel { gap: 6px; padding: 30px 0 0; }
   .dname { font-size: clamp(20px, 4vw, 26px); }
   .name-row { gap: 6px; }
-  .say { width: 42px; height: 42px; }
+  .say { width: 44px; height: 44px; }
   .say svg { width: 20px; height: 20px; }
-  .say-sm { width: 34px; height: 34px; margin-left: 4px; }
+  .say-sm { width: 44px; height: 44px; margin-left: 4px; }
   .say-sm svg { width: 16px; height: 16px; }
   .pron { padding: 2px 9px; font-size: 11.5px; border-radius: 10px; }
   .example { padding: 7px 10px; border-radius: 12px; }
@@ -913,7 +914,7 @@ html[data-theme="light"] .glyph-btn .glyph {
   .letter .art svg { width: 44px; height: 44px; }
   .letter .glyph { font-size: 30px; }
   .letter .nm { font-size: 19px; }
-  .letter .ex { font-size: 11px; }
+  .letter .ex { font-size: 12px; }
 }
 
 @media (max-width: 360px) {
@@ -925,15 +926,13 @@ html[data-theme="light"] .glyph-btn .glyph {
   .back { padding: 8px 10px; font-size: 12px; }
   .subbar { gap: 8px; margin-left: 0; margin-right: 0; }
   .lead { font-size: 13.5px; }
-  .round-btn { width: 42px; height: 42px; }
-  .lang-btn { min-width: 40px; height: 34px; padding: 0 8px; font-size: 12px; }
   .grid { gap: 8px; }
   .letter { min-height: 130px; padding: 8px 4px; border-radius: 18px; }
   .letter .art { width: 48px; height: 48px; }
   .letter .art svg { width: 39px; height: 39px; }
   .letter .glyph { font-size: 27px; }
   .letter .nm { font-size: 17px; }
-  .letter .ex { font-size: 10.5px; }
+  .letter .ex { font-size: 12px; }
 }
 
 /* HP & tablet: matikan blur kaca supaya ringan & andal di Safari iOS */

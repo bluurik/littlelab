@@ -56,8 +56,8 @@
     },
   };
 
-  let lang = 'id';
-  let theme = 'dark';
+  let lang = 'en';
+  let theme = 'light';
   try {
     const l = localStorage.getItem('littlelab.lang');
     const t = localStorage.getItem('littlelab.theme');

@@ -206,7 +206,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 0;
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--line-strong);
@@ -216,7 +216,7 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 }
 .lang-btn {
   min-width: 44px;
-  height: 36px;
+  height: 44px;
   padding: 0 10px;
   display: grid;
   place-items: center;
@@ -631,7 +631,7 @@ a.app:active { transform: scale(0.985); }
 .wonder-copy { flex: 1 1 240px; min-width: 0; }
 .wonder-kicker {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -755,7 +755,7 @@ a.app:active { transform: scale(0.985); }
 
 .copyright {
   margin: 14px 0 0;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--faint);
 }
@@ -820,8 +820,7 @@ a.app:active { transform: scale(0.985); }
   .thumb.arabic svg { width: 40px; height: 40px; }
   .txt h2 { font-size: 19px; }
   .txt p { font-size: 13.5px; }
-  .round-btn { width: 42px; height: 42px; }
-  .lang-btn { min-width: 40px; height: 34px; padding: 0 8px; font-size: 12px; }
+  .lang-btn { min-width: 44px; height: 44px; padding: 0 8px; font-size: 12px; }
   .app-foot { align-items: flex-end; }
   .app-meta { max-width: 20ch; line-height: 1.35; }
   .hero-art { width: min(250px, 76vw); min-height: 210px; }
@@ -896,8 +895,10 @@ a.app:active { transform: scale(0.985); }
   gap: 6px 22px;
 }
 .parent-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
   color: var(--muted); text-decoration: none;
-  font-size: 14px; font-weight: 600; padding: 6px 2px;
+  font-size: 14px; font-weight: 600; padding: 0 4px;
 }
 .parent-links a:hover { color: var(--ink); }
 .parent-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
@@ -936,7 +937,7 @@ a.app:active { transform: scale(0.985); }
 html[data-theme="dark"] .menu-panel { background: rgba(18, 24, 54, 0.96); }
 .menu-panel a {
   display: flex; align-items: center; gap: 11px;
-  padding: 11px 12px; border-radius: 12px;
+  min-height: 44px; padding: 11px 12px; border-radius: 12px;
   color: var(--ink); text-decoration: none;
   font-size: 15px; font-weight: 700;
 }
@@ -1003,7 +1004,8 @@ button.mascot {
 }
 .tonight-chip {
   display: inline-flex; align-items: center; gap: 9px;
-  margin-top: 16px; padding: 7px 14px 7px 9px;
+  min-height: 44px;
+  margin-top: 16px; padding: 8px 14px 8px 9px;
   border: 1px solid var(--line); border-radius: 999px;
   background: var(--glass);
   color: var(--ink); text-decoration: none;
@@ -1023,8 +1025,36 @@ button.mascot {
   gap: 6px 22px; margin-bottom: 18px;
 }
 .footer-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
   color: var(--muted); text-decoration: none;
-  font-size: 14px; font-weight: 700; padding: 6px 2px;
+  font-size: 14px; font-weight: 700; padding: 0 4px;
 }
 .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 .footer-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+/* tombol donasi jadi pill ikon hati + label (2026-12-18) */
+.love-btn {
+  width: auto;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  color: #ff9fb3;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.love-btn:hover { color: #ffb8c8; }
+.love-btn svg { flex: 0 0 auto; }
+html[data-theme="light"] .love-btn { color: #a81f45; border-color: rgba(168, 31, 69, 0.28); }
+html[data-theme="light"] .love-btn:hover { color: #851635; }
+@media (max-width: 400px) {
+  .love-btn { width: 44px; padding: 0; gap: 0; }
+  .love-btn .love-label { display: none; }
+}

@@ -129,7 +129,7 @@
     }
   };
 
-  var lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var lang = document.documentElement.lang === 'id' ? 'id' : 'en';
   var idx = 4;
   var tonightIdx = null;
   /* animasi berjalan sendiri: posisi siklus kontinu fCur (0..1),

@@ -10,8 +10,8 @@ library/build step/akun/iklan/skor. Hub (`index.html`) + Tata Surya
 (`solar/`) + Mengenal Hewan (`hewan/`) + Alfabet (`alfabet/`) +
 Huruf Hijaiyah (`hijaiyah/`) + 4 halaman orang tua
 (`panduan.html`, `ketentuan.html`, `privasi.html`, `donasi.html`).
-Repo publik: github.com/bluurik/littlelab (GPL-3.0), target hosting
-GitHub Pages `bluurik.github.io/littlelab`.
+Repo publik: github.com/bluurik/littlelab (MIT), hosting Vercel
+`https://littlelab.my.id`.
 
 ## Koordinasi antar-agent (WAJIB)
 
@@ -63,7 +63,9 @@ GitHub Pages `bluurik.github.io/littlelab`.
   instruksi Fahrur.
 - Link eksternal yang disengaja: GitHub repo, Meiword Little
   (`meiword.id/little`), Meiword Spell (`meiword.id/spell`).
-- OG/canonical mengarah ke `https://bluurik.github.io/littlelab`.
-  Halaman baru wajib ikut pola meta yang sama.
-- Belum ada manifest/service worker (offline = file lokal).
+- OG/canonical mengarah ke `https://littlelab.my.id` (URL bersih tanpa
+  `.html` lewat `vercel.json`). Halaman baru wajib ikut pola meta yang sama.
+- PWA & offline: sudah memakai `manifest.webmanifest` + `sw.js`
+  (cache lokal aset statis saat diakses via HTTP/HTTPS; tetap jalan via
+  `file://` lokal tanpa service worker).
   Fase Bulan (`bulan/`) sudah dibangun 2026-12-17 atas instruksi Fahrur (8 fase, fase malam ini perkiraan sinodis).

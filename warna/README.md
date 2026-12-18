@@ -28,7 +28,7 @@ Transisi cairan halus 0,8 detik.
 
 ## File
 
-- `index.html` — struktur + OG/canonical `https://bluurik.github.io/littlelab/warna/`
+- `index.html` — struktur + OG/canonical `https://littlelab.my.id/warna/`
 - `style.css` — tema gelap (default) / terang krem via CSS variables
 - `app.js` — mekanik campuran, dictionary ID/EN, speechSynthesis
   (id-ID/en-US, rate 0,85, pitch 1,1)

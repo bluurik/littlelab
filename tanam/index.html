@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1026" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Tanam &amp; Tumbuh — siram dan beri sinar matahari, lihat biji kecil tumbuh jadi bunga mekar. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <meta name="description" content="Tanam &amp; Tumbuh — siram dan beri sinar matahari, lihat biji kecil tumbuh jadi bunga, bunga matahari, tomat, dan wortel. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
   <title>Tanam &amp; Tumbuh · Little Lab</title>
-  <link rel="canonical" href="https://bluurik.github.io/littlelab/tanam/" />
+  <link rel="canonical" href="https://littlelab.my.id/tanam/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Little Lab" />
   <meta property="og:title" content="Tanam &amp; Tumbuh · Little Lab" />
-  <meta property="og:description" content="Tanam &amp; Tumbuh — siram dan beri sinar matahari, lihat biji kecil tumbuh jadi bunga mekar. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
-  <meta property="og:url" content="https://bluurik.github.io/littlelab/tanam/" />
-  <meta property="og:image" content="https://bluurik.github.io/littlelab/solar/img/sun.jpg" />
+  <meta property="og:description" content="Tanam &amp; Tumbuh — siram dan beri sinar matahari, lihat biji kecil tumbuh jadi bunga, bunga matahari, tomat, dan wortel. Nama Indonesia/English dan suara pengucapan. Tanpa iklan dan tanpa akun. Dibuat untuk Besta." />
+  <meta property="og:url" content="https://littlelab.my.id/tanam/" />
+  <meta property="og:image" content="https://littlelab.my.id/solar/img/sun.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
@@ -23,11 +23,11 @@
         var l = localStorage.getItem('littlelab.lang');
         var t = localStorage.getItem('littlelab.theme');
         var m = document.querySelector('meta[name="theme-color"]');
-        if (l === 'en' || l === 'id') document.documentElement.lang = l;
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
-        if (m) m.setAttribute('content', t === 'light' ? '#f7f3ea' : '#0b1026');
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        if (m) m.setAttribute('content', t === 'dark' ? '#0b1026' : '#f7f3ea');
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.theme = 'light';
       }
     })();
   </script>
@@ -56,9 +56,91 @@
       <h1 id="title">Tanam &amp; Tumbuh</h1>
       <p class="subtitle" id="subtitle">Siram dan beri sinar, bijinya tumbuh!</p>
 
+      <section class="seeds" aria-labelledby="seedLabel">
+        <p class="seed-label" id="seedLabel">Pilih bibit</p>
+        <div class="seed-picker" id="seedPicker" role="group" aria-labelledby="seedLabel">
+          <button class="seed-chip" type="button" data-seed="flower" aria-pressed="true">
+            <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+              <path d="M22 25v12" fill="none" stroke="#2fbf71" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 33q-9-1-12-8 9 0 12 8ZM22 35q9-1 11-7-8 0-11 7Z" fill="#43d17c"/>
+              <g fill="#ff6b8a">
+                <ellipse cx="22" cy="8.5" rx="5.5" ry="7.5"/>
+                <ellipse cx="22" cy="8.5" rx="5.5" ry="7.5" transform="rotate(72 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="5.5" ry="7.5" transform="rotate(144 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="5.5" ry="7.5" transform="rotate(216 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="5.5" ry="7.5" transform="rotate(288 22 18)"/>
+              </g>
+              <circle cx="22" cy="18" r="6.5" fill="#ffd23f"/>
+              <circle cx="19.8" cy="17" r="1.2" fill="#7a4a12"/>
+              <circle cx="24.2" cy="17" r="1.2" fill="#7a4a12"/>
+              <path d="M19.6 20.5q2.4 2 4.8 0" fill="none" stroke="#7a4a12" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="seed-chip-name">Bunga</span>
+          </button>
+          <button class="seed-chip" type="button" data-seed="sunflower" aria-pressed="false">
+            <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+              <path d="M22 26v11" fill="none" stroke="#2fbf71" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 33q-8-1-11-7 8 0 11 7Z" fill="#43d17c"/>
+              <g fill="#ffd23f">
+                <ellipse cx="22" cy="8.5" rx="4" ry="7"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(45 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(90 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(135 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(180 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(225 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(270 22 18)"/>
+                <ellipse cx="22" cy="8.5" rx="4" ry="7" transform="rotate(315 22 18)"/>
+              </g>
+              <circle cx="22" cy="18" r="8" fill="#7a4a12"/>
+              <circle cx="19.3" cy="17" r="1.3" fill="#2b1a08"/>
+              <circle cx="24.7" cy="17" r="1.3" fill="#2b1a08"/>
+              <path d="M19 20.5q3 2.4 6 0" fill="none" stroke="#2b1a08" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="seed-chip-name">Bunga Matahari</span>
+          </button>
+          <button class="seed-chip" type="button" data-seed="tomato" aria-pressed="false">
+            <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+              <path d="M8 24c0-8 6-12 14-12s14 4 14 12c0 9-7 15-14 15S8 33 8 24Z" fill="#e63946"/>
+              <ellipse cx="15" cy="20" rx="4.2" ry="5.2" fill="#ff8b8b" opacity=".85"/>
+              <path d="M22 14q0-4 2-7" fill="none" stroke="#2f9e44" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M22 14q-11-4-16 3 9 3 16-3ZM22 14q11-4 16 3-9 3-16-3Z" fill="#43d17c"/>
+              <path d="M22 14q-4-2-4-7 5 1 4 7ZM22 14q4-2 4-7-5 1-4 7Z" fill="#2f9e44"/>
+            </svg>
+            <span class="seed-chip-name">Tomat</span>
+          </button>
+          <button class="seed-chip" type="button" data-seed="carrot" aria-pressed="false">
+            <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+              <ellipse cx="22" cy="12" rx="3.6" ry="8" fill="#2fbf71"/>
+              <ellipse cx="15" cy="14" rx="7" ry="3.2" transform="rotate(32 15 14)" fill="#43d17c"/>
+              <ellipse cx="29" cy="14" rx="7" ry="3.2" transform="rotate(-32 29 14)" fill="#43d17c"/>
+              <path d="M13 18q0-5 9-6t9 6q-1 10-9 21-8-11-9-21Z" fill="#fb8500"/>
+              <path d="M15 23h14M17 29h10M19 34h6" fill="none" stroke="#d96500" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+              <path d="M16 20q1-4 4-5" fill="none" stroke="#ffbe76" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+            </svg>
+            <span class="seed-chip-name">Wortel</span>
+          </button>
+        </div>
+      </section>
+
       <section class="stage" aria-live="polite">
         <div class="scene" id="scene" aria-hidden="true">
           <svg viewBox="0 0 360 360">
+            <defs>
+              <g id="carrotFrond">
+                <path d="M0 0C0-22 2-46 0-68" fill="none" stroke="#2f9e44" stroke-width="4.5" stroke-linecap="round"/>
+                <g fill="#43d17c">
+                  <ellipse cx="-7" cy="-15" rx="5" ry="12" transform="rotate(38 -7 -15)"/>
+                  <ellipse cx="7" cy="-20" rx="5" ry="12" transform="rotate(-38 7 -20)"/>
+                  <ellipse cx="-7" cy="-31" rx="4.6" ry="11" transform="rotate(38 -7 -31)"/>
+                  <ellipse cx="7" cy="-36" rx="4.6" ry="11" transform="rotate(-38 7 -36)"/>
+                  <ellipse cx="-6" cy="-47" rx="4.2" ry="10" transform="rotate(38 -6 -47)"/>
+                  <ellipse cx="6" cy="-51" rx="4.2" ry="10" transform="rotate(-38 6 -51)"/>
+                  <ellipse cx="-3" cy="-61" rx="3.6" ry="8" transform="rotate(32 -3 -61)"/>
+                  <ellipse cx="3" cy="-63" rx="3.6" ry="8" transform="rotate(-32 3 -63)"/>
+                </g>
+                <ellipse cx="0" cy="-71" rx="3.2" ry="7" fill="#43d17c"/>
+              </g>
+            </defs>
             <!-- matahari kecil di pojok -->
             <g id="sun">
               <g id="sunRays" stroke="#ffd479" stroke-width="5" stroke-linecap="round">
@@ -151,7 +233,7 @@
               <path d="M162 138q18 12 36 0l-6 16q-12 8-24 0Z" fill="#27a35f"/>
             </g>
 
-            <!-- TAHAP 6: bunga mekar + kupu-kupu -->
+            <!-- TAHAP 6: bunga mekar -->
             <g class="plant" id="stage6">
               <path d="M180 248q-3-66 0-108" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
               <path d="M178 214q-34-8-48 12 24 14 48-12Z" fill="#43d17c"/>
@@ -172,7 +254,298 @@
               <path d="M170 114q10 9 20 0" fill="none" stroke="#7a4a12" stroke-width="4" stroke-linecap="round"/>
               <circle cx="160" cy="112" r="5.4" fill="#ffb3a0"/>
               <circle cx="200" cy="112" r="5.4" fill="#ffb3a0"/>
-              <!-- kupu-kupu -->
+            </g>
+
+            <!-- BUNGA MATAHARI: 6 tahap -->
+            <g class="plant" id="sunflowerStage1">
+              <g transform="rotate(-22 180 238)">
+                <ellipse cx="180" cy="237" rx="10" ry="16" fill="#44352e" stroke="#d8b37a" stroke-width="1.6"/>
+                <path d="M176 222q1 15 0 30M184 222q-1 15 0 30" fill="none" stroke="#f3e5cf" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M174 238q3 3 6 0M180 238q3 3 6 0" fill="none" stroke="#f7f1e3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="plant" id="sunflowerStage2">
+              <path d="M180 250q-4 14-14 22M180 250q0 18 4 28M180 250q8 12 16 16" fill="none" stroke="#f3e5cf" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M161 240q8-16 19-10l-2 18Z" fill="#44352e" stroke="#d8b37a" stroke-width="1.4"/>
+              <path d="M199 240q-8-16-19-10l2 18Z" fill="#56443a" stroke="#d8b37a" stroke-width="1.4"/>
+              <path d="M166 233q5 3 9 0M194 233q-5 3-9 0" fill="none" stroke="#e6d6b8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M180 238q0-14 2-22" fill="none" stroke="#2fbf71" stroke-width="6" stroke-linecap="round"/>
+              <path d="M182 216q-12-8-20-2 4 10 20 2Z" fill="#43d17c"/>
+              <path d="M182 216q12-8 20-2-4 10-20 2Z" fill="#2fbf71"/>
+            </g>
+            <g class="plant" id="sunflowerStage3">
+              <path d="M180 248q-2-28 0-46" fill="none" stroke="#2fbf71" stroke-width="8" stroke-linecap="round"/>
+              <path d="M180 202q-28-18-48-4 10 22 48 4Z" fill="#43d17c"/>
+              <path d="M180 200q28-20 48-6-10 24-48 6Z" fill="#2fbf71"/>
+              <circle cx="174" cy="221" r="3" fill="#14532d"/>
+              <circle cx="187" cy="221" r="3" fill="#14532d"/>
+              <path d="M174 230q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <g class="plant" id="sunflowerStage4">
+              <path d="M180 248q-2-50 0-92" fill="none" stroke="#27a35f" stroke-width="10" stroke-linecap="round"/>
+              <path d="M179 224q-34-12-54 4 20 18 54-4Z" fill="#2fbf71"/>
+              <path d="M181 206q34-14 56 2-20 20-56-2Z" fill="#43d17c"/>
+              <path d="M179 186q-30-16-52-4 16 22 52 4Z" fill="#43d17c"/>
+              <path d="M181 166q28-18 50-6-16 24-50 6Z" fill="#2fbf71"/>
+              <circle cx="180" cy="150" r="9" fill="#43d17c"/>
+            </g>
+            <g class="plant" id="sunflowerStage5">
+              <path d="M180 248q-2-66 0-110" fill="none" stroke="#27a35f" stroke-width="10" stroke-linecap="round"/>
+              <path d="M179 222q-32-10-52 6 20 16 52-6Z" fill="#2fbf71"/>
+              <path d="M181 200q32-12 54 4-20 18-54-4Z" fill="#43d17c"/>
+              <path d="M179 178q-28-14-46-2 14 18 46 2Z" fill="#43d17c"/>
+              <g transform="translate(180 124)">
+                <path d="M-19 6q-2-28 19-40 21 12 19 40-4 16-19 20-15-4-19-20Z" fill="#2f9e44"/>
+                <path d="M-13 2q2-20 13-28 11 8 13 28-4 12-13 16-9-4-13-16Z" fill="#ffd23f"/>
+                <path d="M-19 10q-10 8-14 18 16-2 24-12M19 10q10 8 14 18-16-2-24-12" fill="#27a35f"/>
+                <circle cx="-5" cy="-4" r="2.2" fill="#7a4a12"/>
+                <circle cx="5" cy="-4" r="2.2" fill="#7a4a12"/>
+                <path d="M-5 5q5 4 10 0" fill="none" stroke="#7a4a12" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="plant" id="sunflowerStage6">
+              <path d="M180 248q-2-56 0-100" fill="none" stroke="#27a35f" stroke-width="11" stroke-linecap="round"/>
+              <path d="M179 222q-34-10-54 6 20 18 54-6Z" fill="#2fbf71"/>
+              <path d="M181 198q34-12 56 4-20 20-56-4Z" fill="#43d17c"/>
+              <path d="M179 174q-30-14-50-2 16 20 50 2Z" fill="#43d17c"/>
+              <g transform="translate(180 100)">
+                <g fill="#ffd23f">
+                  <ellipse cx="0" cy="-31" rx="11" ry="22"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(30)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(120)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(150)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(210)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(240)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(300)"/>
+                  <ellipse cx="0" cy="-31" rx="11" ry="22" transform="rotate(330)"/>
+                </g>
+                <circle r="27" fill="#7a4a12"/>
+                <circle r="23" fill="#8f5f22"/>
+                <g fill="#5c3610" opacity=".75">
+                  <circle cx="-10" cy="-17" r="1.9"/>
+                  <circle cx="8" cy="-19" r="1.9"/>
+                  <circle cx="18" cy="-8" r="1.9"/>
+                  <circle cx="-19" cy="-7" r="1.9"/>
+                  <circle cx="16" cy="13" r="1.9"/>
+                  <circle cx="-15" cy="13" r="1.9"/>
+                  <circle cx="0" cy="-15" r="1.6"/>
+                  <circle cx="20" cy="3" r="1.6"/>
+                  <circle cx="-20" cy="3" r="1.6"/>
+                </g>
+                <circle cx="-9" cy="-5" r="4.2" fill="#2b1a08"/>
+                <circle cx="9" cy="-5" r="4.2" fill="#2b1a08"/>
+                <circle cx="-10.2" cy="-6.2" r="1.4" fill="#fff"/>
+                <circle cx="7.8" cy="-6.2" r="1.4" fill="#fff"/>
+                <path d="M-9 9q9 8 18 0" fill="none" stroke="#2b1a08" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="-18" cy="6" r="4.4" fill="#e8a45c" opacity=".75"/>
+                <circle cx="18" cy="6" r="4.4" fill="#e8a45c" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- TOMAT: 6 tahap -->
+            <g class="plant" id="tomatoStage1">
+              <g transform="rotate(-14 180 238)">
+                <ellipse cx="180" cy="237" rx="14" ry="9" fill="#ead9b5"/>
+                <path d="M180 230q2 8 0 14" fill="none" stroke="#c9b283" stroke-width="2" stroke-linecap="round"/>
+                <path d="M171 238q3 3 6 0M182 238q3 3 6 0" fill="none" stroke="#7a4a12" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="166" cy="241" r="2.2" fill="#ffb3a0" opacity=".85"/>
+                <circle cx="193" cy="241" r="2.2" fill="#ffb3a0" opacity=".85"/>
+              </g>
+            </g>
+            <g class="plant" id="tomatoStage2">
+              <path d="M180 250q-4 14-14 22M180 250q0 18 4 28M180 250q8 12 16 16" fill="none" stroke="#f3e5cf" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M160 240q9-14 20-9l-2 17Z" fill="#ead9b5"/>
+              <path d="M200 240q-9-14-20-9l2 17Z" fill="#d9c49e"/>
+              <path d="M180 238q0-15 2-24" fill="none" stroke="#2fbf71" stroke-width="6" stroke-linecap="round"/>
+              <path d="M182 215q-12-8-20-2 4 10 20 2Z" fill="#43d17c"/>
+              <path d="M182 215q12-8 20-2-4 10-20 2Z" fill="#2fbf71"/>
+            </g>
+            <g class="plant" id="tomatoStage3">
+              <path d="M180 248q-2-26 0-44" fill="none" stroke="#2fbf71" stroke-width="8" stroke-linecap="round"/>
+              <path d="M180 206q-30-20-50-6 12 24 50 6Z" fill="#43d17c"/>
+              <path d="M180 204q30-22 50-8-12 26-50 8Z" fill="#2fbf71"/>
+              <circle cx="174" cy="223" r="3" fill="#14532d"/>
+              <circle cx="187" cy="223" r="3" fill="#14532d"/>
+              <path d="M174 232q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <g class="plant" id="tomatoStage4">
+              <path d="M180 248q-4-54 2-96" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
+              <path d="M178 204q-22-10-36-30M181 190q22-10 36-28" fill="none" stroke="#27a35f" stroke-width="6" stroke-linecap="round"/>
+              <path d="M160 214q-28-12-46 2 14 18 46-2Z" fill="#2fbf71"/>
+              <path d="M202 198q28-12 44 4-16 16-44-4Z" fill="#43d17c"/>
+              <path d="M170 176q-26-20-48-10 10 22 48 10Z" fill="#43d17c"/>
+              <path d="M190 168q28-20 48-8-12 22-48 8Z" fill="#2fbf71"/>
+              <circle cx="182" cy="150" r="10" fill="#43d17c"/>
+              <path d="M134 218q14 2 24 0M214 202q14 2 24 2M134 172q16 4 32 4M206 164q14 2 26 2" fill="none" stroke="#1f8f54" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <g class="plant" id="tomatoStage5">
+              <path d="M180 248q-4-56 2-100" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
+              <path d="M178 200q-22-12-38-32M181 186q22-10 38-28M182 166q0-12 2-24" fill="none" stroke="#27a35f" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M160 216q-28-12-46 2 14 18 46-2Z" fill="#2fbf71"/>
+              <path d="M202 200q28-12 44 4-16 16-44-4Z" fill="#43d17c"/>
+              <path d="M170 178q-26-20-48-10 10 22 48 10Z" fill="#43d17c"/>
+              <path d="M190 170q28-20 48-8-12 22-48 8Z" fill="#2fbf71"/>
+              <g transform="translate(132 170)">
+                <g fill="#ffd23f">
+                  <ellipse cx="0" cy="-7" rx="4" ry="7"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+                </g>
+                <circle r="3.6" fill="#fb8500"/>
+              </g>
+              <g transform="translate(224 156)">
+                <g fill="#ffd23f">
+                  <ellipse cx="0" cy="-6" rx="3.6" ry="6.4"/>
+                  <ellipse cx="0" cy="-6" rx="3.6" ry="6.4" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-6" rx="3.6" ry="6.4" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-6" rx="3.6" ry="6.4" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-6" rx="3.6" ry="6.4" transform="rotate(288)"/>
+                </g>
+                <circle r="3.2" fill="#fb8500"/>
+              </g>
+              <g transform="translate(184 138)">
+                <g fill="#ffd23f">
+                  <ellipse cx="0" cy="-5.4" rx="3.2" ry="5.6"/>
+                  <ellipse cx="0" cy="-5.4" rx="3.2" ry="5.6" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-5.4" rx="3.2" ry="5.6" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-5.4" rx="3.2" ry="5.6" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-5.4" rx="3.2" ry="5.6" transform="rotate(288)"/>
+                </g>
+                <circle r="2.8" fill="#fb8500"/>
+              </g>
+            </g>
+            <g class="plant" id="tomatoStage6">
+              <path d="M180 248q-4-56 2-98" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
+              <path d="M178 194q-22-8-36-18M181 184q22-10 38-24M181 200q4-6 5-10" fill="none" stroke="#27a35f" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M178 224q-32-12-52 4 20 18 52-4Z" fill="#2fbf71"/>
+              <path d="M182 206q34-14 58 2-20 20-58-2Z" fill="#43d17c"/>
+              <path d="M176 182q-30-18-52-6 14 22 52 6Z" fill="#43d17c"/>
+              <path d="M186 166q28-20 52-8-14 24-52 8Z" fill="#2fbf71"/>
+              <path d="M182 150q12-20 30-20-4 18-30 20Z" fill="#43d17c"/>
+              <!-- tomat kiri -->
+              <circle cx="134" cy="196" r="22" fill="#e63946"/>
+              <ellipse cx="125" cy="187" rx="6" ry="8" fill="#ff8b8b" opacity=".8" transform="rotate(-28 125 187)"/>
+              <g transform="translate(134 176)" fill="#2f9e44">
+                <path d="M0 0q-13-7-17 1 8 8 17-1ZM0 0q13-7 17 1-8 8-17-1ZM0 0q-5-10-1-15 7 6 1 15ZM0 0q5-10 1-15-7 6-1 15Z"/>
+              </g>
+              <circle cx="126" cy="195" r="3.2" fill="#5c1a1a"/>
+              <circle cx="141" cy="195" r="3.2" fill="#5c1a1a"/>
+              <circle cx="127" cy="194" r="1.1" fill="#fff"/>
+              <circle cx="142" cy="194" r="1.1" fill="#fff"/>
+              <path d="M126 204q8 7 16 0" fill="none" stroke="#5c1a1a" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="118" cy="204" r="4" fill="#ffb3a0" opacity=".85"/>
+              <circle cx="150" cy="204" r="4" fill="#ffb3a0" opacity=".85"/>
+              <!-- tomat kanan -->
+              <circle cx="224" cy="180" r="20" fill="#e63946"/>
+              <ellipse cx="216" cy="172" rx="5.4" ry="7.2" fill="#ff8b8b" opacity=".8" transform="rotate(-28 216 172)"/>
+              <g transform="translate(224 162)" fill="#2f9e44">
+                <path d="M0 0q-12-6-15 1 7 7 15-1ZM0 0q12-6 15 1-7 7-15-1ZM0 0q-4-9-1-13 6 5 1 13ZM0 0q4-9 1-13-6 5-1 13Z"/>
+              </g>
+              <circle cx="217" cy="179" r="2.8" fill="#5c1a1a"/>
+              <circle cx="231" cy="179" r="2.8" fill="#5c1a1a"/>
+              <path d="M217 187q7 6 14 0" fill="none" stroke="#5c1a1a" stroke-width="3" stroke-linecap="round"/>
+              <!-- tomat kecil bawah -->
+              <circle cx="186" cy="216" r="15" fill="#e63946"/>
+              <ellipse cx="180" cy="210" rx="4" ry="5.2" fill="#ff8b8b" opacity=".8" transform="rotate(-28 180 210)"/>
+              <g transform="translate(186 203)" fill="#2f9e44">
+                <path d="M0 0q-9-5-12 1 6 5 12-1ZM0 0q9-5 12 1-6 5-12-1ZM0 0q-3-7-1-10 5 4 1 10ZM0 0q3-7 1-10-5 4-1 10Z"/>
+              </g>
+              <circle cx="181" cy="215" r="2.2" fill="#5c1a1a"/>
+              <circle cx="191" cy="215" r="2.2" fill="#5c1a1a"/>
+              <path d="M181 221q5 4 10 0" fill="none" stroke="#5c1a1a" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- WORTEL: 6 tahap -->
+            <g class="plant" id="carrotStage1">
+              <g transform="rotate(18 180 238)">
+                <ellipse cx="180" cy="238" rx="10.5" ry="6.8" fill="#d39a57" stroke="#8a5428" stroke-width="1.4"/>
+                <ellipse cx="174.5" cy="235" rx="3.2" ry="1.6" fill="#ffe0b0" opacity=".7"/>
+                <path d="M180 233q1 5 0 10" fill="none" stroke="#8a5428" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M173 238q2.5 2.5 5 0M182 238q2.5 2.5 5 0" fill="none" stroke="#5c3a1c" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="plant" id="carrotStage2">
+              <path d="M180 250q-4 14-14 22M180 250q0 18 4 28M180 250q8 12 16 16" fill="none" stroke="#f3e5cf" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M168 239q6-10 13-8l1 11-14 3Z" fill="#b9783f"/>
+              <path d="M192 240q-5-10-11-9l-1 11 12 4Z" fill="#9c6330"/>
+              <path d="M180 237q0-16 0-22" fill="none" stroke="#2fbf71" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M180 217q-10-8-17-4 4 9 17 4Z" fill="#43d17c"/>
+              <path d="M180 217q10-8 17-4-4 9-17 4Z" fill="#2fbf71"/>
+            </g>
+            <g class="plant" id="carrotStage3">
+              <path d="M180 248q-3-28 0-44" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round"/>
+              <g transform="translate(180 208)">
+                <path d="M0 0q-16-18-34-18 6 20 34 18Z" fill="#43d17c"/>
+                <path d="M0 0q16-20 34-20-6 22-34 20Z" fill="#2fbf71"/>
+                <path d="M0 0q-2-22 0-34 10 14 0 34Z" fill="#43d17c"/>
+              </g>
+              <circle cx="174" cy="224" r="3" fill="#14532d"/>
+              <circle cx="187" cy="224" r="3" fill="#14532d"/>
+              <path d="M174 233q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <g class="plant" id="carrotStage4">
+              <g transform="translate(180 244)">
+                <use href="#carrotFrond" transform="rotate(-42) scale(.88)"/>
+                <use href="#carrotFrond" transform="rotate(42) scale(.88)"/>
+                <use href="#carrotFrond" transform="rotate(-21) scale(.95)"/>
+                <use href="#carrotFrond" transform="rotate(21) scale(.95)"/>
+                <use href="#carrotFrond" transform="rotate(0) scale(1)"/>
+              </g>
+            </g>
+            <g class="plant" id="carrotStage5">
+              <g transform="translate(180 242)">
+                <use href="#carrotFrond" transform="rotate(-44) scale(1.02)"/>
+                <use href="#carrotFrond" transform="rotate(44) scale(1.02)"/>
+                <use href="#carrotFrond" transform="rotate(-22) scale(1.08)"/>
+                <use href="#carrotFrond" transform="rotate(22) scale(1.08)"/>
+                <use href="#carrotFrond" transform="rotate(0) scale(1.12)"/>
+              </g>
+              <path d="M158 244q-2-18 22-22 24 4 22 22-3 15-22 17-19-2-22-17Z" fill="#fb8500"/>
+              <path d="M164 240q2-10 8-14" fill="none" stroke="#ffbe76" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+              <path d="M160 249q20 8 40 0" fill="none" stroke="#d96500" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+              <circle cx="172" cy="242" r="3" fill="#5c3a1c"/>
+              <circle cx="188" cy="242" r="3" fill="#5c3a1c"/>
+              <circle cx="173" cy="241" r="1" fill="#fff"/>
+              <circle cx="189" cy="241" r="1" fill="#fff"/>
+              <path d="M173 250q7 6 14 0" fill="none" stroke="#5c3a1c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="163" cy="249" r="3.6" fill="#ffb3a0" opacity=".85"/>
+              <circle cx="197" cy="249" r="3.6" fill="#ffb3a0" opacity=".85"/>
+              <circle cx="146" cy="243" r="3.4" fill="#7d543c"/>
+              <circle cx="215" cy="247" r="3" fill="#6b4632"/>
+            </g>
+            <g class="plant" id="carrotStage6">
+              <g transform="translate(180 186)">
+                <use href="#carrotFrond" transform="rotate(-44) scale(1.12)"/>
+                <use href="#carrotFrond" transform="rotate(44) scale(1.12)"/>
+                <use href="#carrotFrond" transform="rotate(-22) scale(1.2)"/>
+                <use href="#carrotFrond" transform="rotate(22) scale(1.2)"/>
+                <use href="#carrotFrond" transform="rotate(0) scale(1.28)"/>
+              </g>
+              <path d="M152 196C150 164 210 164 208 196 206 236 192 282 180 316 168 282 154 236 152 196Z" fill="#fb8500"/>
+              <path d="M199 189q6 22-4 48" fill="none" stroke="#e06d00" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+              <path d="M160 204q18 6 38 0M163 225q15 5 30 0M168 247q10 4 22 0M172 269q7 3 15 0" fill="none" stroke="#d96500" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+              <path d="M161 192q5-15 22-17" fill="none" stroke="#ffbe76" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+              <circle cx="170" cy="199" r="3.6" fill="#5c3a1c"/>
+              <circle cx="190" cy="199" r="3.6" fill="#5c3a1c"/>
+              <circle cx="171.2" cy="197.8" r="1.2" fill="#fff"/>
+              <circle cx="191.2" cy="197.8" r="1.2" fill="#fff"/>
+              <path d="M170 210q10 8 20 0" fill="none" stroke="#5c3a1c" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="160" cy="209" r="4.4" fill="#ffb3a0" opacity=".85"/>
+              <circle cx="200" cy="209" r="4.4" fill="#ffb3a0" opacity=".85"/>
+              <circle cx="142" cy="232" r="4" fill="#6b4632"/>
+              <circle cx="224" cy="226" r="3.4" fill="#7d543c"/>
+              <circle cx="218" cy="238" r="2.6" fill="#59392a"/>
+              <circle cx="152" cy="318" r="3" fill="#6b4632"/>
+            </g>
+
+            <!-- kupu-kupu muncul saat tanaman selesai -->
+            <g id="butterflyWrap">
               <g transform="translate(-34 30)"><g id="butterfly">
                 <ellipse class="wing wl" cx="262" cy="96" rx="17" ry="11" fill="#8338ec" transform="rotate(-28 262 96)"/>
                 <ellipse class="wing wr" cx="294" cy="96" rx="17" ry="11" fill="#b388ff" transform="rotate(28 294 96)"/>
