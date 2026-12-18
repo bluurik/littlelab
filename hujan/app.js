@@ -133,9 +133,13 @@
     document.title = t.title + ' · Little Lab';
     $('title').textContent = t.title;
     $('subtitle').textContent = t.subtitle;
-    $('backLabel').textContent = t.back;
     $('btnTheme').setAttribute('aria-label', t.themeLabel);
-    $('btnLang').textContent = lang === 'id' ? 'EN' : 'ID';
+    var lbs = document.querySelectorAll('#langSwitch .lang-btn');
+    for (var i = 0; i < lbs.length; i++) {
+      var on = lbs[i].getAttribute('data-lang') === lang;
+      lbs[i].classList.toggle('on', on);
+      lbs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     $('speakLabel').textContent = t.speak;
     $('parentsTitle').textContent = t.parentsTitle;
     $('parentsText').textContent = t.parentsText;
@@ -164,8 +168,10 @@
     try { localStorage.setItem('littlelab.theme', theme); } catch (e) { /* abaikan */ }
     applyTheme();
   });
-  $('btnLang').addEventListener('click', function () {
-    lang = other();
+  document.getElementById('langSwitch').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lang]');
+    if (!b) return;
+    lang = b.getAttribute('data-lang');
     try { localStorage.setItem('littlelab.lang', lang); } catch (e) { /* abaikan */ }
     applyLang();
   });

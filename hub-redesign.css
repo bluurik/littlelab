@@ -635,3 +635,38 @@ html[data-theme="dark"] .wonder {
     animation: none;
   }
 }
+
+/* Love + Support Us pill; toggle tema lebih ringkas (2026-12-18) */
+.love-btn {
+  width: auto;
+  height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.love-label {
+  display: inline;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Toggle tema satu tombol: ikon mode aktif saja (2026-12-18) */
+.round-btn.theme-pill {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.theme-opt { width: auto; height: auto; background: none !important; box-shadow: none !important; color: inherit; }
+html[data-theme="light"] .theme-opt-moon { display: none; }
+html[data-theme="dark"] .theme-opt-sun { display: none; }
+#btnTheme .ico { width: 19px; height: 19px; }
+
+html[data-theme="dark"] .theme-opt-moon { color: #ffffff; }

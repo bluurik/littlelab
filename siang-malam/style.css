@@ -1,8 +1,8 @@
 /* Siang & Malam — Little Lab */
 :root {
   --bg: #05081a;
-  --ink: #f4f1e6;
-  --muted: #aab3d6;
+  --ink: #eaf1ff;
+  --muted: rgba(234, 241, 255, 0.64);
   --card: #111733;
   --line: rgba(140, 190, 255, 0.25);
   --gold: #ffd479;
@@ -10,8 +10,8 @@
 }
 html[data-theme="light"] {
   --bg: #f7f3ea;
-  --ink: #232038;
-  --muted: #5d5a78;
+  --ink: #1b2440;
+  --muted: rgba(27, 36, 64, 0.66);
   --card: #fffdf6;
   --line: rgba(70, 110, 180, 0.3);
   --gold: #b97e10;
@@ -141,4 +141,24 @@ html[data-theme="light"] .lang-btn.on { background: #ffc94f; color: #3a2a00; }
 
 @media (prefers-reduced-motion: reduce) {
   .rays, .tw { animation: none; }
+}
+
+/* Background gradasi lembut mengikuti Hewan/Alfabet & homepage (2026-12-18) */
+:root {
+  --bg-1: rgba(255, 196, 90, 0.14);
+  --bg-2: rgba(72, 180, 150, 0.13);
+  --bg-3: rgba(64, 88, 190, 0.26);
+}
+html[data-theme="light"] {
+  --bg-1: rgba(255, 200, 90, 0.40);
+  --bg-2: rgba(110, 205, 165, 0.32);
+  --bg-3: rgba(120, 150, 255, 0.24);
+}
+body {
+  background:
+    radial-gradient(900px 620px at 8% 0%, var(--bg-1), transparent 62%),
+    radial-gradient(900px 640px at 96% 6%, var(--bg-2), transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, var(--bg-3), transparent 66%),
+    var(--bg);
+  background-attachment: fixed;
 }

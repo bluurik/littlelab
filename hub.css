@@ -7,7 +7,7 @@
 html[data-theme="dark"] {
   --ink: #eaf1ff;
   --soft: rgba(234, 241, 255, 0.82);
-  --muted: rgba(234, 241, 255, 0.62);
+  --muted: rgba(234, 241, 255, 0.64);
   --faint: rgba(234, 241, 255, 0.40);
   --glass: rgba(255, 255, 255, 0.07);
   --glass-hi: rgba(255, 255, 255, 0.12);
@@ -65,7 +65,7 @@ html[data-theme="dark"] {
 html[data-theme="light"] {
   --ink: #1b2440;
   --soft: rgba(27, 36, 64, 0.84);
-  --muted: rgba(27, 36, 64, 0.64);
+  --muted: rgba(27, 36, 64, 0.66);
   --faint: rgba(27, 36, 64, 0.50);
   --glass: rgba(255, 255, 255, 0.72);
   --glass-hi: #ffffff;

@@ -5,9 +5,9 @@
 :root,
 html[data-theme="dark"] {
   --bg: #05081a;
-  --ink: #f4f1e6;
+  --ink: #eaf1ff;
   --soft: rgba(244, 241, 230, 0.86);
-  --muted: #aab3d6;
+  --muted: rgba(234, 241, 255, 0.64);
   --faint: rgba(244, 241, 230, 0.5);
   --card: #111733;
   --panel: rgba(255, 255, 255, 0.055);
@@ -32,9 +32,9 @@ html[data-theme="dark"] {
 
 html[data-theme="light"] {
   --bg: #f7f3ea;
-  --ink: #232038;
+  --ink: #1b2440;
   --soft: rgba(35, 32, 56, 0.86);
-  --muted: #5d5a78;
+  --muted: rgba(27, 36, 64, 0.66);
   --faint: rgba(35, 32, 56, 0.52);
   --card: #fffdf6;
   --panel: rgba(255, 255, 255, 0.72);
@@ -514,4 +514,33 @@ html[data-theme="light"] .round-btn .ico-moon { display: block; }
   .mini:active,
   .say-pill:active,
   .say-ex:active { transform: none; }
+}
+
+/* Background gradasi lembut mengikuti Hewan/Alfabet & homepage (2026-12-18) */
+:root {
+  --bg-1: rgba(255, 196, 90, 0.14);
+  --bg-2: rgba(72, 180, 150, 0.13);
+  --bg-3: rgba(64, 88, 190, 0.26);
+}
+html[data-theme="light"] {
+  --bg-1: rgba(255, 200, 90, 0.40);
+  --bg-2: rgba(110, 205, 165, 0.32);
+  --bg-3: rgba(120, 150, 255, 0.24);
+}
+body {
+  background:
+    radial-gradient(900px 620px at 8% 0%, var(--bg-1), transparent 62%),
+    radial-gradient(900px 640px at 96% 6%, var(--bg-2), transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, var(--bg-3), transparent 66%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Bingkai pemisah area simulasi (2026-12-18) */
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--glass);
+  padding: 18px 14px 14px;
+  margin-top: 6px;
 }

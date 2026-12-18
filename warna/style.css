@@ -1,7 +1,7 @@
 :root {
-  --bg: #0b1026;
+  --bg: #05081a;
   --ink: #eaf1ff;
-  --muted: #a8b3d9;
+  --muted: rgba(234, 241, 255, 0.64);
   --glass: rgba(255, 255, 255, .07);
   --glass-hi: rgba(255, 255, 255, .14);
   --line: rgba(255, 255, 255, .16);
@@ -11,7 +11,7 @@
 [data-theme="light"] {
   --bg: #f7f3ea;
   --ink: #1b2440;
-  --muted: #5a6480;
+  --muted: rgba(27, 36, 64, 0.66);
   --glass: rgba(27, 36, 64, .05);
   --glass-hi: rgba(27, 36, 64, .1);
   --line: rgba(27, 36, 64, .16);
@@ -128,4 +128,50 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3
   .big-flask .eye, .big-flask.wiggle svg, #bubbles circle.rise { animation: none; }
   #liquid { transition: none; }
   .picker { transition: none; }
+}
+
+/* Background gradasi lembut mengikuti Hewan/Alfabet & homepage (2026-12-18) */
+:root {
+  --bg-1: rgba(255, 196, 90, 0.14);
+  --bg-2: rgba(72, 180, 150, 0.13);
+  --bg-3: rgba(64, 88, 190, 0.26);
+}
+html[data-theme="light"] {
+  --bg-1: rgba(255, 200, 90, 0.40);
+  --bg-2: rgba(110, 205, 165, 0.32);
+  --bg-3: rgba(120, 150, 255, 0.24);
+}
+body {
+  background:
+    radial-gradient(900px 620px at 8% 0%, var(--bg-1), transparent 62%),
+    radial-gradient(900px 640px at 96% 6%, var(--bg-2), transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, var(--bg-3), transparent 66%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Header brand mengikuti app lain (2026-12-18) */
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #141b3d; border: 1px solid var(--line); }
+.subbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 16px; }
+.lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.toggles { display: flex; align-items: center; gap: 8px; flex: none; }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.round-btn .ico-moon { display: none; }
+html[data-theme="light"] .round-btn .ico-sun { display: none; }
+html[data-theme="light"] .round-btn .ico-moon { display: block; }
+html[data-theme="dark"] .round-btn .ico-moon { display: none; }
+html[data-theme="dark"] .round-btn .ico-sun { display: block; }
+
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang .lang-btn { border: 0; border-radius: 0; background: transparent; color: var(--muted); min-width: 44px; min-height: 44px; padding: 9px 13px; font-size: 0.85rem; }
+.lang .lang-btn.on { background: #ffc94f; color: #3a2a00; }
+
+/* Bingkai pemisah area simulasi (2026-12-18) */
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--glass);
+  padding: 18px 14px 14px;
+  margin-top: 6px;
 }
