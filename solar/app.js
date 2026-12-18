@@ -823,6 +823,10 @@ function unfocus() {
 }
 
 /* kartu boleh diketuk untuk menutup, dan bisa digeser kalau isinya panjang */
+document.getElementById('cardClose').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (state.focused) { unfocus(); note(392, { dur: 0.3, vol: 0.05 }); }
+});
 card.addEventListener('click', (e) => {
   // jangan tutup kartu saat orang tua menekan tombol speaker
   if (e.target?.closest?.('.say-btn')) return;
