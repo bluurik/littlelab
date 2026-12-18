@@ -284,6 +284,21 @@ function speakText(text, code, btn) {
   }
 }
 
+/* Rekaman asli dari CDN (bukan TTS): huruf/1-28.m4a + fathah/1-28.m4a */
+let recAudio = null;
+function playRecording(kind, index, btn) {
+  stopSpeech();
+  try {
+    if (recAudio) { recAudio.pause(); recAudio.currentTime = 0; }
+    recAudio = new Audio('https://cdn.littlelab.my.id/hijaiyah/audio/' + kind + '/' + (index + 1) + '.m4a');
+    if (btn) { activeSayBtn = btn; btn.classList.add('speaking'); }
+    recAudio.onended = clearSayState;
+    recAudio.onerror = clearSayState;
+    recAudio.play();
+    return true;
+  } catch (e) { clearSayState(); return false; }
+}
+
 /* ---------------------------------------------------------- */
 /* 6. GRID                                                    */
 /* ---------------------------------------------------------- */
@@ -434,7 +449,7 @@ gridEl.addEventListener('click', (e) => {
 dSayMain.addEventListener('click', () => {
   const a = LETTERS[openIndex];
   if (!a) return;
-  speakText(a.name[lang], lang, dSayMain);
+  playRecording(ummiMode === 'fathah' ? 'fathah' : 'huruf', openIndex, dSayMain);
 });
 
 dPron.addEventListener('click', (e) => {
@@ -442,8 +457,7 @@ dPron.addEventListener('click', (e) => {
   if (!btn) return;
   const a = LETTERS[openIndex];
   if (!a) return;
-  if (findVoice('ar')) speakText(a.sayAr, 'ar', btn);
-  else speakText(a.name[lang], lang, btn);
+  playRecording('huruf', openIndex, btn);
 });
 
 dFathah.addEventListener('click', (e) => {
@@ -451,8 +465,7 @@ dFathah.addEventListener('click', (e) => {
   if (!btn) return;
   const a = LETTERS[openIndex];
   if (!a) return;
-  if (findVoice('ar')) speakText(a.fathahAr, 'ar', btn);
-  else speakText(a.fathah, lang, btn);
+  playRecording('fathah', openIndex, btn);
 });
 
 dClose.addEventListener('click', () => {

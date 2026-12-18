@@ -14,6 +14,16 @@
       "permanent": true
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(panduan|ketentuan|privasi|donasi).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
       "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)",
       "destination": "/:dir/",
       "permanent": true

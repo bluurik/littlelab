@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 · Little Lab</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<script>
+(function(){try{var t=localStorage.getItem('littlelab.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var l=localStorage.getItem('littlelab.lang');if(l==='id'||l==='en')document.documentElement.lang=l;}catch(e){}})();
+</script>
+<style>
+:root{--bg:#f7f3ea;--ink:#1b2440;--muted:rgba(27,36,64,.66);--glass:rgba(255,255,255,.55);--line:rgba(27,36,64,.14)}
+html[data-theme="dark"]{--bg:#05081a;--ink:#eaf1ff;--muted:rgba(234,241,255,.64);--glass:rgba(255,255,255,.06);--line:rgba(234,241,255,.16)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:
+radial-gradient(900px 620px at 8% 0%,rgba(255,200,90,.40),transparent 60%),
+radial-gradient(900px 640px at 96% 6%,rgba(110,205,165,.32),transparent 60%),
+radial-gradient(1000px 700px at 50% 112%,rgba(120,150,255,.24),transparent 60%),
+var(--bg);background-attachment:fixed}
+html[data-theme="dark"] body{background:
+radial-gradient(900px 620px at 8% 0%,rgba(255,196,90,.14),transparent 60%),
+radial-gradient(900px 640px at 96% 6%,rgba(72,180,150,.13),transparent 60%),
+radial-gradient(1000px 700px at 50% 112%,rgba(64,88,190,.26),transparent 60%),
+var(--bg);background-attachment:fixed}
+.card{max-width:440px;width:100%;text-align:center;border:1px solid var(--line);border-radius:28px;background:var(--glass);padding:36px 28px}
+.mascot{width:110px;height:110px;margin:0 auto 8px;color:var(--ink)}
+h1{font-size:3rem;margin:0;letter-spacing:.02em}
+p{color:var(--muted);line-height:1.55;margin:10px 0 22px}
+a.btn{display:inline-block;min-height:48px;padding:13px 26px;border-radius:999px;background:#ffc94f;color:#3a2a00;font-weight:800;text-decoration:none}
+a.btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<main class="card">
+<svg class="mascot" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M42 12h16M46 12v22L28 78a8 8 0 0 0 7 12h30a8 8 0 0 0 7-12L54 34V12" />
+<path d="M36 62h28l6 16a8 8 0 0 1-7 12H37a8 8 0 0 1-7-12Z" fill="#2fbf71" stroke="none" opacity=".85"/>
+<circle cx="44" cy="74" r="2.6" fill="currentColor" stroke="none"/>
+<circle cx="56" cy="74" r="2.6" fill="currentColor" stroke="none"/>
+<path d="M45 82q5 4 10 0"/>
+<circle cx="47" cy="52" r="3" fill="#2fbf71" stroke="none"/>
+<circle cx="56" cy="44" r="2.2" fill="#2fbf71" stroke="none"/>
+</svg>
+<h1>404</h1>
+<p id="msg">Hmm, this page wandered off. Let's go back and play.</p>
+<a class="btn" href="/" id="homeBtn">Back to Little Lab</a>
+</main>
+<script>
+(function(){try{if(localStorage.getItem('littlelab.lang')==='id'){document.getElementById('msg').textContent='Hmm, halaman ini nyasar. Ayo kembali main.';document.getElementById('homeBtn').textContent='Kembali ke Little Lab';}}catch(e){}})();
+</script>
+</body>
+</html>
