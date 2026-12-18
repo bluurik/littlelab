@@ -14,20 +14,22 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | Folder | App | Status |
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
-| `hewan/` | Mengenal Hewan (65 hewan, tab Semua + 4 kelompok; foto, nama, cara baca, speaker ID/EN, fakta; mode terang/gelap, ID/EN) | ✅ siap |
-| `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, contoh, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
-| `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, speaker ID/EN/Arab, mode terang/gelap, ID/EN) | ✅ siap |
-| `bulan/` | Fase Bulan (8 fase, Bulan SVG diketuk/digeser, fase malam ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
+| `hewan/` | Mengenal Hewan (tab Semua + 4 kelompok; foto dari CDN, nama, cara baca, speaker ID/EN, fakta; mode Jelajah + Tebak Bayangan foto buram; mode terang/gelap, ID/EN) | ✅ siap |
+| `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, kata contoh bisa diputar ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
+| `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, bunyi huruf + fathah rekaman asli dari CDN, mode terang/gelap, ID/EN) | ✅ siap |
+| `bulan/` | Fase Bulan (8 fase animasi otomatis bisa dijeda, fase malam ini, Kalender Bulan Ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `angka/` | Angka & Hitung (1–10, ketuk untuk menghitung, speaker ID/EN) | ✅ siap |
 | `bentuk/` | Bentuk di Sekitar Kita (8 bentuk + contoh sehari-hari, speaker ID/EN) | ✅ siap |
 | `habitat/` | Hewan & Rumahnya (jelajah + tebak habitat hutan/laut/padang rumput/kutub, latar foto asli) | ✅ siap |
-| `warna/` | Campur Warna (labu maskot, merah/kuning/biru jadi oranye/hijau/ungu) | ✅ siap |
+| `warna/` | Campur Warna (5 warna termasuk putih/hitam, campur sampai 3 warna, mode Tebak, koleksi pelangi) | ✅ siap |
 | `siang-malam/` | Siang & Malam (Bumi berputar, rumah masuk sisi gelap lampu menyala) | ✅ siap |
 | `tenggelam/` | Tenggelam atau Mengapung (tebak dulu, 8 benda, tanpa skor) | ✅ siap |
 | `cuaca/` | Cuaca Hari Ini (cerah/berawan/hujan/petir/pelangi) | ✅ siap |
 | `hujan/` | Hujan dari Mana? (siklus air 5 tahap diketuk berurutan: matahari → uap → awan → hujan → genangan; bilingual, tanpa skor, reduced-motion) | ✅ siap |
 | `tanam/` | Tanam & Tumbuh (siram + sinar matahari, biji sampai bunga mekar) | ✅ siap |
 | `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
+| `sampah/` | Pilah Sampah (organik vs anorganik, ketuk tong atau geser benda, tanpa skor) | ✅ siap |
+| `cetak/` | Halaman Cetak (kartu hewan/alfabet/angka/bentuk siap cetak A4; di menu hamburger) | ✅ siap |
 
 ### Halaman untuk orang tua
 
@@ -39,7 +41,15 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | [`donasi.html`](donasi.html) | Dukungan dan donasi |
 
 Semua halaman tersedia dalam **Indonesia dan English**, punya tombol tema
-terang/gelap, dan bisa dibuka langsung dari hub.
+terang/gelap, dan bisa dibuka langsung dari hub. Pengunjung baru mulai dari
+mode terang + English; pilihan tersimpan dihormati.
+
+Foto hewan, audio sapaan, dan rekaman Hijaiyah dimuat dari CDN
+`cdn.littlelab.my.id` (bukan dari repo), jadi butuh internet. Timer waktu
+bermain otomatis (`timer.js`): sesi 20 menit lalu layar istirahat 2 jam,
+tersimpan di `localStorage` (`littlelab.timer`); orang tua membuka kunci
+dengan menahan tombol Orang tua 3 detik + soal hitung. Kontak:
+`contact@littlelab.my.id`; donasi QRIS Meiword lewat tombol Support Us.
 
 ## Tema & bahasa
 
@@ -64,14 +74,11 @@ Contoh kata Indonesia/English memakai objek yang sama supaya satu ilustrasi
 SVG cocok untuk kedua bahasa. Di **Huruf Hijaiyah**, grid tampil dari kanan ke
 kiri dengan urutan Alif–Ya dan mode **Huruf** / **Fathah** yang mengikuti alur
 umum Metode Ummi Jilid 1. Speaker utama mengucapkan nama Latin sesuai bahasa
-aktif; tombol speaker di baris cara baca mencoba voice Arab (`ar-SA`) bila
-perangkat menyediakannya, lalu kembali ke nama Latin kalau voice Arab tidak
-tersedia. Baris fathah punya speaker sendiri yang mengucapkan bacaan fathah
-dengan voice Arab, atau bunyi pendeknya (`a`, `ba`, `ta`, ...) dengan voice
-bahasa aktif.
+aktif; bunyi huruf dan fathah adalah **rekaman suara asli** dari CDN
+(`cdn.littlelab.my.id/hijaiyah/audio/huruf/1–28.m4a` dan `.../fathah/1–28.m4a`),
+bukan TTS.
 
-Suara memakai **Web Speech API** (voice bawaan browser/perangkat), bukan file
-MP3. Jadi tidak ada audio yang perlu diunduh dan app tetap ringan. Kualitas dan
+Suara selain Hijaiyah memakai **Web Speech API** (voice bawaan browser/perangkat). Kualitas dan
 ketersediaan voice tergantung perangkat; kalau voice Indonesia/Inggris belum
 terpasang, browser memakai voice default. Panduan cara baca tetap ditampilkan
 sebagai teks, jadi app tetap bisa dipakai kalau suara tidak tersedia.
@@ -166,7 +173,7 @@ aset lokal disimpan untuk mode offline setelah kunjungan pertama. File
 lokal di perangkat juga tetap bisa dibuka langsung tanpa internet.
 
 Halaman Donasi memakai QRIS Meiword (`qris-meiword.png`, merchant
-`meiword_id`, nominal bebas) dan kontak email `info@meiword.id`. Hub juga
+`meiword_id`, nominal bebas) dan kontak email `contact@littlelab.my.id`. Hub juga
 menautkan Meiword Little (`meiword.id/little`) dan Meiword Spell
 (`meiword.id/spell`) sebagai tile game di halaman depan.
 

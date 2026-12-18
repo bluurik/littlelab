@@ -1319,6 +1319,20 @@ function closeDetail() {
   }, 230);
 }
 
+const ANIMAL_SOUNDS = new Set(["anjing", "ayam", "babi", "bebek", "burung-hantu", "domba", "gajah", "jangkrik", "kambing", "katak", "kucing", "kuda", "kuda-nil", "lebah", "monyet", "sapi", "serigala", "singa"]);
+let animalAudio = null;
+function playAnimalSound(a, btn) {
+  stopSpeech();
+  try {
+    if (animalAudio) { animalAudio.pause(); animalAudio.currentTime = 0; }
+    animalAudio = new Audio('https://cdn.littlelab.my.id/hewan/suara/' + a.id + '.mp3');
+    if (btn) btn.classList.add('speaking');
+    animalAudio.onended = () => btn && btn.classList.remove('speaking');
+    animalAudio.onerror = () => btn && btn.classList.remove('speaking');
+    animalAudio.play();
+  } catch (e) {}
+}
+
 function renderDetail() {
   const a = viewList[openIndex];
   if (!a) return;
@@ -1357,6 +1371,19 @@ function renderDetail() {
   }
 
   dFact.textContent = a.fact[lang];
+  const oldSoundBtn = document.getElementById('dSoundBtn');
+  if (oldSoundBtn) oldSoundBtn.remove();
+  if (ANIMAL_SOUNDS.has(a.id)) {
+    const sb = document.createElement('button');
+    sb.id = 'dSoundBtn';
+    sb.type = 'button';
+    sb.className = 'say';
+    sb.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:#ffc94f;color:#3a2a00;font:800 15px system-ui,sans-serif;cursor:pointer;margin:14px auto 4px';
+    sb.innerHTML = '<span style="display:inline-flex;width:20px;height:20px;flex:0 0 auto">' + SAY_SVG.replace('<svg ', '<svg width="20" height="20" ') + '</span><span>' + (lang === 'id' ? 'Dengar suaranya' : 'Hear its sound') + '</span>';
+    sb.setAttribute('aria-label', (lang === 'id' ? 'Dengar suara ' : 'Hear the sound of ') + main);
+    sb.addEventListener('click', () => playAnimalSound(a, sb));
+    dFact.after(sb);
+  }
 
   const info = [[group.icon, group.label[lang]]].concat(a.info[lang]);
   dChips.innerHTML = info.map(([icon, text]) => `

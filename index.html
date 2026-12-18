@@ -935,7 +935,32 @@
         </button>
       </article>
 
-      <!-- 17. Meiword Little -->
+      <!-- 17. Suara Apa Itu? -->
+      <article class="app-card suara" data-cat="play">
+        <a class="app suara" href="/suara/">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 160 112">
+              <path d="M38 44h18l34-26v76L56 68H38Z" fill="#ffc94f" />
+              <rect x="34" y="42" width="10" height="28" rx="4" fill="#f0b90b" />
+              <path d="M102 38a26 26 0 0 1 0 36" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round" />
+              <path d="M116 26a42 42 0 0 1 0 60" fill="none" stroke="#3a86ff" stroke-width="7" stroke-linecap="round" />
+              <text x="52" y="66" font-size="30" font-weight="800" fill="#3a2a00" text-anchor="middle">?</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h2 data-i18n="suaraTitle">Suara Apa Itu?</h2>
+            <span class="app-meta" data-i18n="suaraMeta">Tebak bunyi hewan · kendaraan</span>
+          </div>
+        </a>
+        <button class="card-speak" type="button" data-speak-key="suaraTitle" aria-label="Dengarkan Suara Apa Itu?">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- 18. Meiword Little -->
       <article class="app-card little" data-cat="play">
         <a class="app little" href="https://www.meiword.id/little" target="_blank" rel="noopener">
           <div class="card-art" aria-hidden="true">
@@ -1091,6 +1116,7 @@
         <a href="/ketentuan"><span data-i18n="termsTitle">Ketentuan</span></a>
         <a href="/privasi"><span data-i18n="privacyTitle">Privasi</span></a>
         <a href="/donasi"><span data-i18n="donateTitle">Donasi</span></a>
+        <a href="https://github.com/bluurik/littlelab" target="_blank" rel="noopener" aria-label="GitHub Little Lab" title="GitHub Little Lab" style="display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.27.41 1.53 1.22 2.27-.01 1.63-.01 3.3 0 2.34-.01.55-.01 1.01.79 1.01.55v3.9c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       </nav>
     </div>
     <p class="made"><span data-i18n="madeLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></p>
@@ -1099,5 +1125,6 @@
   </footer>
 
   <script src="hub.js"></script>
+<script src="/timer.js"></script>
 </body>
 </html>

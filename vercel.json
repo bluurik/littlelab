@@ -19,17 +19,32 @@
       "permanent": true
     },
     {
-      "source": "/:page(panduan|ketentuan|privasi|donasi).html",
-      "destination": "/:page",
+      "source": "/panduan.html",
+      "destination": "/panduan",
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)",
+      "source": "/ketentuan.html",
+      "destination": "/ketentuan",
+      "permanent": true
+    },
+    {
+      "source": "/privasi.html",
+      "destination": "/privasi",
+      "permanent": true
+    },
+    {
+      "source": "/donasi.html",
+      "destination": "/donasi",
+      "permanent": true
+    },
+    {
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|solar|suara|tanam|tenggelam|warna)",
       "destination": "/:dir/",
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|solar|tanam|tenggelam|warna)/index.html",
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|solar|suara|tanam|tenggelam|warna)/index.html",
       "destination": "/:dir/",
       "permanent": true
     }
