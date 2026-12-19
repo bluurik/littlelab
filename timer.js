@@ -197,6 +197,23 @@
     }
   }
 
+
+  /* Anak menekan lama teks: cegah seleksi, menu salin, dan lompat ke pencarian. */
+  try {
+    var st = document.createElement('style');
+    st.textContent = 'html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
+      'img{-webkit-user-drag:none;user-drag:none}' +
+      'input,textarea{-webkit-user-select:text;user-select:text}';
+    (document.head || document.documentElement).appendChild(st);
+    document.addEventListener('contextmenu', function (e) {
+      if (!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault();
+    });
+    document.addEventListener('selectstart', function (e) {
+      if (!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  } catch (e) { /* abaikan */ }
+
   window.LittleLabTimer = {
     start: function () {
       save({ endsAt: Date.now() + PLAY_MS, restUntil: 0 });

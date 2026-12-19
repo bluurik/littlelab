@@ -70,6 +70,15 @@
       donateTitle: 'Donasi',
       feedbackTitle: 'Kirim Masukan',
       supportTitle: 'Dukung Kami',
+      installTitle: 'Pasang App',
+      installClose: 'Mengerti',
+      installIos: ['Ketuk tombol Bagikan di Safari', 'Gulir lalu pilih Tambah ke Layar Utama', 'Ketuk Tambah, ikon Little Lab muncul di layar utama'],
+      installAndroid: ['Ketuk menu titik tiga di Chrome', 'Pilih Pasang aplikasi atau Tambahkan ke layar utama', 'Ketuk Pasang, ikon Little Lab muncul di layar utama'],
+      installDone: 'Little Lab sudah terpasang di perangkat ini.',
+      meiwordConfirmTitle: 'Pindah ke Meiword?',
+      meiwordConfirmText: 'Kamu akan meninggalkan Little Lab dan membuka {name} di meiword.id.',
+      meiwordGo: 'Ya, pindah',
+      meiwordStay: 'Tetap di Little Lab',
       littleTitle: 'Meiword Little',
       littleMeta: 'Flashcard Inggris · usia 3-6 · di meiword.id',
       spellTitle: 'Meiword Spell',
@@ -147,6 +156,15 @@
       donateTitle: 'Donate',
       feedbackTitle: 'Send Feedback',
       supportTitle: 'Support Us',
+      installTitle: 'Install App',
+      installClose: 'Got it',
+      installIos: ['Tap the Share button in Safari', 'Scroll and choose Add to Home Screen', 'Tap Add, the Little Lab icon appears on your home screen'],
+      installAndroid: ['Tap the three-dot menu in Chrome', 'Choose Install app or Add to Home screen', 'Tap Install, the Little Lab icon appears on your home screen'],
+      installDone: 'Little Lab is already installed on this device.',
+      meiwordConfirmTitle: 'Go to Meiword?',
+      meiwordConfirmText: 'You will leave Little Lab and open {name} on meiword.id.',
+      meiwordGo: 'Yes, go',
+      meiwordStay: 'Stay in Little Lab',
       littleTitle: 'Meiword Little',
       littleMeta: 'English flashcards · ages 3-6 · on meiword.id',
       spellTitle: 'Meiword Spell',
@@ -412,6 +430,69 @@
   });
 
   applyLang();
+
+
+
+  /* Konfirmasi sebelum pindah ke Meiword (tautan keluar). */
+  var meiwordModal = document.getElementById('meiwordModal');
+  var meiwordUrl = null;
+  document.querySelectorAll('a.app.little, a.app.spell').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      meiwordUrl = a.href;
+      var t = TEXT[lang] || TEXT.id;
+      var name = a.querySelector('h2') ? a.querySelector('h2').textContent : 'Meiword';
+      document.getElementById('meiwordText').textContent = t.meiwordConfirmText.replace('{name}', name);
+      meiwordModal.hidden = false;
+      document.getElementById('meiwordStay').focus();
+    });
+  });
+  if (meiwordModal) {
+    document.getElementById('meiwordGo').addEventListener('click', function () {
+      meiwordModal.hidden = true;
+      if (meiwordUrl) window.open(meiwordUrl, '_blank', 'noopener');
+    });
+    document.getElementById('meiwordStay').addEventListener('click', function () { meiwordModal.hidden = true; });
+    meiwordModal.addEventListener('click', function (e) { if (e.target === meiwordModal) meiwordModal.hidden = true; });
+  }
+
+  /* Pasang App: Android pakai prompt bawaan, iPhone panduan manual. */
+  var deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  window.addEventListener('appinstalled', function () { deferredInstall = null; });
+  var btnInstall = document.getElementById('btnInstall');
+  var installModal = document.getElementById('installModal');
+  var installSteps = document.getElementById('installSteps');
+  function showInstallSteps() {
+    var t = TEXT[lang] || TEXT.id;
+    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    installSteps.innerHTML = '';
+    var items = standalone ? [t.installDone] : (isIos ? t.installIos : t.installAndroid);
+    items.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      installSteps.appendChild(li);
+    });
+    installModal.hidden = false;
+    document.getElementById('installClose').focus();
+  }
+  if (btnInstall) btnInstall.addEventListener('click', function () {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () { deferredInstall = null; });
+    } else {
+      showInstallSteps();
+    }
+  });
+  if (installModal) {
+    document.getElementById('installClose').addEventListener('click', function () { installModal.hidden = true; });
+    installModal.addEventListener('click', function (e) { if (e.target === installModal) installModal.hidden = true; });
+  }
 
   if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {

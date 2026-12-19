@@ -1,10 +1,10 @@
-/* Little Lab service worker v3.
+/* Little Lab service worker v4.
    Clean URLs only (no .html), no local audio (CDN now), no og-image precache.
    HTML: network-first. Static same-origin: cache-first.
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;
@@ -82,7 +82,8 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CDN_CACHE);
       const hit = await cache.match(req);
       if (hit) return hit;
-      const res = await fetch(req);
+      let res;
+      try { res = await fetch(req); } catch (e) { return Response.error(); }
       if (res && (res.ok || res.type === 'opaque')) {
         cache.put(req, res.clone()).then(() => trimCache(CDN_CACHE, CDN_MAX_ENTRIES));
       }

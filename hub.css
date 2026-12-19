@@ -549,14 +549,14 @@ a.app:active { transform: scale(0.985); }
   -webkit-backdrop-filter: blur(16px);
 }
 html[data-theme="dark"] .menu-panel { background: rgba(18, 24, 54, 0.96); }
-.menu-panel a {
+.menu-panel a, .menu-panel button {
   display: flex; align-items: center; gap: 11px;
   min-height: 44px; padding: 11px 12px; border-radius: 12px;
   color: var(--ink); text-decoration: none;
   font-size: 15px; font-weight: 700;
 }
-.menu-panel a svg { color: var(--gold); flex: none; }
-.menu-panel a:hover { background: var(--glass); }
+.menu-panel a svg, .menu-panel button svg { color: var(--gold); flex: none; }
+.menu-panel a:hover, .menu-panel button:hover { background: var(--glass); }
 .menu-panel a:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .menu-panel hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
 
@@ -677,3 +677,12 @@ html[data-theme="light"] .love-btn:hover { color: #851635; }
   .love-btn { width: 44px; padding: 0; gap: 0; }
   .love-btn .love-label { display: none; }
 }
+
+.menu-panel button { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.install-modal { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 20px; background: rgba(5,8,26,.55); }
+.install-modal[hidden] { display: none; }
+.install-card { max-width: 380px; width: 100%; border-radius: 22px; padding: 24px; background: var(--surface, #fff); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+html[data-theme="dark"] .install-card { background: #141b3d; }
+.install-card h2 { margin: 0 0 10px; font-size: 1.25rem; }
+.install-card ol { margin: 0 0 16px; padding-left: 22px; line-height: 1.65; }
+.install-card button { border: 0; border-radius: 999px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; background: var(--gold, #f59e0b); color: #1b2440; }
