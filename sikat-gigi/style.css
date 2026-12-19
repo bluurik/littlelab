@@ -65,9 +65,10 @@ html[data-theme="light"] .bg { opacity: 0.5; }
   border: 1px solid var(--line); background: var(--card); color: var(--ink);
   display: grid; place-items: center; cursor: pointer;
 }
-.round-btn .ico-moon { display: none; }
-html[data-theme="light"] .round-btn .ico-sun { display: none; }
-html[data-theme="light"] .round-btn .ico-moon { display: block; }
+/* Ikon tema = mode AKTIF (sama seperti homepage): terang=matahari, gelap=bulan putih. */
+#btnTheme .ico-sun, #btnTheme .ico-moon { display: none; }
+html[data-theme="light"] #btnTheme .ico-sun { display: block; }
+html[data-theme="dark"] #btnTheme .ico-moon { display: block; color: #ffffff; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .lang-btn {
   display: grid; place-items: center; min-width: 44px; min-height: 44px;

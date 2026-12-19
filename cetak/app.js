@@ -5,6 +5,7 @@ var T = {
     title: 'Halaman Cetak',
     subtitle: 'Pilih set, lalu cetak kartunya di kertas A4.',
     print: 'Cetak Kartu',
+    themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap',
     parentTitle: 'Untuk orang tua',
     parentText: 'Cetak di kertas A4, lalu gunting mengikuti garis putus-putus. Kartunya bisa ditempel di dinding, dimainkan tebak nama, atau dibawa saat jalan-jalan. Untuk awet, tempel di karton atau laminasi.',
     sets: { hewan: 'Hewan', alfabet: 'Alfabet', angka: 'Angka', bentuk: 'Bentuk' }
@@ -13,6 +14,7 @@ var T = {
     title: 'Printables',
     subtitle: 'Pick a set, then print the cards on A4 paper.',
     print: 'Print Cards',
+    themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
     parentTitle: 'For parents',
     parentText: 'Print on A4 paper, then cut along the dashed lines. Stick the cards on the wall, play name-guessing, or take them on a walk. For durability, glue them on cardboard or laminate them.',
     sets: { hewan: 'Animals', alfabet: 'Alphabet', angka: 'Numbers', bentuk: 'Shapes' }
@@ -190,6 +192,7 @@ function render() {
 
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
+  $('btnTheme').setAttribute('aria-label', theme === 'dark' ? T[lang].themeToLight : T[lang].themeToDark);
 }
 
 $('btnTheme').addEventListener('click', function () {
@@ -203,6 +206,7 @@ document.getElementById('langSwitch').addEventListener('click', function (e) {
   lang = b.getAttribute('data-lang');
   try { localStorage.setItem('littlelab.lang', lang); } catch (err) { /* abaikan */ }
   render();
+  applyTheme();
 });
 $('btnPrint').addEventListener('click', function () { window.print(); });
 

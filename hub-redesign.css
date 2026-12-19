@@ -54,34 +54,6 @@ html[data-theme="dark"] .stars {
   max-width: 760px;
   margin-bottom: 6px;
 }
-
-.love-btn {
-  box-shadow: var(--pill-shadow);
-}
-
-/* Pill toggle tema [sun | moon] */
-.round-btn.theme-pill {
-  width: auto;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 4px;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  border-radius: 999px;
-}
-#btnTheme .ico {
-  display: block;
-}
-.theme-opt {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--muted);
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
 html[data-theme="light"] .theme-opt-sun,
 html[data-theme="dark"] .theme-opt-moon {
   background: linear-gradient(180deg, #ffe29a, #ffc94f);
@@ -398,8 +370,6 @@ html[data-theme="dark"] .app-card a.app:hover {
   top: 10px;
   right: 10px;
   z-index: 3;
-  width: 34px;
-  height: 34px;
   padding: 0;
   display: grid;
   place-items: center;
@@ -571,18 +541,6 @@ html[data-theme="dark"] .wonder {
   gap: 4px 18px;
 }
 
-.made {
-  background: var(--made-pill-bg);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: var(--made-pill-ink);
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(245, 185, 66, 0.26);
-}
-.made strong {
-  color: #1f1400;
-  font-weight: 900;
-}
-
 /* --- Responsif HP kecil --- */
 @media (max-width: 520px) {
   .grid {
@@ -647,6 +605,7 @@ html[data-theme="dark"] .wonder {
 
 /* Love + Support Us pill; toggle tema lebih ringkas (2026-12-18) */
 .love-btn {
+  box-shadow: var(--pill-shadow);
   width: auto;
   height: 44px;
   padding: 0 14px 0 12px;
@@ -665,6 +624,8 @@ html[data-theme="dark"] .wonder {
 
 /* Toggle tema satu tombol: ikon mode aktif saja (2026-12-18) */
 .round-btn.theme-pill {
+  align-items: center;
+  gap: 2px;
   width: 44px;
   min-width: 44px;
   height: 44px;
@@ -673,10 +634,24 @@ html[data-theme="dark"] .wonder {
   place-items: center;
   border-radius: 50%;
 }
-.theme-opt { width: auto; height: auto; background: none !important; box-shadow: none !important; color: inherit; }
+.theme-opt {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  width: auto;
+  height: auto;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit;
+}
 html[data-theme="light"] .theme-opt-moon { display: none; }
 html[data-theme="dark"] .theme-opt-sun { display: none; }
-#btnTheme .ico { width: 19px; height: 19px; }
+#btnTheme .ico {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
 
 html[data-theme="dark"] .theme-opt-moon { color: #ffffff; }
 

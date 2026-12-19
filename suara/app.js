@@ -96,7 +96,7 @@
   var UI = {
     id: {
       title: 'Suara Apa Itu?', subtitle: 'Dengarkan, lalu tebak gambarnya!',
-      themeLabel: 'Ganti tema', prompt: 'Suara apa itu?',
+      themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap', prompt: 'Suara apa itu?',
       listen: 'Dengar suaranya', again: 'Dengar lagi',
       hint: 'Ketuk gambar yang suaranya sama.',
       correct: function (name) { return 'Betul! Itu suara ' + name.toLowerCase() + '!'; },
@@ -107,7 +107,7 @@
     },
     en: {
       title: 'What Sound Is That?', subtitle: 'Listen, then guess the picture!',
-      themeLabel: 'Switch theme', prompt: 'What sound is that?',
+      themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode', prompt: 'What sound is that?',
       listen: 'Hear the sound', again: 'Hear it again',
       hint: 'Tap the picture that makes that sound.',
       correct: function (name) { return 'That’s right! That’s a ' + name.toLowerCase() + '!'; },
@@ -336,7 +336,7 @@
     $('hint').textContent = t.hint;
     $('parentTitle').textContent = t.parentTitle;
     $('parentText').textContent = t.parentText;
-    $('btnTheme').setAttribute('aria-label', t.themeLabel);
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? t.themeToLight : t.themeToDark);
     var lbs = document.querySelectorAll('#langSwitch .lang-btn');
     for (var i = 0; i < lbs.length; i++) {
       var on = lbs[i].getAttribute('data-lang') === lang;
@@ -365,6 +365,7 @@
   }
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? T().themeToLight : T().themeToDark);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#05081a' : '#f7f3ea');
   }

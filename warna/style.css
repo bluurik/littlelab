@@ -46,8 +46,10 @@ body {
   display: inline-flex; align-items: center; justify-content: center;
 }
 .icon-btn:hover, .lang-btn:hover { background: var(--glass-hi); }
-[data-theme="dark"] .ico-moon { display: none; }
-[data-theme="light"] .ico-sun { display: none; }
+/* Ikon tema = mode AKTIF (sama seperti homepage): terang=matahari, gelap=bulan putih. */
+#btnTheme .ico-sun, #btnTheme .ico-moon { display: none; }
+html[data-theme="light"] #btnTheme .ico-sun { display: block; }
+html[data-theme="dark"] #btnTheme .ico-moon { display: block; color: #ffffff; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 h1 { text-align: center; font-size: clamp(30px, 6vw, 42px); margin: 18px 0 4px; }
@@ -157,11 +159,6 @@ body {
 .lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
 .toggles { display: flex; align-items: center; gap: 8px; flex: none; }
 .round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
-.round-btn .ico-moon { display: none; }
-html[data-theme="light"] .round-btn .ico-sun { display: none; }
-html[data-theme="light"] .round-btn .ico-moon { display: block; }
-html[data-theme="dark"] .round-btn .ico-moon { display: none; }
-html[data-theme="dark"] .round-btn .ico-sun { display: block; }
 
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .lang .lang-btn { border: 0; border-radius: 0; background: transparent; color: var(--muted); min-width: 44px; min-height: 44px; padding: 9px 13px; font-size: 0.85rem; }

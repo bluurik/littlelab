@@ -6,7 +6,7 @@
       title: 'Tanam & Tumbuh',
       subtitle: 'Siram dan beri sinar, bijinya tumbuh!',
       back: 'Kembali',
-      themeLabel: 'Ganti tema',
+      themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap',
       speak: 'Dengar',
       again: 'Tanam Lagi',
       water: 'Siram',
@@ -24,7 +24,7 @@
       title: 'Plant & Grow',
       subtitle: 'Water it and give it sunshine, watch it grow!',
       back: 'Back',
-      themeLabel: 'Switch theme',
+      themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
       speak: 'Listen',
       again: 'Plant Again',
       water: 'Water',
@@ -308,7 +308,7 @@
     document.title = t.title + ' · Little Lab';
     $('title').textContent = t.title;
     $('subtitle').textContent = t.subtitle;
-    $('btnTheme').setAttribute('aria-label', t.themeLabel);
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? t.themeToLight : t.themeToDark);
     var lbs = document.querySelectorAll('#langSwitch .lang-btn');
     for (var i = 0; i < lbs.length; i++) {
       var on = lbs[i].getAttribute('data-lang') === lang;
@@ -328,6 +328,7 @@
 
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? UI[lang].themeToLight : UI[lang].themeToDark);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', theme === 'light' ? '#f7f3ea' : '#0b1026');
   }

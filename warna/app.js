@@ -72,7 +72,7 @@
   var UI = {
     id: {
       title: 'Campur Warna', subtitle: 'Ketuk sampai tiga warna, lihat campurannya!',
-      themeLabel: 'Ganti tema', pickLabel: 'Pilih warna',
+      themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap', pickLabel: 'Pilih warna',
       tapColor: 'Ketuk warna!', tapColorSub: 'Tap a color!',
       speak: 'Dengar', reset: 'Ulangi', free: 'Bebas', guess: 'Tebak', next: 'Berikutnya',
       parentsTitle: 'Untuk orang tua',
@@ -87,7 +87,7 @@
     },
     en: {
       title: 'Color Mixing', subtitle: 'Tap up to three colors, see what they make!',
-      themeLabel: 'Switch theme', pickLabel: 'Pick a color',
+      themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode', pickLabel: 'Pick a color',
       tapColor: 'Tap a color!', tapColorSub: 'Ketuk warna!',
       speak: 'Listen', reset: 'Reset', free: 'Free', guess: 'Guess', next: 'Next',
       parentsTitle: 'For grown-ups',
@@ -192,7 +192,7 @@
     document.title = t.title + ' · Little Lab';
     $('title').textContent = t.title;
     $('subtitle').textContent = t.subtitle;
-    $('btnTheme').setAttribute('aria-label', t.themeLabel);
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? t.themeToLight : t.themeToDark);
     var lbs = document.querySelectorAll('#langSwitch .lang-btn');
     for (var i = 0; i < lbs.length; i++) {
       var on = lbs[i].getAttribute('data-lang') === lang;
@@ -343,6 +343,7 @@
   $('btnTheme').addEventListener('click', function () {
     theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? T().themeToLight : T().themeToDark);
     try { localStorage.setItem('littlelab.theme', theme); } catch (e) {}
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', theme === 'light' ? '#f7f3ea' : '#0b1026');

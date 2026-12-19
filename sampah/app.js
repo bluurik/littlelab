@@ -79,7 +79,7 @@
   var UI = {
     id: {
       title: 'Pilah Sampah', subtitle: 'Masukkan sampah ke tong yang benar!',
-      themeLabel: 'Ganti tema',
+      themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap',
       prompt: 'Sampah ini masuk tong mana ya?',
       organic: 'Organik', organicSub: 'dari alam',
       inorganic: 'Anorganik', inorganicSub: 'bisa didaur ulang',
@@ -93,7 +93,7 @@
     },
     en: {
       title: 'Sort the Trash', subtitle: 'Put the trash in the right bin!',
-      themeLabel: 'Switch theme',
+      themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
       prompt: 'Which bin does this go in?',
       organic: 'Organic', organicSub: 'from nature',
       inorganic: 'Inorganic', inorganicSub: 'can be recycled',
@@ -348,7 +348,7 @@
     $('hint').textContent = t.hint;
     $('parentTitle').textContent = t.parentTitle;
     $('parentText').textContent = t.parentText;
-    $('btnTheme').setAttribute('aria-label', t.themeLabel);
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? t.themeToLight : t.themeToDark);
     var lbs = document.querySelectorAll('#langSwitch .lang-btn');
     for (var i = 0; i < lbs.length; i++) {
       var on = lbs[i].getAttribute('data-lang') === lang;
@@ -366,6 +366,7 @@
   }
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
+    $('btnTheme').setAttribute('aria-label', theme === 'dark' ? T().themeToLight : T().themeToDark);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#05081a' : '#f7f3ea');
   }

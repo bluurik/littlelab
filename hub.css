@@ -161,17 +161,6 @@ body {
   transition: opacity 0.3s ease;
 }
 
-/* --- kontrol tema & bahasa --- */
-.hud {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  max-width: 980px;
-  margin: 0 auto 10px;
-}
-
 .round-btn {
   width: 44px;
   height: 44px;
@@ -258,54 +247,12 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 /* --- judul --- */
 .hero {
   position: relative;
-  display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  align-items: center;
-  gap: clamp(18px, 4vw, 48px);
-  max-width: 980px;
   margin: 0 auto clamp(26px, 5vw, 44px);
   text-align: left;
 }
 
 .hero-copy { position: relative; z-index: 1; min-width: 0; }
-
-.mark {
-  width: 74px;
-  height: 74px;
-  margin: 0 0 16px;
-  display: grid;
-  place-items: center;
-  border-radius: 26px;
-  font-size: 36px;
-  line-height: 1;
-  background: var(--mark-bg);
-  border: 1px solid var(--line);
-  box-shadow: var(--mark-shadow);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.mark .logo { display: block; width: 44px; height: 44px; }
-
-.eyebrow,
-.section-kicker {
-  margin: 0 0 9px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.hero h1 {
-  margin: 0 0 10px;
-  font-size: clamp(42px, 7.4vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  background: linear-gradient(180deg, var(--title-a) 0%, var(--title-b) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .tagline {
   margin: 0 0 8px;
@@ -314,104 +261,9 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   line-height: 1.45;
   color: var(--soft);
 }
-
-.meta {
-  margin: 0;
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  color: var(--faint);
-}
-
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
-.tag-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex: 0 0 auto;
-  box-shadow: 0 0 10px currentColor;
-}
-.dot-gold { background: #ffd479; color: #ffd479; }
-.dot-mint { background: #75e0b3; color: #75e0b3; }
-.dot-blue { background: #9cc0ff; color: #9cc0ff; }
-
-/* ilustrasi orbit kecil di hero */
-.hero-art {
-  position: relative;
-  width: 100%;
-  min-height: 310px;
-  aspect-ratio: 1.06;
-  max-width: 390px;
-  justify-self: end;
-  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.18));
-}
-.hero-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: hero-float 7s ease-in-out infinite;
-}
 @keyframes hero-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-art svg { animation: none; }
-}
-
-/* --- isi utama --- */
-.wrap {
-  position: relative;
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 22px;
-  margin: 0 2px 16px;
-}
-.section-head h2 {
-  margin: 0;
-  font-size: clamp(23px, 3.2vw, 30px);
-  letter-spacing: -0.02em;
-}
-.section-head > p {
-  max-width: 38ch;
-  margin: 0 0 3px;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-  text-align: right;
-}
-
-/* --- kartu aplikasi --- */
-.grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  max-width: 980px;
-  margin: 0 auto;
 }
 
 .app {
@@ -419,13 +271,8 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  min-height: 208px;
-  padding: 22px;
-  border-radius: 28px;
   background: var(--glass);
   border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: inherit;
@@ -477,100 +324,6 @@ a.app:active { transform: scale(0.985); }
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
-
-.thumb {
-  width: 76px;
-  height: 76px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--thumb-bg);
-  border: 1px solid var(--thumb-line);
-}
-
-.thumb.photo {
-  box-shadow: var(--thumb-glow);
-}
-.app.hewan .thumb.photo {
-  box-shadow: 0 0 32px rgba(70, 210, 150, 0.22), 0 0 0 2px rgba(255, 255, 255, 0.12);
-}
-.app.alfabet .thumb.alpha {
-  box-shadow: 0 0 32px var(--alfabet-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-.app.angka .thumb.alpha {
-  box-shadow: 0 0 32px var(--angka-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-.app.bentuk .thumb.alpha {
-  box-shadow: 0 0 32px var(--bentuk-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-.app.hijaiyah .thumb.arabic {
-  box-shadow: 0 0 32px var(--hijaiyah-glow), 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-.app.moon .thumb.moon {
-  box-shadow: 0 0 32px rgba(150, 130, 255, 0.18), 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-
-.thumb.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.thumb.emoji { font-size: 36px; line-height: 1; }
-
-.thumb.moon {
-  background: var(--thumb-emoji-bg);
-  border-color: var(--thumb-line);
-}
-.thumb.moon svg { display: block; width: 44px; height: 44px; }
-
-.thumb.alpha,
-.thumb.arabic {
-  background: var(--thumb-emoji-bg);
-  border-color: var(--thumb-line);
-}
-.thumb.alpha svg,
-.thumb.arabic svg { display: block; width: 48px; height: 48px; }
-
-.txt h2 {
-  margin: 0 0 6px;
-  font-size: 21px;
-  letter-spacing: -0.01em;
-}
-
-.txt h2 small {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--small);
-}
-
-.txt p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.app-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-}
-.app-meta {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--small);
-}
 .go {
   font-size: 14.5px;
   font-weight: 700;
@@ -578,57 +331,16 @@ a.app:active { transform: scale(0.985); }
   white-space: nowrap;
 }
 
-.badge {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--badge-ink);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-line);
-}
-
-.app.soon {
-  opacity: 0.62;
-  cursor: default;
-}
-
-.app.soon .thumb.moon {
-  background: var(--thumb-emoji-bg);
-}
-
 /* --- pertanyaan pemantik --- */
 .wonder {
   display: flex;
   align-items: center;
   gap: 15px;
-  margin-top: 16px;
   padding: 16px 18px;
   border-radius: 24px;
   background: var(--wonder-bg);
   border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
 }
-.wonder-badge {
-  flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  background: var(--glass-hi);
-  border: 1px solid var(--line);
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-.wonder-copy { flex: 1 1 240px; min-width: 0; }
 .wonder-kicker {
   margin: 0 0 4px;
   font-size: 12px;
@@ -669,56 +381,6 @@ a.app:active { transform: scale(0.985); }
 .wonder-btn svg { display: block; width: 17px; height: 17px; }
 .wonder-btn.spin svg { animation: wonder-spin 0.45s ease; }
 @keyframes wonder-spin { to { transform: rotate(360deg); } }
-
-/* --- halaman untuk orang tua --- */
-.parents {
-  margin-top: 16px;
-  padding: clamp(20px, 4vw, 28px);
-  border-radius: 30px;
-  background: var(--parent-bg);
-  border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
-}
-.parents-head { max-width: 620px; }
-.parents-head h2 {
-  margin: 0 0 8px;
-  font-size: clamp(21px, 3vw, 26px);
-  letter-spacing: -0.02em;
-}
-.parents-head > p:last-child {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.parent-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-.parent-link {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-height: 92px;
-  padding: 14px;
-  border-radius: 18px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
-}
-.parent-link svg { color: var(--gold); margin-bottom: 3px; }
-.parent-link:hover {
-  transform: translateY(-2px);
-  background: var(--glass-hi);
-  border-color: var(--card-hover-line);
-}
-.parent-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.pl-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
-.pl-desc { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 
 /* --- kredit --- */
 .credit {
@@ -763,18 +425,11 @@ a.app:active { transform: scale(0.985); }
 /* HP & tablet: blur kaca berat dimatikan supaya gulir lebih ringan
    dan overlay tidak bermasalah di Safari iOS. */
 @media (max-width: 1024px), (pointer: coarse) {
-  .round-btn,
-  .lang,
-  .mark,
-  .app {
+  .round-btn, .lang, .app {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   .app { background: var(--glass); }
-}
-
-@media (max-width: 900px) {
-  .parent-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -783,21 +438,7 @@ a.app:active { transform: scale(0.985); }
     gap: 8px;
     text-align: center;
   }
-  .mark { margin: 0 auto 14px; }
-  .hero-art {
-    width: min(290px, 78vw);
-    min-height: 240px;
-    margin: 0 auto;
-    justify-self: center;
-  }
   .tagline { margin-left: auto; margin-right: auto; }
-  .hero-tags { justify-content: center; }
-  .section-head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .section-head > p { text-align: left; max-width: 46ch; }
 }
 
 @media (max-width: 620px) {
@@ -805,7 +446,6 @@ a.app:active { transform: scale(0.985); }
     align-items: flex-start;
     flex-wrap: wrap;
   }
-  .wonder-copy { flex-basis: calc(100% - 62px); }
   .wonder-btn { width: 100%; }
 }
 
@@ -813,21 +453,9 @@ a.app:active { transform: scale(0.985); }
   body { padding: 16px 16px 34px; }
   .grid { grid-template-columns: 1fr; }
   .app { min-height: 0; padding: 18px; border-radius: 24px; }
-  .thumb { width: 64px; height: 64px; }
-  .thumb.emoji { font-size: 30px; }
-  .thumb.moon svg { width: 38px; height: 38px; }
-  .thumb.alpha svg,
-  .thumb.arabic svg { width: 40px; height: 40px; }
-  .txt h2 { font-size: 19px; }
-  .txt p { font-size: 13.5px; }
   .lang-btn { min-width: 44px; height: 44px; padding: 0 8px; font-size: 12px; }
-  .app-foot { align-items: flex-end; }
   .app-meta { max-width: 20ch; line-height: 1.35; }
-  .hero-art { width: min(250px, 76vw); min-height: 210px; }
-  .parents { padding: 18px; border-radius: 24px; }
-  .parent-link { min-height: 88px; padding: 12px; }
   .wonder { padding: 14px; border-radius: 20px; }
-  .wonder-badge { width: 40px; height: 40px; font-size: 21px; border-radius: 13px; }
   .wonder-q { font-size: 16px; }
 }
 
@@ -838,17 +466,29 @@ a.app:active { transform: scale(0.985); }
    orang tua jadi baris link kecil.
    ------------------------------------------------------------ */
 .hero {
-  max-width: 860px;
   margin-bottom: clamp(20px, 4vw, 34px);
 }
-.hero h1 { font-size: clamp(40px, 6.4vw, 60px); }
+.hero h1 {
+  margin: 0 0 10px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, var(--title-a) 0%, var(--title-b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(40px, 6.4vw, 60px);
+}
 .tagline { margin-bottom: 0; }
-.mark { width: 60px; height: 60px; border-radius: 20px; margin-bottom: 14px; }
-.mark .logo { width: 36px; height: 36px; }
-.hero-art { max-width: 300px; min-height: 0; }
 
-.wrap { max-width: 860px; }
+.wrap {
+  position: relative;
+  margin: 0 auto;
+  max-width: 860px;
+}
 .grid {
+  position: relative;
+  display: grid;
+  margin: 0 auto;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   max-width: 860px;
@@ -867,59 +507,33 @@ a.app:active { transform: scale(0.985); }
   align-items: center;
   gap: 18px;
 }
-.app.wide .txt { flex: 1; }
-.app .txt h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
-.app-foot { margin-top: auto; }
-.app.wide .app-foot { margin-top: 0; }
-.app-meta { color: var(--muted); font-size: 13px; font-weight: 600; }
-.thumb { width: 72px; height: 72px; flex: none; }
-.thumb.photo { border-radius: 50%; overflow: hidden; }
-.thumb.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.app-meta {
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
 
 .wonder { margin-top: 18px; box-shadow: none; }
 
-.parents {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-}
-.parents-label {
-  margin: 0 0 8px;
-  font-size: 11.5px; font-weight: 800;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
-}
-.parent-links {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 6px 22px;
-}
-.parent-links a {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px;
-  color: var(--muted); text-decoration: none;
-  font-size: 14px; font-weight: 600; padding: 0 4px;
-}
-.parent-links a:hover { color: var(--ink); }
-.parent-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-
 @media (max-width: 620px) {
-  .hero { grid-template-columns: 1fr; text-align: center; }
-  .mark { margin-left: auto; margin-right: auto; }
   .tagline { margin-left: auto; margin-right: auto; }
-  .hero-art { max-width: 220px; margin: 0 auto; justify-self: center; }
   .grid { gap: 11px; }
   .app { padding: 16px; border-radius: 20px; }
-  .app .txt h2 { font-size: 17px; }
-  .thumb { width: 58px; height: 58px; }
 }
 
 /* hamburger + love donasi (2026-12-17) */
-.hud { justify-content: space-between; max-width: 860px; }
+.hud {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 10px;
+  justify-content: space-between;
+  max-width: 860px;
+}
 .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
 .hud-left { position: relative; }
-.love-btn { color: #ff8fa3; text-decoration: none; }
-.love-btn:hover { color: #ff6f8d; }
 .menu-panel {
   position: absolute;
   left: 0;
@@ -966,7 +580,12 @@ html[data-theme="dark"] .menu-panel { background: rgba(18, 24, 54, 0.96); }
   .mascot svg, .mascot .bubble { animation: none; }
 }
 @media (max-width: 620px) {
-  .hero { flex-direction: column; text-align: center; gap: 8px; }
+  .hero {
+  grid-template-columns: 1fr;
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+}
   .mascot { width: 118px; }
 }
 
