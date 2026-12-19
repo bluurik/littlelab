@@ -1,158 +1,124 @@
-/* ============================================================
-   Little Lab — Service Worker (mode offline untuk PWA)
-   Menyimpan aset lokal dan mendukung cleanUrls (Vercel) maupun file statis.
-   ============================================================ */
+/* Little Lab service worker v3.
+   Clean URLs only (no .html), no local audio (CDN now), no og-image precache.
+   HTML: network-first. Static same-origin: cache-first.
+   CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const CACHE_NAME = 'littlelab-v2';
+const VERSION = 'v3';
+const STATIC_CACHE = 'littlelab-static-' + VERSION;
+const PAGES_CACHE = 'littlelab-pages-' + VERSION;
+const CDN_CACHE = 'littlelab-cdn-' + VERSION;
+const CDN_MAX_ENTRIES = 120;
 
 const APP_DIRS = [
-  'alfabet',
-  'angka',
-  'bentuk',
-  'bulan',
-  'cuaca',
-  'habitat',
-  'hewan',
-  'hijaiyah',
-  'hujan',
-  'siang-malam',
-  'sikat-gigi',
-  'solar',
-  'tanam',
-  'tenggelam',
-  'warna',
+  'solar', 'hewan', 'roket', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
+  'habitat', 'bulan', 'warna', 'siang-malam', 'tenggelam', 'cuaca',
+  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara',
 ];
 
 const PRECACHE_URLS = [
-  './',
-  './index.html',
-  './hub.css',
-  './hub-redesign.css',
-  './hub-filters.css',
-  './hub.js',
-  './theme-init.js',
-  './pages.css',
-  './pages.js',
-  './panduan.html',
-  './ketentuan.html',
-  './privasi.html',
-  './donasi.html',
-  './manifest.webmanifest',
-  './icon.svg',
-  './apple-touch-icon.png',
-  './icon-192.png',
-  './icon-512.png',
-  './og-image.png',
-  './qris-meiword.png',
-  './audio/halo-ayo-main.mp3',
-  './audio/hi-lets-play.mp3',
-  './habitat/img/anjing-laut.jpg',
-  './habitat/img/beruang-kutub.jpg',
-  './habitat/img/hutan.jpg',
-  './habitat/img/kutub.jpg',
-  './habitat/img/laut.jpg',
-  './habitat/img/padang.jpg',
-  './solar/img/earth.jpg',
-  './solar/img/jupiter.jpg',
-  './solar/img/mars.jpg',
-  './solar/img/mercury.jpg',
-  './solar/img/moon.jpg',
-  './solar/img/neptune.jpg',
-  './solar/img/saturn.png',
-  './solar/img/sun.jpg',
-  './solar/img/sun.webp',
-  './solar/img/uranus.jpg',
-  './solar/img/venus.jpg',
+  '/',
+  '/panduan', '/ketentuan', '/privasi', '/donasi',
+  '/hub.css', '/hub-redesign.css', '/hub-filters.css', '/hub.js',
+  '/pages.css', '/pages.js', '/theme-init.js', '/timer.js',
+  '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png',
+  '/icon-192.png', '/icon-512.png', '/qris-meiword.png',
+  '/habitat/img/hutan.jpg', '/habitat/img/laut.jpg',
+  '/habitat/img/padang.jpg', '/habitat/img/kutub.jpg',
+  '/habitat/img/beruang-kutub.jpg', '/habitat/img/anjing-laut.jpg',
+  '/solar/img/sun.webp', '/solar/img/mercury.jpg', '/solar/img/venus.jpg',
+  '/solar/img/earth.jpg', '/solar/img/moon.jpg', '/solar/img/mars.jpg',
+  '/solar/img/jupiter.jpg', '/solar/img/saturn.png',
+  '/solar/img/neptune.jpg',
 ];
-
 for (const dir of APP_DIRS) {
-  PRECACHE_URLS.push(
-    `./${dir}/index.html`,
-    `./${dir}/style.css`,
-    `./${dir}/app.js`,
-    `./${dir}/icon.svg`,
-    `./${dir}/apple-touch-icon.png`
-  );
-}
-
-/* Browser melarang Service Worker mengembalikan Response hasil redirect untuk navigasi. */
-async function stripRedirect(res) {
-  if (!res || !res.redirected) return res;
-  const body = await res.arrayBuffer();
-  return new Response(body, {
-    status: res.status,
-    statusText: res.statusText,
-    headers: new Headers(res.headers),
-  });
+  PRECACHE_URLS.push('/' + dir + '/', '/' + dir + '/style.css',
+    '/' + dir + '/app.js', '/' + dir + '/icon.svg',
+    '/' + dir + '/apple-touch-icon.png');
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      await Promise.all(
-        PRECACHE_URLS.map(async (url) => {
-          const res = await fetch(url, { cache: 'reload' });
-          if (!res || !res.ok) throw new Error('Precache failed: ' + url);
-          const clean = await stripRedirect(res.clone());
-          await cache.put(url, clean.clone());
-          if (res.redirected && res.url) {
-            await cache.put(res.url, clean);
-          }
-        })
-      );
-    }).then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    // Resilient: one missing file must never break the whole install.
+    const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
+      const res = await fetch(url, { cache: 'reload' });
+      if (!res || !res.ok) throw new Error('precache ' + url + ' ' + (res && res.status));
+      await cache.put(url, res);
+    }));
+    const failed = results.filter((r) => r.status === 'rejected');
+    if (failed.length) console.warn('[sw] precache skipped', failed.length, 'urls');
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('littlelab-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  const keep = [STATIC_CACHE, PAGES_CACHE, CDN_CACHE];
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((k) => k.startsWith('littlelab-') && !keep.includes(k))
+      .map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
+async function trimCache(name, max) {
+  const cache = await caches.open(name);
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
+}
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // CDN assets (animal photos, greeting/hijaiyah/animal/vehicle audio):
+  // runtime cache-first. Responses may be opaque (no CORS header yet);
+  // opaque is fine for <img>/<audio> playback. Capped to bound quota.
+  if (url.origin === 'https://cdn.littlelab.my.id') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CDN_CACHE);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res && (res.ok || res.type === 'opaque')) {
+        cache.put(req, res.clone()).then(() => trimCache(CDN_CACHE, CDN_MAX_ENTRIES));
+      }
+      return res;
+    })());
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
-  const isDocOrCode =
-    event.request.mode === 'navigate' ||
-    /\.(html|css|js|webmanifest)(\?.*)?$/i.test(url.pathname);
-
-  if (isDocOrCode) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(event.request, { ignoreSearch: true }).then((cached) => {
-          const network = fetch(event.request)
-            .then(async (res) => {
-              if (!res || !res.ok) return res;
-              const clean = await stripRedirect(res.clone());
-              await cache.put(event.request, clean.clone());
-              if (res.redirected && res.url) {
-                await cache.put(res.url, clean.clone());
-              }
-              return clean;
-            })
-            .catch(() => cached);
-          return cached || network;
-        })
-      )
-    );
+  // Navigations / HTML: network-first, fall back to cache, then homepage.
+  if (req.mode === 'navigate' || req.destination === 'document') {
+    event.respondWith((async () => {
+      const cache = await caches.open(PAGES_CACHE);
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (e) {
+        return (await cache.match(req, { ignoreSearch: true })) ||
+               (await caches.match(url.pathname)) ||
+               (await caches.match('/')) ||
+               Response.error();
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.match(event.request, { ignoreSearch: true }).then((cached) => {
-        if (cached) return cached;
-        return fetch(event.request).then((res) => {
-          if (res && res.ok) cache.put(event.request, res.clone());
-          return res;
-        });
-      })
-    )
-  );
+  // Static assets: cache-first, fill cache on miss.
+  event.respondWith((async () => {
+    const hit = await caches.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    const res = await fetch(req);
+    if (res && res.ok) {
+      const cache = await caches.open(STATIC_CACHE);
+      cache.put(req, res.clone());
+    }
+    return res;
+  })());
 });

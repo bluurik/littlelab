@@ -14,7 +14,8 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | Folder | App | Status |
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
-| `hewan/` | Mengenal Hewan (tab Semua + 4 kelompok; foto dari CDN, nama, cara baca, speaker ID/EN, fakta; mode Jelajah + Tebak Bayangan foto buram; mode terang/gelap, ID/EN) | ✅ siap |
+| `hewan/` | Mengenal Hewan (tab Semua + 4 kelompok; foto dari CDN, nama, cara baca, speaker ID/EN, fakta; mode Jelajah + Tebak Bayangan foto buram; tombol Dengar suaranya untuk hewan yang punya rekaman asli; mode terang/gelap, ID/EN) | ✅ siap |
+| `roket/` | Petualangan Roket (terbang ke Matahari, Bulan, dan semua planet, gambar dari Tata Surya, banner jarak + progress terbang, koleksi bintang) | ✅ siap |
 | `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, kata contoh bisa diputar ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, bunyi huruf + fathah rekaman asli dari CDN, mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan (8 fase animasi otomatis bisa dijeda, fase malam ini, Kalender Bulan Ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
@@ -29,6 +30,7 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | `tanam/` | Tanam & Tumbuh (siram + sinar matahari, biji sampai bunga mekar) | ✅ siap |
 | `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
 | `sampah/` | Pilah Sampah (organik vs anorganik, ketuk tong atau geser benda, tanpa skor) | ✅ siap |
+| `suara/` | Suara Apa Itu? (tebak bunyi hewan + kendaraan dari rekaman asli, tanpa skor) | ✅ siap |
 | `cetak/` | Halaman Cetak (kartu hewan/alfabet/angka/bentuk siap cetak A4; di menu hamburger) | ✅ siap |
 
 ### Halaman untuk orang tua
@@ -44,7 +46,7 @@ Semua halaman tersedia dalam **Indonesia dan English**, punya tombol tema
 terang/gelap, dan bisa dibuka langsung dari hub. Pengunjung baru mulai dari
 mode terang + English; pilihan tersimpan dihormati.
 
-Foto hewan, audio sapaan, dan rekaman Hijaiyah dimuat dari CDN
+Foto hewan, audio sapaan, rekaman Hijaiyah, suara hewan, dan suara kendaraan dimuat dari CDN
 `cdn.littlelab.my.id` (bukan dari repo), jadi butuh internet. Timer waktu
 bermain otomatis (`timer.js`): sesi 20 menit lalu layar istirahat 2 jam,
 tersimpan di `localStorage` (`littlelab.timer`); orang tua membuka kunci

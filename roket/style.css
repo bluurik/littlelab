@@ -1,7 +1,8 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html, body { max-width: 100%; overflow-x: hidden; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  margin: 0; overflow: hidden; height: 100dvh; width: 100vw;
+  margin: 0; overflow: hidden; height: 100dvh; width: 100%;
   background: radial-gradient(circle at 50% 25%, #1e295b 0%, #121738 45%, #090b1f 100%);
   color: #f8fafc; display: flex; flex-direction: column; position: relative;
 }
@@ -20,7 +21,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(170,205,255,.85)
 .orbit-b { width: 74vw; height: 74vw; max-width: 540px; max-height: 540px; }
 .orbit-c { width: 105vw; height: 105vw; max-width: 820px; max-height: 820px; }
 
-header { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 0; }
+header { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 10px 0; max-width: 100%; }
+header > * { min-width: 0; flex-shrink: 1; }
+.progress-pill { min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 640px) { header { padding: 16px 24px 0; } }
 /* Tombol kembali pola Solar System */
 .back {
@@ -58,7 +62,20 @@ header { position: relative; z-index: 30; display: flex; align-items: center; ju
   box-shadow: 0 8px 20px rgba(0,0,0,.35); text-align: center;
 }
 .spark-ico { width: 17px; height: 17px; flex: 0 0 auto; }
-#space-arena { position: relative; flex: 1; width: 100%; overflow: hidden; z-index: 10; touch-action: none; }
+#space-arena {
+  position: relative; flex: 1; width: 100%; z-index: 10;
+  overflow-x: auto; overflow-y: hidden;
+  touch-action: pan-x; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+#space-arena::-webkit-scrollbar { display: none; }
+#space-scene { position: relative; width: 100%; height: 100%; min-height: 100%; }
+@media (max-width: 720px) {
+  /* Arena lebih lebar dari layar HP, geser untuk melihat planet lain */
+  #space-scene { width: 720px; min-width: 720px; }
+  .planet-label { font-size: 13px; padding: 3px 10px; }
+  .planet-node { min-width: 64px; min-height: 64px; padding: 6px; }
+}
 #planets-layer { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
 
 @keyframes floatSlow { 0%,100% { transform: translate(-50%,-50%) translateY(0); } 50% { transform: translate(-50%,-50%) translateY(-8px); } }
@@ -186,14 +203,18 @@ header { position: relative; z-index: 30; display: flex; align-items: center; ju
 #flight-banner {
   position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
   transform: translate(-50%, 0); z-index: 40;
-  width: min(92vw, 430px); padding: 12px 18px 14px;
+  width: min(calc(100vw - 24px), 430px); max-width: calc(100vw - 24px); padding: 12px 18px 14px;
   background: rgba(15,23,42,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 2px solid rgba(125,211,252,.45); border-bottom: 4px solid #1e1b4b;
   border-radius: 1.4rem; box-shadow: 0 18px 40px rgba(0,0,0,.5);
   transition: opacity .3s ease, transform .3s ease;
 }
 #flight-banner.hidden { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
-#flight-text { text-align: center; font-size: 16px; font-weight: 800; color: #e0f2fe; margin-bottom: 10px; }
+#flight-text { text-align: center; font-size: 16px; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; }
+#flight-distance {
+  text-align: center; font-size: 13.5px; font-weight: 700; color: #bae6fd;
+  margin-bottom: 10px; font-variant-numeric: tabular-nums; line-height: 1.35;
+}
 #flight-track { display: flex; align-items: center; gap: 10px; }
 .flight-end { flex: 0 0 auto; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
 .flight-end img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }

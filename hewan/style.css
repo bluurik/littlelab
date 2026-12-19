@@ -893,3 +893,4 @@ html[data-theme="light"] #btnTheme .ico-moon { display: block; }
 @media (prefers-reduced-motion: reduce) { .shadow-photo img { transition: none; } .shadow-choice.pulse { animation: none; } }
 
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

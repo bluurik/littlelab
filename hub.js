@@ -1,5 +1,5 @@
 /* ============================================================
-   Little Lab — halaman depan
+   Little Lab · halaman depan
    Tema Dark / Light dan bahasa Indonesia / English.
    Tersimpan di localStorage: 'littlelab.theme', 'littlelab.lang'.
    Tanpa library, tanpa akun.
@@ -10,7 +10,7 @@
   const TEXT = {
     id: {
       docTitle: 'Little Lab · sains kecil untuk anak',
-      metaDesc: 'Little Lab — kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta.',
+      metaDesc: 'Little Lab: kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta.',
       appsLabel: 'Daftar aplikasi',
       tagline: 'Laboratorium kecil untuk rasa ingin tahu yang besar.',
       solarTitle: 'Tata Surya',
@@ -67,11 +67,11 @@
       privacyTitle: 'Privasi',
       donateTitle: 'Donasi',
       feedbackTitle: 'Kirim Masukan',
-      supportTitle: 'Support Us',
+      supportTitle: 'Dukung Kami',
       littleTitle: 'Meiword Little',
-      littleMeta: 'Flashcard Inggris · usia 3–6',
+      littleMeta: 'Flashcard Inggris · usia 3-6 · di meiword.id',
       spellTitle: 'Meiword Spell',
-      spellMeta: 'Game susun kata Inggris',
+      spellMeta: 'Game susun kata Inggris · di meiword.id, sebagian topik perlu kode',
       madeLead: 'Dibuat untuk',
       hintline: 'Untuk balita yang suka bertanya “kenapa?”',
       themeToLight: 'Ganti ke mode terang',
@@ -85,7 +85,7 @@
     },
     en: {
       docTitle: 'Little Lab · little science for kids',
-      metaDesc: 'Little Lab — simple science simulations for kids. Made for Besta.',
+      metaDesc: 'Little Lab: simple science simulations for kids. Made for Besta.',
       appsLabel: 'App list',
       tagline: 'A little lab for big curiosity.',
       solarTitle: 'Solar System',
@@ -144,9 +144,9 @@
       feedbackTitle: 'Send Feedback',
       supportTitle: 'Support Us',
       littleTitle: 'Meiword Little',
-      littleMeta: 'English flashcards · ages 3–6',
+      littleMeta: 'English flashcards · ages 3-6 · on meiword.id',
       spellTitle: 'Meiword Spell',
-      spellMeta: 'English word-building game',
+      spellMeta: 'English word-building game · on meiword.id, some topics need a code',
       madeLead: 'Made for',
       hintline: 'For little ones who love asking “why?”',
       themeToLight: 'Switch to light mode',
@@ -161,7 +161,7 @@
   };
 
   /* Pertanyaan pemantik untuk dibacakan orang tua. Tidak ada jawaban
-     benar/salah — tujuannya mengajak anak mengamati dan bercerita. */
+     benar/salah, tujuannya mengajak anak mengamati dan bercerita. */
   const QUESTIONS = {
     id: [
       'Kenapa langit berwarna biru?',
@@ -186,7 +186,6 @@
   };
 
   const root = document.documentElement;
-  const metaDesc = document.querySelector('meta[name="description"]');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   const btnTheme = document.getElementById('btnTheme');
   const langSwitch = document.getElementById('langSwitch');
@@ -266,8 +265,7 @@
   function applyLang() {
     const t = T();
     root.lang = lang;
-    document.title = t.docTitle;
-    if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
+    /* Judul dan deskripsi SEO dibiarkan apa adanya, tidak ditimpa versi pendek. */
 
     for (const el of i18nEls) el.textContent = t[el.dataset.i18n];
     for (const el of i18nAria) el.setAttribute('aria-label', t[el.dataset.i18nAria]);
@@ -278,7 +276,7 @@
 
     langSwitch.setAttribute('aria-label', t.langLabel);
     if (btnMenu) btnMenu.setAttribute('aria-label', t.menuLabel);
-    if (loveBtn) { loveBtn.setAttribute('aria-label', t.donateTitle); loveBtn.title = t.donateTitle; }
+    if (loveBtn) { loveBtn.setAttribute('aria-label', t.supportTitle); loveBtn.title = t.supportTitle; }
     if (btnMascot) btnMascot.setAttribute('aria-label', t.mascotLabel);
     for (const btn of cardSpeakBtns) {
       const title = t[btn.dataset.speakKey] || '';
@@ -318,18 +316,26 @@
     btnWonder.classList.add('spin');
   });
 
+  function applyFilter(cat) {
+    for (const b of filterBtns) {
+      const on = (b.dataset.filter || 'all') === cat;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    }
+    for (const card of appCards) {
+      card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+    }
+  }
   for (const pill of filterBtns) {
     pill.addEventListener('click', () => {
       const cat = pill.dataset.filter || 'all';
-      for (const b of filterBtns) {
-        const on = b === pill;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', String(on));
-      }
-      for (const card of appCards) {
-        card.hidden = cat !== 'all' && card.dataset.cat !== cat;
-      }
+      applyFilter(cat);
+      store.set('littlelab.filter', cat);
     });
+  }
+  const savedFilter = store.get('littlelab.filter');
+  if (savedFilter && filterBtns.some((b) => b.dataset.filter === savedFilter)) {
+    applyFilter(savedFilter);
   }
 
   function setMenu(open) {
@@ -405,7 +411,7 @@
 
   if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
   }
 })();

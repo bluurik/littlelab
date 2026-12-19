@@ -1,7 +1,12 @@
-/* Little Lab — Waktu Bermain: 20 menit main, lalu istirahat 2 jam.
-   Orang tua menyalakan dari menu hamburger homepage.
-   Buka kunci: tahan tombol 3 detik + jawab soal hitung sederhana. */
+/* Little Lab · Waktu Bermain: otomatis 20 menit main, lalu istirahat 2 jam.
+   Sengaja tanpa tombol mati di menu (anak tidak boleh menemukan cara mematikannya).
+   Buka kunci hanya dari layar istirahat: tahan tombol 3 detik + jawab soal hitung. */
 (function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
   'use strict';
   var KEY = 'littlelab.timer';
   var PLAY_MS = 20 * 60 * 1000;
@@ -16,6 +21,7 @@
     en: { warn: 'Almost done, one more toy.', rest: 'Time to rest', sub: 'See you again later!', parent: 'Parent', hold: 'Hold 3 seconds to unlock', q: 'What is', add: '+5 minutes', off: 'Turn timer off', unlock: 'Unlock', wrong: 'Try again', left: 'left' }
   };
 
+  var PARENT_PAGE = /^\/(panduan|ketentuan|privasi|donasi)(\/|\.html)?$/.test(location.pathname);
   var state = load();
   var warned = false;
   var overlay = null, chip = null, tickId = null;
@@ -26,19 +32,21 @@
   }
 
   function ensureChip() {
+    if (PARENT_PAGE) return { textContent: '' };
     if (chip) return chip;
     chip = document.createElement('div');
     chip.setAttribute('aria-hidden', 'true');
-    chip.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9998;padding:6px 12px;border-radius:999px;background:rgba(20,27,61,.82);color:#fff;font:700 13px system-ui,sans-serif;pointer-events:none';
+    chip.style.cssText = 'position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:900;padding:4px 9px;border-radius:999px;background:rgba(20,27,61,.55);color:rgba(255,255,255,.92);font:700 11px system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(4px)';
     document.body.appendChild(chip);
     return chip;
   }
 
   function showWarn() {
+    if (PARENT_PAGE) return;
     var t = T[lang()];
     var el = document.createElement('div');
     el.textContent = t.warn;
-    el.style.cssText = 'position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9998;max-width:88vw;padding:12px 20px;border-radius:999px;background:#ffc94f;color:#3a2a00;font:800 16px system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+    el.style.cssText = 'position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:901;max-width:88vw;padding:12px 20px;border-radius:999px;background:#ffc94f;color:#3a2a00;font:800 16px system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)';
     document.body.appendChild(el);
     setTimeout(function () { el.remove(); }, 8000);
     try {
@@ -67,9 +75,10 @@
   }
 
   function showRest() {
-    if (overlay) return;
+    if (PARENT_PAGE || overlay) return;
     var t = T[lang()];
     overlay = document.createElement('div');
+    overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true'); overlay.setAttribute('aria-label', t.rest);
     overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#0b1026,#05081a);color:#eaf1ff;font-family:system-ui,sans-serif;text-align:center';
     var stars = '';
     for (var i = 0; i < 42; i++) {
@@ -110,6 +119,16 @@
     btn.addEventListener('pointerup', cancelHold);
     btn.addEventListener('pointerleave', cancelHold);
     btn.addEventListener('pointercancel', cancelHold);
+    btn.setAttribute('aria-label', t.parent + '. ' + t.hold);
+    var keyHeld = false;
+    btn.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !keyHeld) { keyHeld = true; startHold(e); }
+    });
+    btn.addEventListener('keyup', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { keyHeld = false; cancelHold(); }
+    });
+    btn.addEventListener('blur', function () { keyHeld = false; cancelHold(); });
+    btn.focus();
   }
 
   function showGate() {
@@ -119,12 +138,12 @@
     gate.hidden = false;
     gate.innerHTML =
       '<p style="font-weight:800;font-size:18px;margin:0 0 10px">' + t.q + ' ' + a + ' + ' + b + '?</p>' +
-      '<input id="llAnswer" inputmode="numeric" autocomplete="off" style="width:110px;min-height:48px;border-radius:14px;border:1px solid rgba(234,241,255,.35);background:rgba(255,255,255,.08);color:#fff;font:800 20px system-ui,sans-serif;text-align:center">' +
+      '<input id="llAnswer" inputmode="numeric" autocomplete="off" aria-label="' + t.q + ' ' + a + ' + ' + b + '?" style="width:110px;min-height:48px;border-radius:14px;border:1px solid rgba(234,241,255,.35);background:rgba(255,255,255,.08);color:#fff;font:800 20px system-ui,sans-serif;text-align:center">' +
       '<div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
       '<button id="llUnlock" type="button" style="min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:#ffc94f;color:#3a2a00;font:800 15px system-ui,sans-serif">' + t.unlock + '</button>' +
       '<button id="llAdd" type="button" style="min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(234,241,255,.35);background:transparent;color:#eaf1ff;font:700 15px system-ui,sans-serif">' + t.add + '</button>' +
       '<button id="llOff" type="button" style="min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(234,241,255,.35);background:transparent;color:#eaf1ff;font:700 15px system-ui,sans-serif">' + t.off + '</button></div>' +
-      '<p id="llWrong" style="color:#ffb3b3;font-weight:700;min-height:20px"></p>';
+      '<p id="llWrong" aria-live="polite" style="color:#ffb3b3;font-weight:700;min-height:20px"></p>';
     var input = gate.querySelector('#llAnswer');
     input.focus();
     function check() {
@@ -133,6 +152,9 @@
       input.value = ''; input.focus();
       return false;
     }
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); gate.querySelector('#llUnlock').click(); }
+    });
     gate.querySelector('#llUnlock').addEventListener('click', function () {
       if (!check()) return;
       save({ endsAt: Date.now() + PLAY_MS, restUntil: 0 }); location.reload();

@@ -1,5 +1,5 @@
 'use strict';
-/* Petualangan Roket — adaptasi file asli Fahrur (little_lab_space_exploration.html).
+/* Petualangan Roket · adaptasi file asli Fahrur (little_lab_space_exploration.html).
    Desain & permainan dipertahankan; gambar planet dari ../solar/img/,
    emoji -> SVG, tanpa Tailwind/Google Fonts. */
 
@@ -24,7 +24,9 @@ var UI_TEXT = {
     distBitFar: 'agak jauh!',
     distFar: 'jauh!',
     distVeryFar: 'sangat jauh!',
-    distSuperFar: 'sangat-sangat jauh!'
+    distSuperFar: 'sangat-sangat jauh!',
+    distFlown: 'Sudah terbang kira-kira',
+    distOf: 'dari'
   },
   en: {
     hint: 'Tap any planet to fly your rocket there!',
@@ -43,67 +45,69 @@ var UI_TEXT = {
     distBitFar: 'a bit far!',
     distFar: 'far!',
     distVeryFar: 'very far!',
-    distSuperFar: 'super, super far!'
+    distSuperFar: 'super, super far!',
+    distFlown: 'Flown about',
+    distOf: 'of'
   }
 };
 
 /* Gambar memakai aset app Tata Surya (../solar/img/) */
 var PLANETS = [
-  { id: 'sun', img: '../solar/img/sun.webp', round: false, dist: 0,
+  { id: 'sun', img: '../solar/img/sun.webp', round: false, dist: 0, kmSun: 0,
     name: { id: 'Matahari', en: 'The Sun' },
     fact: { id: 'Bola api raksasa yang memberi cahaya dan rasa hangat untuk kita semua!',
             en: 'A giant glowing ball that gives us light and keeps us warm!' },
     glow: 'drop-shadow(0 0 22px rgba(251,191,36,.75))',
     x: 50, y: 11, size: 70, floatDur: 4.5, floatDelay: 0 },
-  { id: 'mercury', img: '../solar/img/mercury.jpg', round: true, dist: 1,
+  { id: 'mercury', img: '../solar/img/mercury.jpg', round: true, dist: 1, kmSun: 57900000,
     name: { id: 'Merkurius', en: 'Mercury' },
     fact: { id: 'Planet paling kecil dan paling dekat dengan Matahari. Cepat sekali mengelilinginya!',
             en: 'The smallest planet and the closest to the Sun. It races around it very fast!' },
     glow: 'drop-shadow(0 0 14px rgba(203,213,225,.5))',
     x: 15, y: 16, size: 42, floatDur: 3.6, floatDelay: 0.3 },
-  { id: 'venus', img: '../solar/img/venus.jpg', round: true, dist: 2,
+  { id: 'venus', img: '../solar/img/venus.jpg', round: true, dist: 2, kmSun: 108200000,
     name: { id: 'Venus', en: 'Venus' },
     fact: { id: 'Planet paling terang di langit! Ia bersembunyi di balik awan yang tebal.',
             en: 'The brightest planet in the sky! It hides behind thick clouds.' },
     glow: 'drop-shadow(0 0 16px rgba(253,224,71,.55))',
     x: 85, y: 16, size: 52, floatDur: 4.0, floatDelay: 0.7 },
-  { id: 'earth', img: '../solar/img/earth.jpg', round: true, dist: 3,
+  { id: 'earth', img: '../solar/img/earth.jpg', round: true, dist: 3, kmSun: 149600000,
     name: { id: 'Bumi', en: 'Earth' },
     fact: { id: 'Rumah kita tercinta! Penuh laut biru, pohon hijau, dan teman-teman.',
             en: 'Our lovely home! Full of blue oceans, green trees, and friends.' },
     glow: 'drop-shadow(0 0 16px rgba(56,189,248,.55))',
     x: 17, y: 38, size: 58, floatDur: 4.1, floatDelay: 0.4 },
-  { id: 'moon', img: '../solar/img/moon.jpg', round: true, dist: 3.2,
+  { id: 'moon', img: '../solar/img/moon.jpg', round: true, dist: 3.2, kmSun: 149600000,
     name: { id: 'Bulan', en: 'The Moon' },
     fact: { id: 'Teman setia Bumi di malam hari yang bersinar lembut!',
             en: 'Earth’s night-time buddy that glows softly in the dark sky!' },
     glow: 'drop-shadow(0 0 16px rgba(226,232,240,.6))',
     x: 40, y: 33, size: 40, floatDur: 3.8, floatDelay: 0.9 },
-  { id: 'mars', img: '../solar/img/mars.jpg', round: true, dist: 4,
+  { id: 'mars', img: '../solar/img/mars.jpg', round: true, dist: 4, kmSun: 227900000,
     name: { id: 'Mars', en: 'Mars' },
     fact: { id: 'Si Planet Merah! Punya gunung tertinggi yang super besar.',
             en: 'The Red Planet! It has the tallest mountain in the solar system.' },
     glow: 'drop-shadow(0 0 16px rgba(249,115,22,.5))',
     x: 65, y: 35, size: 50, floatDur: 4.3, floatDelay: 0.2 },
-  { id: 'jupiter', img: '../solar/img/jupiter.jpg', round: true, dist: 6,
+  { id: 'jupiter', img: '../solar/img/jupiter.jpg', round: true, dist: 6, kmSun: 778500000,
     name: { id: 'Jupiter', en: 'Jupiter' },
     fact: { id: 'Planet paling besar! Seperti kakak raksasa di luar angkasa.',
             en: 'The biggest planet! Like a giant friendly big brother in space.' },
     glow: 'drop-shadow(0 0 18px rgba(253,186,116,.45))',
     x: 86, y: 44, size: 66, floatDur: 4.8, floatDelay: 0.6 },
-  { id: 'saturn', img: '../solar/img/saturn.png', round: false, wide: true, dist: 7.5,
+  { id: 'saturn', img: '../solar/img/saturn.png', round: false, wide: true, dist: 7.5, kmSun: 1434000000,
     name: { id: 'Saturnus', en: 'Saturn' },
     fact: { id: 'Punya cincin cantik dari es yang berkilau seperti mahkota!',
             en: 'It wears a shiny ring made of ice that sparkles like a crown!' },
     glow: 'drop-shadow(0 0 16px rgba(250,204,21,.5))',
     x: 18, y: 64, size: 66, floatDur: 4.4, floatDelay: 1.1 },
-  { id: 'uranus', img: '../solar/img/uranus.jpg', round: true, dist: 9,
+  { id: 'uranus', img: '../solar/img/uranus.jpg', round: true, dist: 9, kmSun: 2871000000,
     name: { id: 'Uranus', en: 'Uranus' },
     fact: { id: 'Planet biru kehijauan yang miring, seperti bola yang menggelinding!',
             en: 'A blue-green planet tipped on its side, like a rolling ball!' },
     glow: 'drop-shadow(0 0 16px rgba(94,234,212,.55))',
     x: 48, y: 60, size: 54, floatDur: 4.6, floatDelay: 0.5 },
-  { id: 'neptune', img: '../solar/img/neptune.jpg', round: true, dist: 10,
+  { id: 'neptune', img: '../solar/img/neptune.jpg', round: true, dist: 10, kmSun: 4495000000,
     name: { id: 'Neptunus', en: 'Neptune' },
     fact: { id: 'Planet paling jauh dari Matahari! Biru tua dengan angin yang sangat kencang.',
             en: 'The farthest planet from the Sun! Deep blue with very strong winds.' },
@@ -259,22 +263,48 @@ function earthPlanet() {
   for (var i = 0; i < PLANETS.length; i++) if (PLANETS[i].id === 'earth') return PLANETS[i];
   return PLANETS[0];
 }
+function sceneEl() { return document.getElementById('space-scene'); }
+function arenaEl() { return document.getElementById('space-arena'); }
+function centerScrollOn(x, smooth) {
+  var arena = arenaEl();
+  var max = Math.max(0, arena.scrollWidth - arena.clientWidth);
+  var target = Math.max(0, Math.min(max, x - arena.clientWidth / 2));
+  if (smooth && arena.scrollTo) arena.scrollTo({ left: target, behavior: 'smooth' });
+  else arena.scrollLeft = target;
+}
+function tripKm(from, to) {
+  if (!from || !to || from.id === to.id) return 0;
+  var pair = [from.id, to.id].sort().join('-');
+  if (pair === 'earth-moon') return 384400;
+  return Math.abs((to.kmSun || 0) - (from.kmSun || 0));
+}
+function formatKm(km) {
+  return Math.round(km).toLocaleString(currentLang === 'id' ? 'id-ID' : 'en-US');
+}
+function flightDistanceText(t) {
+  if (!flightInfo) return '';
+  var u = UI_TEXT[currentLang];
+  var flown = flightInfo.totalKm * Math.max(0, Math.min(1, t));
+  return u.distFlown + ' ' + formatKm(flown) + ' ' + u.distOf + ' ' +
+    formatKm(flightInfo.totalKm) + ' km';
+}
 function placeRocketAtEarth() {
   var earth = earthPlanet();
   currentPlanet = earth;
   rocketDist = earth.dist;
-  var rect = document.getElementById('space-arena').getBoundingClientRect();
-  rocketPos.x = (earth.x / 100) * rect.width + 42;
-  rocketPos.y = (earth.y / 100) * rect.height + 26;
+  var rect = sceneEl().getBoundingClientRect();
+  rocketPos.x = (earth.x / 100) * rect.width + 54;
+  rocketPos.y = (earth.y / 100) * rect.height - 38;
   var el = document.getElementById('rocket');
   el.style.left = rocketPos.x + 'px';
   el.style.top = rocketPos.y + 'px';
   el.style.transform = 'translate(-50%,-50%) rotate(0deg)';
+  centerScrollOn(rocketPos.x, false);
 }
 
 function spawnTrailParticle(x, y) {
   if (REDUCED) return;
-  var arena = document.getElementById('space-arena');
+  var arena = sceneEl();
   var p = document.createElement('div');
   p.className = 'trail-particle';
   var colors = ['#fde047', '#fb923c', '#38bdf8', '#f8fafc'];
@@ -290,7 +320,7 @@ function spawnTrailParticle(x, y) {
 
 function spawnSpeedLine(angleDeg) {
   if (REDUCED) return;
-  var arena = document.getElementById('space-arena');
+  var arena = sceneEl();
   var rect = arena.getBoundingClientRect();
   var line = document.createElement('div');
   line.className = 'speed-line';
@@ -327,7 +357,7 @@ function flightEndImg(planet) {
 }
 var flightInfo = null;
 function showFlightBanner(from, to, gap) {
-  flightInfo = { from: from, to: to, gap: gap };
+  flightInfo = { from: from, to: to, gap: gap, totalKm: tripKm(from, to), t: 0 };
   document.getElementById('flight-text').textContent =
     from.name[currentLang] + ' \u2192 ' + to.name[currentLang] + ' \u00b7 ' + distanceLabel(gap);
   document.getElementById('flight-from').innerHTML = flightEndImg(from);
@@ -339,6 +369,10 @@ function setFlightProgress(t) {
   var pct = Math.round(Math.max(0, Math.min(1, t)) * 1000) / 10;
   document.getElementById('flight-fill').style.width = pct + '%';
   document.getElementById('flight-rocket').style.left = pct + '%';
+  if (flightInfo) {
+    flightInfo.t = Math.max(0, Math.min(1, t));
+    document.getElementById('flight-distance').textContent = flightDistanceText(flightInfo.t);
+  }
 }
 function hideFlightBanner() {
   flightInfo = null;
@@ -348,7 +382,7 @@ function hideFlightBanner() {
 function flyToPlanet(planet) {
   if (isFlying) return;
   isFlying = true;
-  var rect = document.getElementById('space-arena').getBoundingClientRect();
+  var rect = sceneEl().getBoundingClientRect();
   var targetX = (planet.x / 100) * rect.width;
   var targetY = (planet.y / 100) * rect.height;
   var startX = rocketPos.x, startY = rocketPos.y;
@@ -363,7 +397,7 @@ function flyToPlanet(planet) {
   var spaceGap = Math.abs(planet.dist - rocketDist);
   var screenGap = Math.hypot(dx, dy) / Math.max(rect.width, rect.height);
   var far = Math.min(1, spaceGap / 8 + screenGap * 0.35);
-  var duration = Math.round(1400 + far * 1800); /* 1,4 dtk dekat -> 3,2 dtk jauh */
+  var duration = Math.round(2600 + far * 3400); /* 2,6 dtk dekat -> 6 dtk jauh, pelan biar terasa perjalanannya */
   var origin = currentPlanet || earthPlanet();
   showFlightBanner(origin, planet, spaceGap);
   playWhooshSound(duration);
@@ -377,11 +411,15 @@ function flyToPlanet(planet) {
     rocketDist = planet.dist;
     currentPlanet = planet;
     setFlightProgress(1);
-    hideFlightBanner();
+    centerScrollOn(targetX, false);
     rocketFire.classList.add('dim');
-    isFlying = false;
     shakeArena();
-    onArrivePlanet(planet);
+    /* tunjukkan total jarak sebentar sebelum kartu fakta muncul */
+    setTimeout(function () {
+      hideFlightBanner();
+      isFlying = false;
+      onArrivePlanet(planet);
+    }, REDUCED ? 350 : 850);
   }
   if (REDUCED) { arrive(); return; }
 
@@ -412,6 +450,7 @@ function flyToPlanet(planet) {
     }
     if (now - lastLine > 55) { spawnSpeedLine(angleDeg); lastLine = now; }
     setFlightProgress(ease);
+    centerScrollOn(currX, false);
     if (t < 1) requestAnimationFrame(animateFlight); else arrive();
   }
   requestAnimationFrame(animateFlight);
@@ -481,6 +520,7 @@ function setLanguage(lang) {
   if (flightInfo) {
     document.getElementById('flight-text').textContent =
       flightInfo.from.name[lang] + ' \u2192 ' + flightInfo.to.name[lang] + ' \u00b7 ' + distanceLabel(flightInfo.gap);
+    document.getElementById('flight-distance').textContent = flightDistanceText(flightInfo.t || 0);
   }
   if (activePlanet && !document.getElementById('planet-modal').classList.contains('hidden')) {
     document.getElementById('modal-title').textContent = activePlanet.name[lang];
@@ -545,11 +585,12 @@ window.addEventListener('resize', function () {
   if (isFlying) return;
   var el = document.getElementById('rocket');
   if (currentPlanet && currentPlanet.id !== 'earth') {
-    var rect = document.getElementById('space-arena').getBoundingClientRect();
+    var rect = sceneEl().getBoundingClientRect();
     rocketPos.x = (currentPlanet.x / 100) * rect.width;
     rocketPos.y = (currentPlanet.y / 100) * rect.height;
     el.style.left = rocketPos.x + 'px';
     el.style.top = rocketPos.y + 'px';
+    centerScrollOn(rocketPos.x, false);
   } else {
     placeRocketAtEarth();
   }

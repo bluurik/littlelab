@@ -1,4 +1,4 @@
-/* Tenggelam atau Mengapung / Sink or Float — Little Lab
+/* Tenggelam atau Mengapung / Sink or Float · Little Lab
    Eksplorasi, bukan kuis: tidak ada skor, tidak ada benar/salah.
    Tebakan apa pun dirayakan sama; kalimat hasil memakai
    "Betul, ..." kalau tebakan cocok dan "Ternyata ..." kalau tidak. */
@@ -126,7 +126,7 @@
       themeToLight: 'Ganti ke mode terang',
       themeToDark: 'Ganti ke mode gelap',
       grownTitle: 'Untuk orang tua',
-      grownText: 'Benda yang ringan dan berisi banyak udara (bebek karet, bola plastik, perahu kertas) bisa mengapung karena air mendorongnya ke atas. Benda yang padat dan berat untuk ukurannya (batu, sendok logam, kunci, koin) tenggelam ke dasar. Tidak ada tebakan yang salah di sini — anak sedang belajar memprediksi, persis seperti ilmuwan. Seru juga dicoba beneran di bak mandi atau baskom, selalu dengan pengawasan orang dewasa, dan jauhkan benda kecil seperti koin dan kunci dari mulut anak.',
+      grownText: 'Benda yang ringan dan berisi banyak udara (bebek karet, bola plastik, perahu kertas) bisa mengapung karena air mendorongnya ke atas. Benda yang padat dan berat untuk ukurannya (batu, sendok logam, kunci, koin) tenggelam ke dasar. Tidak ada tebakan yang salah di sini, anak sedang belajar memprediksi, persis seperti ilmuwan. Seru juga dicoba beneran di bak mandi atau baskom, selalu dengan pengawasan orang dewasa, dan jauhkan benda kecil seperti koin dan kunci dari mulut anak.',
       foot: 'Dibuat untuk Besta 💛 · © 2026 Little Lab'
     },
     en: {
@@ -143,7 +143,7 @@
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
       grownTitle: 'For grown-ups',
-      grownText: 'Light objects full of air (a rubber duck, a plastic ball, a paper boat) can float because the water pushes them up. Dense, heavy-for-their-size objects (a rock, a metal spoon, a key, a coin) sink to the bottom. There are no wrong guesses here — your child is learning to predict, just like a scientist. It is fun to try for real in the bath or a basin, always with a grown-up watching, and keep small objects like coins and keys away from little mouths.',
+      grownText: 'Light objects full of air (a rubber duck, a plastic ball, a paper boat) can float because the water pushes them up. Dense, heavy-for-their-size objects (a rock, a metal spoon, a key, a coin) sink to the bottom. There are no wrong guesses here, your child is learning to predict, just like a scientist. It is fun to try for real in the bath or a basin, always with a grown-up watching, and keep small objects like coins and keys away from little mouths.',
       foot: 'Made for Besta 💛 · © 2026 Little Lab'
     }
   };

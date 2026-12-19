@@ -1,5 +1,5 @@
 /* ============================================================
-   Mengenal Hewan — Little Lab
+   Mengenal Hewan · Little Lab
    Foto asli (CDN cdn.littlelab.my.id/hewan/img/), nama Indonesia + Inggris,
    satu fakta singkat, panduan cara baca (teks), dan kelompok.
 
@@ -929,7 +929,7 @@ const PHOTO = (animal) => 'https://cdn.littlelab.my.id/hewan/img/' + animal.id +
 const TEXT = {
   id: {
     docTitle: 'Mengenal Hewan · Little Lab',
-    metaDesc: 'Mengenal Hewan — ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada suara pengucapan Indonesia/English, mode terang/gelap, dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
+    metaDesc: 'Mengenal Hewan · ketuk foto hewan untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Ada suara pengucapan Indonesia/English, mode terang/gelap, dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
     brand: 'Mengenal Hewan',
     lead: 'Ketuk hewan untuk melihat lebih dekat.',
     tabsLabel: 'Kelompok hewan',
@@ -958,7 +958,7 @@ const TEXT = {
   },
   en: {
     docTitle: 'Animals · Little Lab',
-    metaDesc: 'Animals — tap an animal photo to see its name, how to say it, a short fact, and its group. Indonesian/English pronunciation audio, light/dark mode, and Indonesian/English available. No ads and no account. Made for Besta.',
+    metaDesc: 'Animals · tap an animal photo to see its name, how to say it, a short fact, and its group. Indonesian/English pronunciation audio, light/dark mode, and Indonesian/English available. No ads and no account. Made for Besta.',
     brand: 'Animals',
     lead: 'Tap an animal to take a closer look.',
     tabsLabel: 'Animal groups',

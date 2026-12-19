@@ -1,4 +1,4 @@
-/* Hewan & Rumahnya — Little Lab
+/* Hewan & Rumahnya · Little Lab
    Jelajahi 4 habitat (hutan, laut, padang rumput, kutub) dan
    tebak rumah hewan. Tanpa skor, tanpa benar/salah.
    Foto hewan dipakai ulang dari ../hewan/img/ (kredit di hewan/README),
@@ -50,7 +50,7 @@ const UI = {
     right: (a, h) => 'Betul! ' + a + ' tinggal ' + h + '.',
     wrong: (a, h) => 'Hmm, ' + a.toLowerCase() + ' tinggalnya ' + h + '.',
     parentsTitle: 'Untuk orang tua',
-    parentsText: 'Habitat adalah rumah hewan — tempat ia makan, tidur, dan berlindung. Ajak anak menyebutkan hewan di sekitar rumah dan menebak di mana rumahnya: burung di pohon, ikan di air, kucing di rumah kita.',
+    parentsText: 'Habitat adalah rumah hewan, tempat ia makan, tidur, dan berlindung. Ajak anak menyebutkan hewan di sekitar rumah dan menebak di mana rumahnya: burung di pohon, ikan di air, kucing di rumah kita.',
     themeLight: 'Ganti ke mode terang', themeDark: 'Ganti ke mode gelap',
   },
   en: {
@@ -61,7 +61,7 @@ const UI = {
     right: (a, h) => 'That’s right! The ' + a.toLowerCase() + ' lives ' + h + '.',
     wrong: (a, h) => 'Hmm, the ' + a.toLowerCase() + ' lives ' + h + '.',
     parentsTitle: 'For grown-ups',
-    parentsText: 'A habitat is an animal’s home — where it eats, sleeps, and stays safe. Ask your child to name animals around your home and guess where they live: a bird in a tree, a fish in water, a cat in our house.',
+    parentsText: 'A habitat is an animal’s home, where it eats, sleeps, and stays safe. Ask your child to name animals around your home and guess where they live: a bird in a tree, a fish in water, a cat in our house.',
     themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode',
   },
 };

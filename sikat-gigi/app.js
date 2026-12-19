@@ -1,4 +1,4 @@
-/* Timer Sikat Gigi — Little Lab
+/* Timer Sikat Gigi · Little Lab
    Pendamping menyikat gigi balita: timer 30 detik / 1 menit / 2 menit,
    empat zona (atas, bawah, kiri, kanan) diumumkan suara + teks,
    sikat berpindah posisi mengikuti zona. Tanpa skor. */
@@ -23,7 +23,7 @@
       duration: 'Durasi',
       remaining: 'Sisa waktu',
       parentTitle: 'Untuk orang tua',
-      parentBody: 'Sikat gigi anak 2 kali sehari selama 2 menit, pagi setelah sarapan dan malam sebelum tidur. Untuk balita, pasta giginya cukup sebesar biji beras, dan tetap dampingi anak selama menyikat. Timer ini hanya pendamping supaya waktunya cukup dan suasananya menyenangkan — bukan pengganti pengawasan orang tua.',
+      parentBody: 'Sikat gigi anak 2 kali sehari selama 2 menit, pagi setelah sarapan dan malam sebelum tidur. Untuk balita, pasta giginya cukup sebesar biji beras, dan tetap dampingi anak selama menyikat. Timer ini hanya pendamping supaya waktunya cukup dan suasananya menyenangkan, bukan pengganti pengawasan orang tua.',
       foot: 'Dibuat untuk Besta · © 2026 Little Lab'
     },
     en: {
@@ -43,7 +43,7 @@
       duration: 'Time',
       remaining: 'Time left',
       parentTitle: 'For grown-ups',
-      parentBody: 'Brush your child’s teeth twice a day for 2 minutes, in the morning after breakfast and at night before bed. For toddlers, a rice-grain amount of toothpaste is enough, and stay with your child while brushing. This timer is just a friendly companion to help the time pass — it does not replace a grown-up watching over.',
+      parentBody: 'Brush your child’s teeth twice a day for 2 minutes, in the morning after breakfast and at night before bed. For toddlers, a rice-grain amount of toothpaste is enough, and stay with your child while brushing. This timer is just a friendly companion to help the time pass, it does not replace a grown-up watching over.',
       foot: 'Made for Besta · © 2026 Little Lab'
     }
   };

@@ -205,8 +205,8 @@ html[data-theme="light"] .bg { display: none; }
   font-weight: 600;
   white-space: nowrap;
 }
-.brand-ico { display: inline-flex; color: var(--gold); }
-.brand-ico svg { display: block; width: 16px; height: 16px; }
+.brand-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #141b3d; border: 1px solid var(--line, rgba(255,255,255,.18)); color: var(--gold); flex: 0 0 auto; }
+.brand-ico svg { display: block; width: 24px; height: 24px; }
 
 .back {
   display: inline-flex;
@@ -960,3 +960,4 @@ html[data-theme="dark"] .mode-btn.on { color: #06281d; }
     transition-duration: 0.01ms !important;
   }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

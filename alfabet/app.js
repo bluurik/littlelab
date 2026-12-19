@@ -1,5 +1,5 @@
 /* ============================================================
-   Alfabet A–Z — Little Lab
+   Alfabet A–Z · Little Lab
    Halaman terpisah untuk 26 huruf alfabet.
 
    - Ketuk kartu -> huruf besar, nama, cara baca, contoh.
@@ -50,7 +50,7 @@ const LETTERS = [
 const TEXT = {
   id: {
     docTitle: 'Alfabet A–Z · Little Lab',
-    metaDesc: 'Alfabet A–Z — kenali 26 huruf alfabet. Ketuk huruf untuk melihat bentuk, nama, cara baca, contoh kata, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
+    metaDesc: 'Alfabet A–Z · kenali 26 huruf alfabet. Ketuk huruf untuk melihat bentuk, nama, cara baca, contoh kata, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
     brand: 'Alfabet A–Z',
     lead: 'Ketuk huruf untuk melihat bentuk dan namanya.',
     gridLabel: 'Huruf A–Z',
@@ -73,7 +73,7 @@ const TEXT = {
   },
   en: {
     docTitle: 'Alphabet A–Z · Little Lab',
-    metaDesc: 'Alphabet A–Z — learn the 26 alphabet letters. Tap a letter to see its shape, name, pronunciation, example word, and hear it. Light/dark mode and Indonesian/English. No ads and no account. Made for Besta.',
+    metaDesc: 'Alphabet A–Z · learn the 26 alphabet letters. Tap a letter to see its shape, name, pronunciation, example word, and hear it. Light/dark mode and Indonesian/English. No ads and no account. Made for Besta.',
     brand: 'Alphabet A–Z',
     lead: 'Tap a letter to see its shape and name.',
     gridLabel: 'A–Z letters',

@@ -103,7 +103,7 @@
       wrong: 'Hmm, coba dengar lagi ya.',
       next: 'Berikutnya', finish: 'Hebat! Telingamu hebat!', playAgain: 'Main Lagi',
       parentTitle: 'Untuk orang tua',
-      parentText: 'Game mendengar ini melatih anak mengenali suara sebelum melihat gambarnya. Semua suaranya rekaman asli — hewan dan kendaraan. Ajak anak menebak dulu sebelum mengetuk, lalu sebutkan nama suara di sekitar rumah dan jalan: kucing mengeong, motor lewat, kereta jauh. Jaga volume tetap lembut, terutama untuk suara sirene dan klakson.'
+      parentText: 'Game mendengar ini melatih anak mengenali suara sebelum melihat gambarnya. Semua suaranya rekaman asli, hewan dan kendaraan. Ajak anak menebak dulu sebelum mengetuk, lalu sebutkan nama suara di sekitar rumah dan jalan: kucing mengeong, motor lewat, kereta jauh. Jaga volume tetap lembut, terutama untuk suara sirene dan klakson.'
     },
     en: {
       title: 'What Sound Is That?', subtitle: 'Listen, then guess the picture!',
@@ -114,7 +114,7 @@
       wrong: 'Hmm, listen again.',
       next: 'Next', finish: 'Great! What great ears!', playAgain: 'Play Again',
       parentTitle: 'For grown-ups',
-      parentText: 'This listening game helps children recognize a sound before seeing its picture. Every sound is a real recording — animals and vehicles. Let your child guess before tapping, then name the sounds around the house and street: a cat meowing, a motorcycle passing, a faraway train. Keep the volume gentle, especially for sirens and horns.'
+      parentText: 'This listening game helps children recognize a sound before seeing its picture. Every sound is a real recording, animals and vehicles. Let your child guess before tapping, then name the sounds around the house and street: a cat meowing, a motorcycle passing, a faraway train. Keep the volume gentle, especially for sirens and horns.'
     }
   };
 
@@ -238,8 +238,10 @@
     toastEl.classList.toggle('show', !!text);
   }
 
+  var played = false;
   function newRound() {
     solved = false;
+    played = false;
     mystery = queue[index];
     pickOptions();
     renderDots();
@@ -310,6 +312,7 @@
   }
 
   btnListen.addEventListener('click', function () {
+    played = true;
     playSound();
     if (!solved) listenLabel.textContent = T().again;
   });
@@ -344,7 +347,7 @@
       $('finishText').textContent = t.finish;
       $('btnAgain').textContent = t.playAgain;
     } else if (mystery) {
-      listenLabel.textContent = solved ? t.listen : t.again;
+      listenLabel.textContent = (solved || !played) ? t.listen : t.again;
       btnNext.textContent = t.next;
       if (solved) setToast(t.correct(mystery.name[lang]));
       renderChoices();

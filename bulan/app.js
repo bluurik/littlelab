@@ -1,4 +1,4 @@
-/* Fase Bulan — Little Lab
+/* Fase Bulan · Little Lab
    8 fase Bulan untuk balita: bulan besar yang bisa diketuk/digeser,
    nama + cara baca + fakta ID/EN, speaker, dan fase kira-kira malam ini.
    Tanpa library, tanpa akun, tanpa iklan. Dibuat untuk Besta. */
@@ -104,14 +104,14 @@
       calTitle: 'Kalender Bulan Ini',
       calPrev: 'Bulan sebelumnya', calNext: 'Bulan berikutnya',
       calGridLabel: 'Kalender fase Bulan',
-      calNote: 'Kira-kira — fase sebenarnya bisa beda sedikit.',
+      calNote: 'Kira-kira, fase sebenarnya bisa beda sedikit.',
       calTonight: 'Malam ini',
       calInfo: function (d, name, pct) { return 'Tanggal ' + d + ': ' + name + ' · ' + pct + '% terang'; },
       weekdays: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
       months: ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
       creditLead: 'Dibuat untuk',
       title: 'Fase Bulan · Little Lab',
-      metaDesc: 'Fase Bulan — lihat Bulan berubah bentuk dari malam ke malam: bulan baru, sabit, paruh, cembung, sampai purnama. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
+      metaDesc: 'Fase Bulan · lihat Bulan berubah bentuk dari malam ke malam: bulan baru, sabit, paruh, cembung, sampai purnama. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
     },
     en: {
       brand: 'Moon Phases',
@@ -134,14 +134,14 @@
       calTitle: "This Month's Moon",
       calPrev: 'Previous month', calNext: 'Next month',
       calGridLabel: 'Moon phase calendar',
-      calNote: 'Approximate — the real phase may differ slightly.',
+      calNote: 'Approximate, the real phase may differ slightly.',
       calTonight: 'Tonight',
       calInfo: function (d, name, pct) { return 'Day ' + d + ': ' + name + ' · ' + pct + '% lit'; },
       weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
       creditLead: 'Made for',
       title: 'Moon Phases · Little Lab',
-      metaDesc: 'Moon Phases — watch the Moon change shape night after night: new moon, crescent, quarter, gibbous, and full moon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
+      metaDesc: 'Moon Phases · watch the Moon change shape night after night: new moon, crescent, quarter, gibbous, and full moon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
     }
   };
 

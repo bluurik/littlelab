@@ -17,7 +17,7 @@
       cheerWater: 'Airnya segar! Sekarang sinar matahari, ya.',
       cheerSun: 'Hangat! Sekarang siram air, ya.',
       parentsTitle: 'Untuk orang tua',
-      parentsText: 'Tanaman butuh dua hal untuk tumbuh: air dan cahaya matahari — di sini anak memilih bibit (bunga, bunga matahari, tomat, wortel) lalu mengetuknya bergantian, tanpa skor dan tanpa salah. Coba juga yang beneran: letakkan biji kacang hijau di kapas basah dalam gelas bening, siram sedikit tiap hari, dan amati akar serta tunasnya muncul dalam beberapa hari. Anak yang menyiram sendiri biasanya jauh lebih semangat mengamati.',
+      parentsText: 'Tanaman butuh dua hal untuk tumbuh: air dan cahaya matahari, di sini anak memilih bibit (bunga, bunga matahari, tomat, wortel) lalu mengetuknya bergantian, tanpa skor dan tanpa salah. Coba juga yang beneran: letakkan biji kacang hijau di kapas basah dalam gelas bening, siram sedikit tiap hari, dan amati akar serta tunasnya muncul dalam beberapa hari. Anak yang menyiram sendiri biasanya jauh lebih semangat mengamati.',
       footer: 'Dibuat untuk Besta · © 2026 Little Lab'
     },
     en: {
@@ -35,7 +35,7 @@
       cheerWater: 'Fresh water! Now sunshine, please.',
       cheerSun: 'Warm sunshine! Now water, please.',
       parentsTitle: 'For grown-ups',
-      parentsText: 'Plants need two things to grow: water and sunlight — here your child picks a seed (flower, sunflower, tomato, carrot) and taps in turn, with no score and no wrong answers. Try it for real too: put a mung bean on damp cotton in a clear cup, add a little water every day, and watch the root and sprout appear within a few days. Children who water it themselves are usually far more excited to observe.',
+      parentsText: 'Plants need two things to grow: water and sunlight, here your child picks a seed (flower, sunflower, tomato, carrot) and taps in turn, with no score and no wrong answers. Try it for real too: put a mung bean on damp cotton in a clear cup, add a little water every day, and watch the root and sprout appear within a few days. Children who water it themselves are usually far more excited to observe.',
       footer: 'Made for Besta · © 2026 Little Lab'
     }
   };

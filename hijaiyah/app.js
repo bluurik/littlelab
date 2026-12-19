@@ -1,5 +1,5 @@
 /* ============================================================
-   Huruf Hijaiyah — Little Lab
+   Huruf Hijaiyah · Little Lab
    Halaman terpisah untuk 28 huruf hijaiyah inti.
 
    - Ketuk kartu -> tulisan Arab besar, nama Latin, cara baca,
@@ -54,7 +54,7 @@ const LETTERS = [
 const TEXT = {
   id: {
     docTitle: 'Huruf Hijaiyah · Little Lab',
-    metaDesc: 'Huruf Hijaiyah — kenali 28 huruf hijaiyah inti. Ketuk huruf untuk melihat tulisan Arab, nama, cara baca, contoh, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
+    metaDesc: 'Huruf Hijaiyah · kenali 28 huruf hijaiyah inti. Ketuk huruf untuk melihat tulisan Arab, nama, cara baca, contoh, dan mendengar suaranya. Mode terang/gelap dan bahasa Indonesia/English. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.',
     brand: 'Huruf Hijaiyah',
     lead: 'Ketuk huruf hijaiyah untuk melihat tulisan dan namanya.',
     gridLabel: 'Huruf hijaiyah',
@@ -87,7 +87,7 @@ const TEXT = {
   },
   en: {
     docTitle: 'Hijaiyah Letters · Little Lab',
-    metaDesc: 'Hijaiyah Letters — learn 28 core hijaiyah letters. Tap a letter to see the Arabic script, name, pronunciation, example, and hear it. Light/dark mode and Indonesian/English. No ads and no account. Made for Besta.',
+    metaDesc: 'Hijaiyah Letters · learn 28 core hijaiyah letters. Tap a letter to see the Arabic script, name, pronunciation, example, and hear it. Light/dark mode and Indonesian/English. No ads and no account. Made for Besta.',
     brand: 'Hijaiyah Letters',
     lead: 'Tap a hijaiyah letter to see its script and name.',
     gridLabel: 'Hijaiyah letters',

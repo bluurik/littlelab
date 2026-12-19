@@ -1,5 +1,5 @@
 /* ============================================================
-   Bentuk di Sekitar Kita — Little Lab
+   Bentuk di Sekitar Kita · Little Lab
    Mengenal 8 bentuk dasar lewat benda di sekitar kita.
 
    - Ketuk bentuk besar atau tombol speaker untuk mendengar nama.
@@ -200,7 +200,7 @@
       hint: 'Geser atau ketuk panah untuk pindah bentuk',
       creditLead: 'Dibuat untuk',
       title: 'Bentuk di Sekitar Kita · Little Lab',
-      metaDesc: 'Bentuk di Sekitar Kita — kenali 8 bentuk dasar dan temukan contohnya di sekitar kita: roda, kotak, atap, pintu, telur, bintang laut, daun, dan semangka. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
+      metaDesc: 'Bentuk di Sekitar Kita · kenali 8 bentuk dasar dan temukan contohnya di sekitar kita: roda, kotak, atap, pintu, telur, bintang laut, daun, dan semangka. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
     },
     en: {
       brand: 'Shapes Around Us',
@@ -221,7 +221,7 @@
       hint: 'Swipe or tap the arrows to change shape',
       creditLead: 'Made for',
       title: 'Shapes Around Us · Little Lab',
-      metaDesc: 'Shapes Around Us — learn 8 basic shapes and find examples around you: wheel, box, roof, door, egg, starfish, leaf, and watermelon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
+      metaDesc: 'Shapes Around Us · learn 8 basic shapes and find examples around you: wheel, box, roof, door, egg, starfish, leaf, and watermelon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
     }
   };
 

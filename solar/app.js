@@ -744,6 +744,13 @@ requestAnimationFrame(loop);
 /* 13. ELEMEN                                                 */
 /* ---------------------------------------------------------- */
 const hint = document.getElementById('hint');
+try {
+  if (localStorage.getItem('littlelab.lang') === 'en') {
+    hint.textContent = 'Tap a planet to hear its name';
+    var ch = document.getElementById('cardHint');
+    if (ch) ch.textContent = 'tap anywhere to go back';
+  }
+} catch (e) {}
 const card = document.getElementById('card');
 const cardName = document.getElementById('cardName');
 const cardEn = document.getElementById('cardEn');

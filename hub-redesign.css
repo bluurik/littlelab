@@ -679,3 +679,30 @@ html[data-theme="dark"] .theme-opt-sun { display: none; }
 #btnTheme .ico { width: 19px; height: 19px; }
 
 html[data-theme="dark"] .theme-opt-moon { color: #ffffff; }
+
+/* Perbaikan audit 2026-12-19: target sentuh, kontras footer, label Support tetap tampil */
+.card-speak { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+.footer-links a, .made { opacity: 1; }
+html[data-theme="light"] .footer-links a, html[data-theme="light"] .made { color: rgba(27,36,64,.82); }
+html[data-theme="dark"] .footer-links a, html[data-theme="dark"] .made { color: rgba(234,241,255,.85); }
+@media (max-width: 400px) {
+  .love-btn { padding: 0 10px 0 9px; gap: 5px; }
+  .love-label { display: inline; font-size: 0.78rem; }
+}
+
+/* Made for Besta: teks polos, bukan badge */
+.made {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.made strong { color: inherit; font-weight: 800; }
+.made svg { width: 14px; height: 14px; fill: #f5b942; flex: 0 0 auto; }

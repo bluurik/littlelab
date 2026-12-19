@@ -133,3 +133,5 @@ html[data-theme="light"] .number-card .star { color: #d99a06; }
   .number-card .star { color: #d99a06; }
   .shape-card .example { color: #5a6480; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

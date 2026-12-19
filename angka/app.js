@@ -1,5 +1,5 @@
 /* ============================================================
-   Angka & Hitung — Little Lab
+   Angka & Hitung · Little Lab
    Mengenal angka 1–10 dan berlatih menghitung bintang.
 
    - Ketuk angka di pemilih atau panah untuk pindah angka.
@@ -59,7 +59,7 @@
       hint: 'Ketuk bintang, atau tekan Hitung semua',
       creditLead: 'Dibuat untuk',
       title: 'Angka & Hitung · Little Lab',
-      metaDesc: 'Angka & Hitung — kenali angka 1–10 dan berlatih menghitung bintang. Ketuk bintang satu per satu, dengar suara angka, dan coba hitung semua. Bahasa Indonesia/English, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
+      metaDesc: 'Angka & Hitung · kenali angka 1–10 dan berlatih menghitung bintang. Ketuk bintang satu per satu, dengar suara angka, dan coba hitung semua. Bahasa Indonesia/English, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
     },
     en: {
       brand: 'Numbers & Counting',
@@ -89,7 +89,7 @@
       hint: 'Tap a star, or press Count all',
       creditLead: 'Made for',
       title: 'Numbers & Counting · Little Lab',
-      metaDesc: 'Numbers & Counting — learn numbers 1–10 and practise counting stars. Tap stars one by one, hear the number, and try counting all. Indonesian/English, light/dark mode. No ads and no account. Made for Besta.'
+      metaDesc: 'Numbers & Counting · learn numbers 1–10 and practise counting stars. Tap stars one by one, hear the number, and try counting all. Indonesian/English, light/dark mode. No ads and no account. Made for Besta.'
     }
   };
 

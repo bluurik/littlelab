@@ -89,7 +89,7 @@
       finish: 'Hebat! Semua sampah sudah rapi!',
       again: 'Main Lagi',
       parentTitle: 'Untuk orang tua',
-      parentText: 'Sampah organik berasal dari alam — kulit buah, daun, sisa makanan — dan bisa membusuk jadi kompos untuk tanaman. Sampah anorganik seperti plastik, kaleng, dan kardus tidak membusuk, tapi banyak yang bisa didaur ulang jadi benda baru. Ajak anak memilah sampah sungguhan di rumah dengan dua wadah sederhana; mulai dari yang aman dan bersih, seperti kulit pisang dan botol plastik kosong.'
+      parentText: 'Sampah organik berasal dari alam, kulit buah, daun, sisa makanan, dan bisa membusuk jadi kompos untuk tanaman. Sampah anorganik seperti plastik, kaleng, dan kardus tidak membusuk, tapi banyak yang bisa didaur ulang jadi benda baru. Ajak anak memilah sampah sungguhan di rumah dengan dua wadah sederhana; mulai dari yang aman dan bersih, seperti kulit pisang dan botol plastik kosong.'
     },
     en: {
       title: 'Sort the Trash', subtitle: 'Put the trash in the right bin!',
@@ -103,7 +103,7 @@
       finish: 'Great! All the trash is sorted!',
       again: 'Play Again',
       parentTitle: 'For grown-ups',
-      parentText: 'Organic trash comes from nature — fruit peels, leaves, leftover food — and can rot into compost for plants. Inorganic trash like plastic, cans, and cardboard does not rot, but much of it can be recycled into new things. Invite your child to sort real trash at home with two simple containers; start with safe, clean items like a banana peel and an empty plastic bottle.'
+      parentText: 'Organic trash comes from nature, fruit peels, leaves, leftover food, and can rot into compost for plants. Inorganic trash like plastic, cans, and cardboard does not rot, but much of it can be recycled into new things. Invite your child to sort real trash at home with two simple containers; start with safe, clean items like a banana peel and an empty plastic bottle.'
     }
   };
 
