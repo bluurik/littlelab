@@ -357,6 +357,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.roket {
   background: linear-gradient(165deg, #dbe4ff 0%, #b9c8fb 100%);
 }
+.app-card .app.laut {
+  background: linear-gradient(165deg, #c9f2f7 0%, #93dded 100%);
+}
 .app-card .app.little {
   background: linear-gradient(165deg, #fef5c8 0%, #fbe899 100%);
 }

@@ -100,8 +100,8 @@ h1 { text-align: center; font-size: clamp(30px, 6vw, 42px); margin: 18px 0 4px; 
 #beam { transition: opacity .35s ease; }
 #can { transform-origin: 110px 130px; transition: opacity .3s ease, transform .5s ease; }
 #can.pour { opacity: 1; transform: rotate(24deg) translate(14px, -6px); }
-#drops circle { opacity: 0; }
-#drops circle.fall { animation: fall .85s ease-in forwards; }
+#drops .drop { opacity: 0; }
+#drops .drop.fall { animation: fall .85s ease-in forwards; }
 @keyframes fall {
   0% { opacity: 0; transform: translateY(0); }
   15% { opacity: .95; }
@@ -247,7 +247,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3
 @media (prefers-reduced-motion: reduce) {
   .plant, #beam, #can, .petal, .dots span, .care-btn, .seed-chip, #butterflyWrap { transition: none; }
   #sunRays, #butterfly, #butterfly .wing, .care-btn.next { animation: none; }
-  #drops circle.fall { animation-duration: .01s; }
+  #drops .drop.fall { animation-duration: .01s; }
 }
 
 /* Background gradasi lembut mengikuti Hewan/Alfabet & homepage (2026-12-18) */

@@ -11,7 +11,7 @@ const CDN_CACHE = 'littlelab-cdn-' + VERSION;
 const CDN_MAX_ENTRIES = 120;
 
 const APP_DIRS = [
-  'solar', 'hewan', 'roket', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
+  'solar', 'hewan', 'roket', 'laut', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
   'habitat', 'bulan', 'warna', 'siang-malam', 'tenggelam', 'cuaca',
   'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara',
 ];

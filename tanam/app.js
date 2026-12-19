@@ -223,15 +223,26 @@
   function pourWater() {
     can.classList.add('pour');
     drops.innerHTML = '';
-    for (var i = 0; i < 12; i++) {
-      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', 148 + Math.random() * 56);
-      c.setAttribute('cy', 128 + Math.random() * 18);
-      c.setAttribute('r', 3.4 + Math.random() * 2.6);
-      c.style.animationDelay = (Math.random() * 0.45) + 's';
-      drops.appendChild(c);
-      void c.getBoundingClientRect();
-      c.classList.add('fall');
+    for (var i = 0; i < 11; i++) {
+      var x = 159 + Math.random() * 20;
+      var y = 120 + Math.random() * 8;
+      var r = 2.5 + Math.random() * 1.4;
+      var h = r * 3.1;
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) +
+        'C' + (x - r * 0.2).toFixed(1) + ' ' + (y + h * 0.35).toFixed(1) + ' ' + (x - r).toFixed(1) + ' ' + (y + h * 0.45).toFixed(1) + ' ' + (x - r).toFixed(1) + ' ' + (y + h * 0.65).toFixed(1) +
+        'C' + (x - r).toFixed(1) + ' ' + (y + h * 0.95).toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + (y + h * 0.95).toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + (y + h * 0.65).toFixed(1) +
+        'C' + (x + r).toFixed(1) + ' ' + (y + h * 0.45).toFixed(1) + ' ' + (x + r * 0.2).toFixed(1) + ' ' + (y + h * 0.35).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Z');
+      p.setAttribute('fill', '#8ed1ff');
+      p.setAttribute('stroke', '#2f6fd6');
+      p.setAttribute('stroke-width', '.6');
+      p.setAttribute('stroke-opacity', '.45');
+      p.setAttribute('stroke-linejoin', 'round');
+      p.setAttribute('class', 'drop');
+      p.style.animationDelay = (Math.random() * 0.45) + 's';
+      drops.appendChild(p);
+      void p.getBoundingClientRect();
+      p.classList.add('fall');
     }
     clearTimeout(canTimer);
     canTimer = setTimeout(function () {

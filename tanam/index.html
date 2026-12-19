@@ -176,13 +176,27 @@
 
             <!-- penyiram air -->
             <g id="can" opacity="0">
-              <path d="M58 118h52l-7 44H65Z" fill="#3a86ff"/>
-              <path d="M110 126l30-16 6 10-28 18Z" fill="#2f6fd6"/>
-              <circle cx="150" cy="112" r="9" fill="#2f6fd6"/>
-              <path d="M58 124q-24 4-20 24" fill="none" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="76" cy="140" r="3" fill="#1b2440"/>
-              <circle cx="94" cy="140" r="3" fill="#1b2440"/>
-              <path d="M77 150q8 7 16 0" fill="none" stroke="#1b2440" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- gagang atas -->
+              <path d="M74 116c-2-14 8-24 22-24 12 0 20 8 22 20" fill="none" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
+              <!-- badan + rim -->
+              <path d="M62 122c0-5 4-9 9-9h38c5 0 9 4 9 9l-5 34c-1 6-5 9-10 9H77c-5 0-9-3-10-9Z" fill="#3a86ff"/>
+              <rect x="60" y="112" width="60" height="9" rx="4.5" fill="#2f6fd6"/>
+              <path d="M72 124c2-4 6-6 10-6h14" fill="none" stroke="#8ed1ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+              <!-- spout meruncing + rose -->
+              <path d="M113 132c10-1 21-6 28-15l8 6c-9 14-21 22-34 26Z" fill="#2f6fd6"/>
+              <ellipse cx="154" cy="112" rx="12" ry="8" transform="rotate(-28 154 112)" fill="#2f6fd6"/>
+              <g fill="#8ed1ff">
+                <circle cx="148" cy="108" r="1.5"/>
+                <circle cx="153" cy="106" r="1.5"/>
+                <circle cx="158" cy="108" r="1.5"/>
+                <circle cx="150" cy="113" r="1.5"/>
+                <circle cx="155" cy="112" r="1.5"/>
+                <circle cx="160" cy="114" r="1.5"/>
+              </g>
+              <!-- wajah -->
+              <circle cx="80" cy="140" r="2.6" fill="#1b2440"/>
+              <circle cx="99" cy="140" r="2.6" fill="#1b2440"/>
+              <path d="M82 148q7 5 14 0" fill="none" stroke="#1b2440" stroke-width="3" stroke-linecap="round"/>
             </g>
             <g id="drops" fill="#8ed1ff"></g>
 
@@ -209,16 +223,18 @@
               <path d="M180 250q-2 14-12 20M180 250q0 16 4 24M180 250q6 12 14 16" fill="none" stroke="#f3e5cf" stroke-width="4.4" stroke-linecap="round"/>
               <path d="M163 240a17 13 0 0 1 15-14l2 14Z" fill="#e8c39a"/>
               <path d="M197 240a17 13 0 0 0-15-14l-2 14Z" fill="#dcb183"/>
-              <path d="M180 238q0-16 2-24" fill="none" stroke="#2fbf71" stroke-width="6" stroke-linecap="round"/>
-              <path d="M182 214q-14-10-24-4 6 12 24 4Z" fill="#43d17c"/>
-              <path d="M182 214q14-10 24-4-6 12-24 4Z" fill="#2fbf71"/>
+              <path d="M180 238q0-14 2-22" fill="none" stroke="#2fbf71" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M181 216C170 216 162 210 158 202c9-3 18 1 23 8Z" fill="#43d17c"/>
+              <path d="M183 214c11 0 20-6 25-14-10-3-20 1-25 8Z" fill="#2fbf71"/>
+              <path d="M178 213c-9-4-15-8-18-11M186 211c8-4 14-8 18-11" fill="none" stroke="#1f8f54" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
             </g>
 
             <!-- TAHAP 3: tunas dua daun -->
             <g class="plant" id="stage3">
               <path d="M180 248q-2-30 0-52" fill="none" stroke="#2fbf71" stroke-width="8" stroke-linecap="round"/>
-              <path d="M180 200q-30-22-52-10 10 26 52 10Z" fill="#43d17c"/>
-              <path d="M180 196q30-24 52-12-10 28-52 12Z" fill="#2fbf71"/>
+              <path d="M178 202C160 200 142 192 128 178c8-14 24-16 38-6 10 8 14 18 12 30Z" fill="#43d17c"/>
+              <path d="M182 198c18-2 36-10 50-24-8-14-24-16-38-6-10 8-14 18-12 30Z" fill="#2fbf71"/>
+              <path d="M174 198c-12-8-26-14-38-18M160 188l-8-6M151 184l-7-7M186 194c12-8 26-14 38-18M200 184l8-6M209 180l7-7" fill="none" stroke="#1f8f54" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
               <circle cx="174" cy="222" r="3" fill="#14532d"/>
               <circle cx="187" cy="222" r="3" fill="#14532d"/>
               <path d="M174 231q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
@@ -227,28 +243,33 @@
             <!-- TAHAP 4: batang + daun banyak -->
             <g class="plant" id="stage4">
               <path d="M180 248q-3-56 0-96" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
-              <path d="M178 214q-34-8-48 12 24 14 48-12Z" fill="#43d17c"/>
-              <path d="M182 196q34-10 50 8-22 16-50-8Z" fill="#2fbf71"/>
-              <path d="M179 176q-30-20-52-8 12 24 52 8Z" fill="#2fbf71"/>
-              <path d="M181 168q30-22 52-10-12 26-52 10Z" fill="#43d17c"/>
+              <path d="M178 216C160 210 140 214 126 226c14 14 34 12 52-2Z" fill="#43d17c"/>
+              <path d="M182 198c18-6 38-2 52 10-14 14-34 12-52-2Z" fill="#2fbf71"/>
+              <path d="M179 178c-17-8-35-8-49-2 10 16 30 20 48 10Z" fill="#2fbf71"/>
+              <path d="M181 170c17-8 35-6 51 2-10 16-30 20-48 10Z" fill="#43d17c"/>
+              <path d="M174 218c-14 2-30 6-42 12M158 220l-8-4M148 222l-6-4M186 202c14-2 30 2 42 8M202 204l8-4M212 206l6-4M175 180c-15 0-27 0-39-2M160 182l-8-4M150 180l-6-3M185 174c15 0 29 0 41 0M200 176l8-4M210 174l6-3" fill="none" stroke="#1f8f54" stroke-width="1.8" stroke-linecap="round" opacity=".62"/>
               <circle cx="180" cy="146" r="9" fill="#43d17c"/>
+              <path d="M173 149q7-7 14 0" fill="none" stroke="#1f8f54" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
             </g>
 
             <!-- TAHAP 5: kuncup -->
             <g class="plant" id="stage5">
               <path d="M180 248q-3-70 0-116" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
-              <path d="M178 214q-34-8-48 12 24 14 48-12Z" fill="#43d17c"/>
-              <path d="M182 196q34-10 50 8-22 16-50-8Z" fill="#2fbf71"/>
-              <path d="M180 132q-20-26 0-52 20 26 0 52Z" class="petal"/>
-              <path d="M180 132q-4-30 0-46 4 16 0 46Z" fill="#ffffff" opacity=".28"/>
+              <path d="M178 216C160 210 140 214 126 226c14 14 34 12 52-2Z" fill="#43d17c"/>
+              <path d="M182 198c18-6 38-2 52 10-14 14-34 12-52-2Z" fill="#2fbf71"/>
+              <path d="M174 218c-14 2-30 6-42 12M158 220l-8-4M148 222l-6-4M186 202c14-2 30 2 42 8M202 204l8-4M212 206l6-4" fill="none" stroke="#1f8f54" stroke-width="1.8" stroke-linecap="round" opacity=".62"/>
+              <path d="M180 132c-11-7-18-18-18-31 0-14 8-25 18-32 10 7 18 18 18 32 0 13-7 24-18 31Z" fill="#2f9e44"/>
+              <path d="M180 126c-6-5-10-12-10-21 0-9 4-16 10-21 6 5 10 12 10 21 0 9-4 16-10 21Z" fill="var(--petal)" opacity=".45"/>
+              <path d="M180 132c-4-10-6-20-6-31 0-11 2-21 6-31 4 10 6 20 6 31 0 11-2 21-6 31Z" fill="#7ee0b2" opacity=".5"/>
               <path d="M162 138q18 12 36 0l-6 16q-12 8-24 0Z" fill="#27a35f"/>
             </g>
 
             <!-- TAHAP 6: bunga mekar -->
             <g class="plant" id="stage6">
               <path d="M180 248q-3-66 0-108" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
-              <path d="M178 214q-34-8-48 12 24 14 48-12Z" fill="#43d17c"/>
-              <path d="M182 196q34-10 50 8-22 16-50-8Z" fill="#2fbf71"/>
+              <path d="M178 216C160 210 140 214 126 226c14 14 34 12 52-2Z" fill="#43d17c"/>
+              <path d="M182 198c18-6 38-2 52 10-14 14-34 12-52-2Z" fill="#2fbf71"/>
+              <path d="M174 218c-14 2-30 6-42 12M158 220l-8-4M148 222l-6-4M186 202c14-2 30 2 42 8M202 204l8-4M212 206l6-4" fill="none" stroke="#1f8f54" stroke-width="1.8" stroke-linecap="round" opacity=".62"/>
               <g class="petal">
                 <ellipse cx="180" cy="78" rx="19" ry="27"/>
                 <ellipse cx="180" cy="78" rx="19" ry="27" transform="rotate(60 180 108)"/>
@@ -288,6 +309,7 @@
               <path d="M180 248q-2-28 0-46" fill="none" stroke="#2fbf71" stroke-width="8" stroke-linecap="round"/>
               <path d="M180 202q-28-18-48-4 10 22 48 4Z" fill="#43d17c"/>
               <path d="M180 200q28-20 48-6-10 24-48 6Z" fill="#2fbf71"/>
+              <path d="M178 201c-14-6-28-8-40-5M162 197l-8-6M152 195l-6-5M182 199c14-6 28-8 40-5M198 195l8-6M208 193l6-5" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <circle cx="174" cy="221" r="3" fill="#14532d"/>
               <circle cx="187" cy="221" r="3" fill="#14532d"/>
               <path d="M174 230q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
@@ -298,6 +320,7 @@
               <path d="M181 206q34-14 56 2-20 20-56-2Z" fill="#43d17c"/>
               <path d="M179 186q-30-16-52-4 16 22 52 4Z" fill="#43d17c"/>
               <path d="M181 166q28-18 50-6-16 24-50 6Z" fill="#2fbf71"/>
+              <path d="M176 223c-16 0-34 2-48 3M162 224l-8-4M151 224l-6-3M184 205c16-2 34-2 48 1M202 204l8-4M213 203l6-3M176 185c-16-2-34-2-46 0M162 184l-8-4M151 184l-6-3M184 165c16-2 32-2 46 0M202 164l8-4M213 164l6-3" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <circle cx="180" cy="150" r="9" fill="#43d17c"/>
             </g>
             <g class="plant" id="sunflowerStage5">
@@ -305,6 +328,7 @@
               <path d="M179 222q-32-10-52 6 20 16 52-6Z" fill="#2fbf71"/>
               <path d="M181 200q32-12 54 4-20 18-54-4Z" fill="#43d17c"/>
               <path d="M179 178q-28-14-46-2 14 18 46 2Z" fill="#43d17c"/>
+              <path d="M176 221c-16 0-32 2-46 4M161 222l-8-4M150 223l-6-3M184 199c16-2 32-2 46 1M201 198l8-4M212 197l6-3M176 177c-14-2-28-2-40 0M162 176l-8-4M152 176l-6-3" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <g transform="translate(180 124)">
                 <path d="M-19 6q-2-28 19-40 21 12 19 40-4 16-19 20-15-4-19-20Z" fill="#2f9e44"/>
                 <path d="M-13 2q2-20 13-28 11 8 13 28-4 12-13 16-9-4-13-16Z" fill="#ffd23f"/>
@@ -319,6 +343,7 @@
               <path d="M179 222q-34-10-54 6 20 18 54-6Z" fill="#2fbf71"/>
               <path d="M181 198q34-12 56 4-20 20-56-4Z" fill="#43d17c"/>
               <path d="M179 174q-30-14-50-2 16 20 50 2Z" fill="#43d17c"/>
+              <path d="M176 221c-16 0-32 2-46 4M161 222l-8-4M150 223l-6-3M184 197c16-2 34-2 48 1M201 196l8-4M212 195l6-3M176 173c-14-2-28-2-42 0M162 172l-8-4M152 172l-6-3" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <g transform="translate(180 100)">
                 <g fill="#ffd23f">
                   <ellipse cx="0" cy="-31" rx="11" ry="22"/>
@@ -379,6 +404,7 @@
               <path d="M180 248q-2-26 0-44" fill="none" stroke="#2fbf71" stroke-width="8" stroke-linecap="round"/>
               <path d="M180 206q-30-20-50-6 12 24 50 6Z" fill="#43d17c"/>
               <path d="M180 204q30-22 50-8-12 26-50 8Z" fill="#2fbf71"/>
+              <path d="M176 208c-12-6-24-12-36-14M160 200l-8-6M150 196l-6-5M184 206c12-8 24-14 36-16M200 198l8-6M210 194l6-5" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <circle cx="174" cy="223" r="3" fill="#14532d"/>
               <circle cx="187" cy="223" r="3" fill="#14532d"/>
               <path d="M174 232q6 6 13 0" fill="none" stroke="#14532d" stroke-width="3.2" stroke-linecap="round"/>
@@ -391,7 +417,7 @@
               <path d="M170 176q-26-20-48-10 10 22 48 10Z" fill="#43d17c"/>
               <path d="M190 168q28-20 48-8-12 22-48 8Z" fill="#2fbf71"/>
               <circle cx="182" cy="150" r="10" fill="#43d17c"/>
-              <path d="M134 218q14 2 24 0M214 202q14 2 24 2M134 172q16 4 32 4M206 164q14 2 26 2" fill="none" stroke="#1f8f54" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+              <path d="M174 212c-12-2-24-2-36 2M158 212l-8-4M148 212l-6-3M208 200c12-2 24-2 34 2M222 200l8-4M232 200l6-3M170 188c-12-2-24-6-34-12M158 182l-8-4M150 176l-6-4M208 180c12-4 22-10 30-16M220 174l8-4M228 168l6-4" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
             </g>
             <g class="plant" id="tomatoStage5">
               <path d="M180 248q-4-56 2-100" fill="none" stroke="#27a35f" stroke-width="9" stroke-linecap="round"/>
@@ -400,6 +426,7 @@
               <path d="M202 200q28-12 44 4-16 16-44-4Z" fill="#43d17c"/>
               <path d="M170 178q-26-20-48-10 10 22 48 10Z" fill="#43d17c"/>
               <path d="M190 170q28-20 48-8-12 22-48 8Z" fill="#2fbf71"/>
+              <path d="M173 212c-12-2-24-2-36 2M158 212l-8-4M148 212l-6-3M207 198c12-2 24-2 34 2M221 198l8-4M231 198l6-3M170 186c-12-2-24-6-34-12M158 180l-8-4M150 174l-6-4M208 180c12-4 22-10 30-16M220 174l8-4M228 168l6-4" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <g transform="translate(132 170)">
                 <g fill="#ffd23f">
                   <ellipse cx="0" cy="-7" rx="4" ry="7"/>
@@ -439,6 +466,7 @@
               <path d="M176 182q-30-18-52-6 14 22 52 6Z" fill="#43d17c"/>
               <path d="M186 166q28-20 52-8-14 24-52 8Z" fill="#2fbf71"/>
               <path d="M182 150q12-20 30-20-4 18-30 20Z" fill="#43d17c"/>
+              <path d="M174 222c-12-2-24-2-36 2M158 222l-8-4M148 222l-6-3M208 208c12-2 24-2 34 2M222 208l8-4M232 208l6-3M172 192c-12-2-24-6-34-12M158 186l-8-4M150 180l-6-4M210 182c12-4 22-10 30-16M220 176l8-4M228 170l6-4M194 166c8-6 16-12 24-16M200 160l6-5" fill="none" stroke="#1f8f54" stroke-width="1.7" stroke-linecap="round" opacity=".62"/>
               <!-- tomat kiri -->
               <circle cx="134" cy="196" r="22" fill="#e63946"/>
               <ellipse cx="125" cy="187" rx="6" ry="8" fill="#ff8b8b" opacity=".8" transform="rotate(-28 125 187)"/>

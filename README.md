@@ -16,6 +16,7 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
 | `hewan/` | Mengenal Hewan (tab Semua + 4 kelompok; foto dari CDN, nama, cara baca, speaker ID/EN, fakta; mode Jelajah + Tebak Bayangan foto buram; tombol Dengar suaranya untuk hewan yang punya rekaman asli; mode terang/gelap, ID/EN) | ✅ siap |
 | `roket/` | Petualangan Roket (terbang ke Matahari, Bulan, dan semua planet, gambar dari Tata Surya, banner jarak + progress terbang, koleksi bintang) | ✅ siap |
+| `laut/` | Menyelam Laut Dalam (kapal selam turun 3 zona laut, 8 hewan kedalaman akurat, banner kedalaman, koleksi bintang) | ✅ siap |
 | `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, kata contoh bisa diputar ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, bunyi huruf + fathah rekaman asli dari CDN, mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan (8 fase animasi otomatis bisa dijeda, fase malam ini, Kalender Bulan Ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |

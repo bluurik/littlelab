@@ -39,12 +39,12 @@
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|roket|solar|suara|tanam|tenggelam|warna)",
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|laut|sampah|siang-malam|sikat-gigi|roket|solar|suara|tanam|tenggelam|warna)",
       "destination": "/:dir/",
       "permanent": true
     },
     {
-      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|sampah|siang-malam|sikat-gigi|roket|solar|suara|tanam|tenggelam|warna)/index.html",
+      "source": "/:dir(alfabet|angka|bentuk|bulan|cetak|cuaca|habitat|hewan|hijaiyah|hujan|laut|sampah|siang-malam|sikat-gigi|roket|solar|suara|tanam|tenggelam|warna)/index.html",
       "destination": "/:dir/",
       "permanent": true
     },
