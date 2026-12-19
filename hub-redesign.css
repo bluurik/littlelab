@@ -382,6 +382,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.suara {
   background: linear-gradient(165deg, #ffe9c9 0%, #ffd9a0 100%);
 }
+.app-card .app.roket {
+  background: linear-gradient(165deg, #dbe4ff 0%, #b9c8fb 100%);
+}
 .app-card .app.little {
   background: linear-gradient(165deg, #fef5c8 0%, #fbe899 100%);
 }
