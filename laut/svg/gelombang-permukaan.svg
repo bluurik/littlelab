@@ -1,0 +1,4 @@
+<!-- Gelombang permukaan laut (dekoratif) - diekstrak dari laut/index.html -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 60" width="600" height="60" preserveAspectRatio="none">
+<path d="M0 34 Q37 14 75 34 T150 34 T225 34 T300 34 T375 34 T450 34 T525 34 T600 34 L600 60 L0 60 Z" fill="rgba(186,230,253,.55)"/>
+</svg>

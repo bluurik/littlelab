@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Bebek karet — benda Tenggelam atau Mengapung (Little Lab), dekoratif, diekstrak dari tenggelam/app.js -->
+
+<svg
+   viewBox="0 0 120 120"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="bebek-karet.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="4.5083333"
+     inkscape:cx="60"
+     inkscape:cy="60"
+     inkscape:window-width="1424"
+     inkscape:window-height="760"
+     inkscape:window-x="8"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg4" />
+  <path
+     d="M24 72q-12-4-14-16 12 0 18 8Z"
+     fill="#f4b91e"
+     id="path1" />
+  <ellipse
+     cx="56"
+     cy="78"
+     rx="38"
+     ry="27"
+     fill="#ffd23e"
+     id="ellipse1" />
+  <circle
+     cx="84"
+     cy="46"
+     r="21"
+     fill="#ffd23e"
+     id="circle1" />
+  <path
+     id="path2"
+     d="M 104.8125 48.794922 A 21 21 0 0 1 99.767578 59.871094 C 105.11585 62.163426 110.19325 61.205907 115 57 C 115.55677 53.102619 112.16051 50.367367 104.8125 48.794922 z "
+     style="fill:#ff9955" />
+  <circle
+     cx="88"
+     cy="42"
+     r="3.6"
+     fill="#26304d"
+     id="circle2" />
+  <circle
+     cx="89.4"
+     cy="40.6"
+     r="1.2"
+     fill="#fff"
+     id="circle3" />
+  <path
+     d="M 36.929086,68.318933 Q 50.756004,53.868454 68.5,63.096161 56.646265,77.220217 36.929086,68.318933 Z"
+     fill="#f4b91e"
+     id="path3" />
+  <circle
+     cx="74"
+     cy="54"
+     r="5.5"
+     fill="#ffb3a0"
+     opacity="0.85"
+     id="circle4" />
+</svg>

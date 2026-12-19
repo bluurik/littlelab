@@ -1,0 +1,7 @@
+<!-- Ubur-ubur kecil biru (ambient dekoratif) - diekstrak dari laut/index.html -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 84" width="60" height="84">
+<path d="M8 34 Q8 8 30 8 Q52 8 52 34 Q42 40 30 34 Q18 40 8 34Z" fill="rgba(103,232,249,.45)"/>
+<path d="M16 38 Q12 52 17 66 M26 40 Q24 56 27 74 M36 40 Q38 56 34 72 M45 38 Q49 52 44 64" fill="none" stroke="rgba(165,243,252,.6)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="22" cy="20" r="3" fill="rgba(255,255,255,.5)"/>
+
+</svg>

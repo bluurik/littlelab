@@ -1,0 +1,13 @@
+<!-- Bola plastik — benda Tenggelam atau Mengapung (Little Lab), dekoratif, diekstrak dari tenggelam/app.js -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="42" fill="#ff6b6b"/>
+  <path d="M60 18a42 42 0 0 1 0 84 30 42 0 0 0 0-84Z" fill="#ffd23e"/>
+  <path d="M60 18a42 42 0 0 0 0 84 30 42 0 0 1 0-84Z" fill="#4dabf7" opacity="0.9"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="3"/>
+  <circle cx="44" cy="38" r="7" fill="#fff" opacity="0.55"/>
+  <circle cx="50" cy="62" r="3.4" fill="#26304d"/>
+  <circle cx="70" cy="62" r="3.4" fill="#26304d"/>
+  <path d="M52 74q8 6 16 0" fill="none" stroke="#26304d" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="40" cy="72" r="5" fill="#ffb3a0" opacity="0.8"/>
+  <circle cx="80" cy="72" r="5" fill="#ffb3a0" opacity="0.8"/>
+</svg>

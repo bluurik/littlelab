@@ -67,7 +67,7 @@ header > * { min-width: 0; flex-shrink: 1; }
     #075985 1620px, #0c4a6e 2050px, #082f49 2560px, #041e33 3050px, #020617 3600px);
 }
 #surface { position: absolute; top: 0; left: 0; right: 0; height: 60px; }
-#surface svg { width: 100%; height: 100%; display: block; }
+#surface img { width: 100%; height: 100%; display: block; }
 #rays {
   position: absolute; top: 40px; left: 0; right: 0; height: 1250px; pointer-events: none;
   background:
@@ -81,9 +81,9 @@ header > * { min-width: 0; flex-shrink: 1; }
 /* Kehidupan laut latar, murni dekorasi di belakang hewan yang bisa diketuk */
 #ambient { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .amb { position: absolute; pointer-events: none; }
-.amb svg { display: block; width: 100%; height: auto; }
+.amb img { display: block; width: 100%; height: auto; }
 .amb-fish { top: 300px; left: -200px; width: 190px; opacity: .8; animation: schoolSwim 42s linear infinite; }
-.amb-fish svg { animation: schoolWiggle 2.6s ease-in-out infinite; }
+.amb-fish img { animation: schoolWiggle 2.6s ease-in-out infinite; }
 @keyframes schoolSwim {
   0% { transform: translateX(0); }
   55% { transform: translateX(calc(100vw + 420px)); }
@@ -91,7 +91,7 @@ header > * { min-width: 0; flex-shrink: 1; }
 }
 @keyframes schoolWiggle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 .amb-seahorse { top: 575px; left: 6%; width: 52px; opacity: .85; animation: seahorseDrift 30s ease-in-out infinite; }
-.amb-seahorse svg { animation: seahorseBob 3.8s ease-in-out infinite; }
+.amb-seahorse img { animation: seahorseBob 3.8s ease-in-out infinite; }
 @keyframes seahorseDrift {
   0% { transform: translate(0, 0) scaleX(1); }
   45% { transform: translate(40vw, -16px) scaleX(1); }
@@ -109,12 +109,12 @@ header > * { min-width: 0; flex-shrink: 1; }
   100% { transform: translate(0, 0) scaleX(-1); }
 }
 .amb-jelly { filter: drop-shadow(0 0 12px rgba(165,243,252,.45)); }
-.amb-jelly svg { animation: jellyPulse 3.4s ease-in-out infinite; transform-origin: 50% 30%; }
+.amb-jelly img { animation: jellyPulse 3.4s ease-in-out infinite; transform-origin: 50% 30%; }
 .jelly-a { top: 2030px; left: 76%; width: 52px; animation: jellyDrift 22s ease-in-out infinite alternate; }
 .jelly-b { top: 2430px; left: 10%; width: 44px; animation: jellyDrift 27s ease-in-out infinite alternate-reverse; }
-.jelly-b svg { animation-duration: 4.1s; }
+.jelly-b img { animation-duration: 4.1s; }
 .jelly-c { top: 2970px; left: 74%; width: 58px; animation: jellyDrift 25s ease-in-out infinite alternate; }
-.jelly-c svg { animation-duration: 3.8s; }
+.jelly-c img { animation-duration: 3.8s; }
 @keyframes jellyDrift { from { transform: translate(0, 0); } to { transform: translate(-34px, -46px); } }
 @keyframes jellyPulse { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.07, .93); } }
 .zone-label {
@@ -123,7 +123,7 @@ header > * { min-width: 0; flex-shrink: 1; }
   border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
 }
 #vents { position: absolute; bottom: 0; left: 0; right: 0; height: 180px; }
-#vents svg { width: 100%; height: 100%; display: block; }
+#vents img { width: 100%; height: 100%; display: block; }
 
 .creature {
   position: absolute; transform: translate(-50%, -50%);
@@ -183,6 +183,6 @@ header > * { min-width: 0; flex-shrink: 1; }
 #finish-text { font-size: 16px; line-height: 1.5; margin: 0 2px 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .creature, .bubble, #finish-stars svg, .amb, .amb svg { animation: none; }
+  .creature, .bubble, #finish-stars svg, .amb, .amb img { animation: none; }
   #fact-card, #finish-card { animation: none; }
 }

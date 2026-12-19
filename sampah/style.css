@@ -87,8 +87,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
 .item.snap { transition: transform .35s ease; }
 
 .burst { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 4; }
-.burst svg { position: absolute; width: 26px; height: 26px; fill: #ffd479; opacity: 0; }
-.burst.go svg { animation: burstFly .8s ease-out forwards; }
+.burst img { position: absolute; width: 26px; height: 26px; opacity: 0; }
+.burst.go img { animation: burstFly .8s ease-out forwards; }
 @keyframes burstFly {
   0% { opacity: 1; transform: translate(0,0) scale(.5) rotate(0deg); }
   100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(140deg); }
@@ -142,8 +142,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
 .finish { text-align: center; padding: 18px 10px 8px; }
 .finish[hidden] { display: none; }
 .finish-stars { display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
-.finish-stars svg { width: 40px; height: 40px; fill: #ffd479; animation: starBob 1.2s ease-in-out infinite alternate; }
-.finish-stars svg.big { width: 58px; height: 58px; animation-delay: .2s; }
+.finish-stars img { width: 40px; height: 40px; animation: starBob 1.2s ease-in-out infinite alternate; }
+.finish-stars img.big { width: 58px; height: 58px; animation-delay: .2s; }
 @keyframes starBob { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-8px) rotate(4deg); } }
 .finish-text { font-size: 1.35rem; font-weight: 900; margin: 14px 0 16px; }
 .again-btn {
@@ -164,8 +164,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
   .bin-art { width: 84px; height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .item.pop, .bin.shake, .bin.pulse, .bin.happy, .finish-stars svg { animation: none; }
-  .burst.go svg { animation: none; opacity: 0; }
+  .item.pop, .bin.shake, .bin.pulse, .bin.happy, .finish-stars img { animation: none; }
+  .burst.go img { animation: none; opacity: 0; }
   .item.fly, .item.snap, .dot, .bin { transition: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

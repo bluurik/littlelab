@@ -82,12 +82,8 @@ html[data-theme="light"] .lang-btn.on { background: #ffc94f; color: #3a2a00; }
   height: min(430px, 108vw);
   overflow: hidden;
 }
-.tank { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; }
-.wave { animation: wave-slide 5s linear infinite; }
-@keyframes wave-slide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-80px); }
-}
+/* bak air kini <img src="svg/bak-air.svg">; animasi .wave ada di dalam file SVG itu */
+.tank { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .obj {
   position: absolute; left: 50%; top: 4%;
   width: min(124px, 32vw); aspect-ratio: 1;
@@ -96,7 +92,7 @@ html[data-theme="light"] .lang-btn.on { background: #ffc94f; color: #3a2a00; }
   z-index: 3;
   filter: drop-shadow(0 8px 10px rgba(0, 20, 50, 0.35));
 }
-.obj svg { width: 100%; height: 100%; display: block; }
+.obj img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .obj.ready { animation: hover 2.6s ease-in-out infinite; }
 @keyframes hover {
   0%, 100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
@@ -206,7 +202,7 @@ html[data-theme="light"] .next-btn { background: #ffc94f; }
   border-radius: 16px; border: 2px solid var(--line);
   background: transparent; cursor: pointer;
 }
-.mini svg { width: 100%; height: 100%; display: block; }
+.mini img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .mini.on { border-color: var(--gold); background: rgba(255, 212, 121, 0.14); }
 
 .grownup {
@@ -224,7 +220,7 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave, .obj.ready, .obj.floating, .obj.sunk { animation: none; }
+  .obj.ready, .obj.floating, .obj.sunk { animation: none; } /* .wave: reduced-motion di dalam svg/bak-air.svg */
   .obj { transition-duration: 0.01s; }
   .ripples.go span, .bubbles.go span { animation: none; opacity: 0; }
 }

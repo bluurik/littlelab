@@ -1,0 +1,11 @@
+<!-- Kuda laut (ambient dekoratif) - diekstrak dari laut/index.html -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 88" width="64" height="88">
+<path d="M30 34 Q14 38 17 54 Q27 50 33 42Z" fill="rgba(253,224,71,.55)"/>
+<path d="M40 24 Q52 36 48 50 Q44 64 32 68 Q20 72 15 63 Q11 55 18 50 Q24 46 29 51 Q33 55 29 59" fill="none" stroke="rgba(251,191,36,.88)" stroke-width="10" stroke-linecap="round"/>
+<circle cx="42" cy="17" r="10" fill="rgba(251,191,36,.88)"/>
+<rect x="49" y="14" width="13" height="6.5" rx="3.2" fill="rgba(251,191,36,.88)"/>
+<path d="M36 9 l-4-6 M42 7 l0-7 M48 9 l4-6" stroke="rgba(251,191,36,.88)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="45" cy="15" r="2.4" fill="#78350f"/>
+<path d="M38 36 Q46 40 38 46 M36 50 Q44 54 36 60" fill="none" stroke="rgba(180,83,9,.45)" stroke-width="2.5" stroke-linecap="round"/>
+
+</svg>

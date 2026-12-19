@@ -1,0 +1,9 @@
+<!-- Little Lab - sampah - tong organik hijau berdaun (dekoratif, aria-hidden) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M50 14c-13 2-22 11-23 25 13-1 22-9 23-25Z" fill="#b9ecae" stroke="#1e6b38" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 14c13 2 22 11 23 25-13-1-22-9-23-25Z" fill="#7ed491" stroke="#1e6b38" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 16v22" stroke="#1e6b38" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 42h56l-5 48a6 6 0 0 1-6 5H33a6 6 0 0 1-6-5Z" fill="#3fae58" stroke="#1e6b38" stroke-width="3.4" stroke-linejoin="round"/>
+  <rect x="16" y="34" width="68" height="10" rx="5" fill="#2f9e4f" stroke="#1e6b38" stroke-width="3.4"/>
+  <path d="M38 56v26M50 56v26M62 56v26" stroke="#d9f7c8" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+</svg>

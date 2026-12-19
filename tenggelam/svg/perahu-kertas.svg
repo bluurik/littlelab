@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Perahu kertas — benda Tenggelam atau Mengapung (Little Lab), dekoratif, diekstrak dari tenggelam/app.js -->
+
+<svg
+   viewBox="0 0 120 120"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="perahu-kertas.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="12.225149"
+     inkscape:cx="53.864375"
+     inkscape:cy="77.50417"
+     inkscape:window-width="1424"
+     inkscape:window-height="760"
+     inkscape:window-x="8"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg5" />
+  <path
+     d="M60 18 60 66 96 66Z"
+     fill="#fff"
+     id="path1" />
+  <path
+     d="M54 30 54 66 26 66Z"
+     fill="#e6edf7"
+     id="path2" />
+  <path
+     d="M14 72h92l-14 24H30Z"
+     fill="#4dabf7"
+     id="path3" />
+  <path
+     d="m 14,72 h 92 l -5,9 -81.196542,-0.294812 z"
+     fill="#74c0fc"
+     id="path4"
+     sodipodi:nodetypes="ccccc" />
+  <circle
+     cx="49.920444"
+     cy="80.89151"
+     r="3.2"
+     fill="#123a5c"
+     id="circle4" />
+  <circle
+     cx="67.920441"
+     cy="80.89151"
+     r="3.2"
+     fill="#123a5c"
+     id="circle5" />
+  <path
+     d="m 51.509208,89.791438 q 7,5 14,0"
+     fill="none"
+     stroke="#123a5c"
+     stroke-width="3.2"
+     stroke-linecap="round"
+     id="path5" />
+</svg>

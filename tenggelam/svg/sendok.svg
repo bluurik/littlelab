@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Sendok logam — benda Tenggelam atau Mengapung (Little Lab), dekoratif, diekstrak dari tenggelam/app.js -->
+
+<svg
+   viewBox="0 0 120 120"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="sendok.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="8.4548672"
+     inkscape:cx="53.282918"
+     inkscape:cy="51.153967"
+     inkscape:window-width="1424"
+     inkscape:window-height="760"
+     inkscape:window-x="8"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg3" />
+  <ellipse
+     cx="46"
+     cy="40"
+     rx="24"
+     ry="30"
+     transform="rotate(-24 46 40)"
+     fill="#c9d2e0"
+     id="ellipse1" />
+  <path
+     id="rect2"
+     d="M 33.393732 83.690966 A 24 30 0 0 1 25.752824 85.251223 A 24 30 0 0 1 20.394195 84.494534 L 20.392377 120.28748 C 20.392377 123.88848 23.292082 126.78638 26.893082 126.78638 C 30.494082 126.78638 33.393769 123.88747 33.393769 120.28647 L 33.393732 83.690966 z "
+     transform="rotate(-24)"
+     style="fill:#cccccc" />
+  <path
+     id="ellipse3"
+     style="fill:#ececec"
+     d="m 40.800781,18.964844 c -4.102976,0.308929 -7.794438,3.013441 -9.632636,6.649085 -2.829886,5.336999 -2.741136,11.78832 -1.036632,17.463813 2.097741,6.949158 6.847801,13.303745 13.477704,16.474006 3.843281,1.777692 8.629914,2.23749 12.383843,-0.01286 3.775785,-2.222315 5.988959,-6.39304 6.706234,-10.615944 0.420441,-2.263826 0.469317,-4.588715 0.22844,-6.87607 -0.03978,-0.307274 -0.127737,-1.047769 -0.212866,-1.522566 -1.300108,-7.541105 -5.559105,-14.74124 -12.100201,-18.863611 -2.914883,-1.812846 -6.35043,-2.958925 -9.813886,-2.695854 z" />
+  <circle
+     cx="36"
+     cy="38"
+     r="3"
+     fill="#26304d"
+     id="circle2" />
+  <circle
+     cx="50.451015"
+     cy="32.218113"
+     r="3"
+     fill="#26304d"
+     id="circle3" />
+  <path
+     d="m 43.202052,48.802155 q 8.187932,2.637762 12.082175,-4.901129"
+     fill="none"
+     stroke="#26304d"
+     stroke-width="3.2"
+     stroke-linecap="round"
+     id="path3" />
+</svg>

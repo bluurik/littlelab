@@ -201,12 +201,12 @@
 
   function starBurst() {
     if (reducedMotion) return;
-    var star = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z"/></svg>';
+    var star = '<img src="svg/bintang.svg" alt="" aria-hidden="true" draggable="false" />';
     var html = '';
     for (var i = 0; i < 10; i++) {
       var ang = (i / 10) * Math.PI * 2;
       var dist = 84 + (i % 3) * 26;
-      html += star.replace('<svg', '<svg style="--tx:' + Math.round(Math.cos(ang) * dist) +
+      html += star.replace('<img', '<img style="--tx:' + Math.round(Math.cos(ang) * dist) +
         'px;--ty:' + Math.round(Math.sin(ang) * dist) + 'px"');
     }
     burstEl.innerHTML = html;

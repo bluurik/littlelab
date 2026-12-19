@@ -1,0 +1,8 @@
+<!-- Siluet penyu jauh (ambient dekoratif) - diekstrak dari laut/index.html -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 70" width="130" height="70">
+<ellipse cx="58" cy="36" rx="42" ry="24" fill="rgba(6,60,80,.55)"/>
+<path d="M28 30 Q58 12 88 30 M34 48 Q58 60 84 48 M58 14 L58 58" fill="none" stroke="rgba(186,230,253,.28)" stroke-width="3"/>
+<circle cx="108" cy="30" r="11" fill="rgba(6,60,80,.55)"/>
+<path d="M34 54 Q22 68 10 64 Q18 50 30 46Z M84 54 Q94 68 106 64 Q98 50 88 46Z" fill="rgba(6,60,80,.5)"/>
+
+</svg>

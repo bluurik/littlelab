@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Daun — benda Tenggelam atau Mengapung (Little Lab), dekoratif, diekstrak dari tenggelam/app.js -->
+
+<svg
+   viewBox="0 0 120 120"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="daun.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="3.36546"
+     inkscape:cx="70.272711"
+     inkscape:cy="51.850267"
+     inkscape:window-width="1424"
+     inkscape:window-height="760"
+     inkscape:window-x="8"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg5" />
+  <path
+     d="M 26.524595,87.735243 C 21.191261,93.068576 19,92.666667 15,94 c 5.333333,1.333333 10.475182,0.06076 15.808515,-2.605903 z"
+     fill="#2c7d42"
+     id="path4"
+     sodipodi:nodetypes="cccc" />
+  <path
+     d="M96 22C58 26 30 52 26 92c40-4 66-32 70-70Z"
+     fill="#3fae5a"
+     id="path1" />
+  <path
+     d="M96 22C70 48 48 70 26 92c40-4 66-32 70-70Z"
+     fill="#57c873"
+     id="path2" />
+  <path
+     d="M 94.746846,23.253154 C 71.202496,49.197695 44.246023,77.049935 26,92"
+     fill="none"
+     stroke="#2c7d42"
+     stroke-width="4"
+     stroke-linecap="round"
+     id="path3"
+     style="stroke-width:2;stroke-dasharray:none"
+     sodipodi:nodetypes="cc" />
+  <circle
+     cx="55.340076"
+     cy="50.634064"
+     r="3.4000001"
+     fill="#173d22"
+     id="circle4" />
+  <circle
+     cx="67.452499"
+     cy="40.884766"
+     r="3.4000001"
+     fill="#173d22"
+     id="circle5" />
+  <path
+     d="m 65.413018,62.804505 q 9.999357,-0.1134 12.08128,-10.537679"
+     fill="none"
+     stroke="#173d22"
+     stroke-width="3.4"
+     stroke-linecap="round"
+     id="path5" />
+</svg>

@@ -1,0 +1,30 @@
+<!-- Bak air Tenggelam atau Mengapung (Little Lab) — dekoratif, diekstrak dari timerpages/tenggelam/index.html -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" preserveAspectRatio="xMidYMax meet">
+  <style>
+    .wave { animation: wave-slide 5s linear infinite; }
+    @keyframes wave-slide { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+  </style>
+          <defs>
+            <linearGradient id="water-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#57c4f2" />
+              <stop offset="100%" stop-color="#1d7fc4" />
+            </linearGradient>
+            <clipPath id="tank-clip">
+              <path d="M46 118h308l-14 196a18 18 0 0 1-18 16H78a18 18 0 0 1-18-16Z" />
+            </clipPath>
+          </defs>
+          <!-- air -->
+          <g clip-path="url(#tank-clip)">
+            <rect x="30" y="196" width="340" height="150" fill="url(#water-grad)" opacity="0.92" />
+            <path class="wave" d="M-40 196q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0v18H-40Z" fill="#8fd8f7" opacity="0.85" />
+            <circle cx="96" cy="282" r="5" fill="#cdeffb" opacity="0.5" />
+            <circle cx="308" cy="262" r="7" fill="#cdeffb" opacity="0.45" />
+            <circle cx="272" cy="306" r="4" fill="#cdeffb" opacity="0.5" />
+            <circle cx="128" cy="240" r="4" fill="#cdeffb" opacity="0.4" />
+          </g>
+          <!-- kaca bak -->
+          <path d="M46 118h308l-14 196a18 18 0 0 1-18 16H78a18 18 0 0 1-18-16Z"
+                fill="rgba(255,255,255,0.05)" stroke="rgba(160,220,250,0.75)" stroke-width="5" stroke-linejoin="round" />
+          <rect x="38" y="106" width="324" height="16" rx="8" fill="rgba(160,220,250,0.55)" />
+        </svg>
