@@ -36,8 +36,16 @@
     if (chip) return chip;
     chip = document.createElement('div');
     chip.setAttribute('aria-hidden', 'true');
-    chip.style.cssText = 'position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:900;padding:4px 9px;border-radius:999px;background:rgba(20,27,61,.55);color:rgba(255,255,255,.92);font:700 11px system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(4px)';
-    document.body.appendChild(chip);
+    var hud = document.querySelector('.hud');
+    if (hud) {
+      /* Homepage: timer jadi bagian HUD, tidak melayang menimpa kartu saat scroll. */
+      chip.className = 'll-timer-chip';
+      var right = hud.querySelector('.hud-right');
+      if (right) hud.insertBefore(chip, right); else hud.appendChild(chip);
+    } else {
+      chip.style.cssText = 'position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:900;padding:4px 9px;border-radius:999px;background:rgba(20,27,61,.55);color:rgba(255,255,255,.92);font:700 11px system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(4px)';
+      document.body.appendChild(chip);
+    }
     return chip;
   }
 

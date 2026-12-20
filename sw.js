@@ -13,7 +13,7 @@ const CDN_MAX_ENTRIES = 120;
 const APP_DIRS = [
   'solar', 'hewan', 'roket', 'laut', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
   'habitat', 'bulan', 'warna', 'siang-malam', 'tenggelam', 'cuaca',
-  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara',
+  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara', 'tubuh',
 ];
 
 const PRECACHE_URLS = [

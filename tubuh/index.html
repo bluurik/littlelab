@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <script>if(location.hostname==="bluurik.github.io"){location.replace("https://littlelab.my.id"+location.pathname.replace(/^\/littlelab/,"")+location.search+location.hash);}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05081a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Bengkel Tubuhku (Inside My Body) · jelajahi bagian dalam tubuh lewat Perjalanan Apel dan Detak Jantung bersama karakter kartun ramah. Gratis, tanpa iklan, tanpa akun." />
+  <title>Bengkel Tubuhku · Little Lab</title>
+  <link rel="canonical" href="https://littlelab.my.id/tubuh/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Bengkel Tubuhku · Inside My Body · Little Lab" />
+  <meta property="og:description" content="Jelajahi bagian dalam tubuh lewat Perjalanan Apel dan Detak Jantung bersama karakter kartun ramah. Bahasa Indonesia & English, tanpa iklan, tanpa akun." />
+  <meta property="og:url" content="https://littlelab.my.id/tubuh/" />
+  <meta property="og:image" content="https://littlelab.my.id/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bengkel Tubuhku · Inside My Body · Little Lab" />
+  <meta name="twitter:description" content="Jelajahi bagian dalam tubuh lewat Perjalanan Apel dan Detak Jantung bersama karakter kartun ramah. Bahasa Indonesia & English, tanpa iklan, tanpa akun." />
+  <meta name="twitter:image" content="https://littlelab.my.id/og-image.png" />
+  <script>
+    // Pasang tema & bahasa sebelum render supaya tidak berkedip.
+    (function () {
+      try {
+        var l = localStorage.getItem('littlelab.lang');
+        var t = localStorage.getItem('littlelab.theme');
+        var m = document.querySelector('meta[name="theme-color"]');
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        if (m) m.setAttribute('content', t === 'dark' ? '#05081a' : '#f7f3ea');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Tubuhku" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand">
+        <span class="brand-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+            <circle cx="16" cy="10" r="6" fill="#ffe2c4" stroke="#9f1239" stroke-width="1.8" />
+            <path d="M10 9c.5-4 4-6 7-5 3 .8 5 3 5 6-3-2-8-3-12-1Z" fill="#5b3a29" />
+            <path d="M8.5 27c.4-6 3.3-9 7.5-9s7.1 3 7.5 9Z" fill="#fecdd3" stroke="#9f1239" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M16 23.5c-1.4-1.5-3.4-2.8-3.4-4.5a2 2 0 0 1 3.4-1.3 2 2 0 0 1 3.4 1.3c0 1.7-2 3-3.4 4.5Z" fill="#e11d48" />
+          </svg>
+        </span>
+        <span id="brandText" data-i18n="brand">Bengkel Tubuhku</span>
+      </div>
+      <a class="back" href="/" aria-label="Kembali ke Little Lab" data-i18n-aria="backLabel">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        <span>Little Lab</span>
+      </a>
+    </header>
+
+    <div class="subbar">
+      <p class="lead" id="lead" data-i18n="lead">Jelajahi dalam tubuh lewat dua kegiatan kecil.</p>
+      <div class="toggles">
+        <button class="round-btn" id="btnSound" type="button" aria-pressed="true" aria-label="Matikan suara" title="Matikan suara">
+          <svg class="ico snd-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <svg class="ico snd-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="m16 9 5 6M21 9l-5 6" />
+          </svg>
+        </button>
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+          </svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
+          </svg>
+        </button>
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa" data-i18n-aria="langLabel">
+          <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <h1 class="sr-only">Bengkel Tubuhku · Inside My Body</h1>
+
+      <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Pilih kegiatan" data-i18n-aria="tabsLabel">
+        <button class="mode-tab on" id="tabJourney" type="button" role="tab" aria-selected="true" aria-controls="panelJourney" data-mode="journey" tabindex="0">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M12 7.6c-1.5-1.6-4.2-1.5-5.6.3-1.5 1.9-1.2 4.5-.2 6.7 1 2.2 3.1 5 5.8 6.6 2.7-1.6 4.8-4.4 5.8-6.6 1-2.2 1.3-4.8-.2-6.7-1.4-1.8-4.1-1.9-5.6-.3Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M12 7.6c.4-2 1.5-3.2 3-3.7" stroke="#7c4a21" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M15 5c2-1.2 3.7-.7 4.3.7-1.7 1.2-3.4 1-4.3-.7Z" fill="#4ade80" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="9.8" cy="12.6" r="1" fill="#4a1020" />
+            <circle cx="14.2" cy="12.6" r="1" fill="#4a1020" />
+            <path d="M10.3 15.2q1.7 1.5 3.4 0" fill="none" stroke="#4a1020" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <span data-i18n="tabJourney">Perjalanan Apel</span>
+        </button>
+        <button class="mode-tab" id="tabHeart" type="button" role="tab" aria-selected="false" aria-controls="panelHeart" data-mode="heart" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M12 20.5C9 18 3.5 14.4 3.5 9.5 3.5 6.5 6 4.5 8.4 4.5c1.5 0 2.9.7 3.6 2 .7-1.3 2.1-2 3.6-2 2.4 0 4.9 2 4.9 5 0 4.9-5.5 8.5-8.5 11Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M7.5 12h2.2l1.2-2.6 2.2 5 1.3-2.4h2.1" fill="none" stroke="#fff5f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span data-i18n="tabHeart">Detak Jantung</span>
+        </button>
+      </div>
+
+      <div class="workspace">
+        <section class="stage" id="stage" data-mode="journey" data-level="0" aria-label="Perjalanan apel di dalam tubuh">
+          <!-- ============ Panggung Perjalanan Apel ============ -->
+          <svg id="sceneJourney" viewBox="0 0 420 440" role="img" aria-labelledby="journeySvgTitle">
+            <title id="journeySvgTitle">Anak kartun dengan organ pencernaan: mulut, kerongkongan, lambung, usus halus, usus besar.</title>
+            <defs>
+              <linearGradient id="jSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe3c6" />
+                <stop offset="1" stop-color="#ffc99d" />
+              </linearGradient>
+              <linearGradient id="jShirt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8bdcff" />
+                <stop offset="1" stop-color="#5cc3f5" />
+              </linearGradient>
+              <linearGradient id="jApple" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff7b7b" />
+                <stop offset="1" stop-color="#e11d48" />
+              </linearGradient>
+              <linearGradient id="jStomach" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffa3b5" />
+                <stop offset="1" stop-color="#fb7185" />
+              </linearGradient>
+              <filter id="jShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#7c2d12" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <g class="deco" aria-hidden="true">
+              <circle cx="58" cy="86" r="7" fill="#fda4af" opacity=".42" />
+              <circle cx="364" cy="114" r="5" fill="#7dd3fc" opacity=".55" />
+              <circle cx="342" cy="52" r="3" fill="#ffd479" opacity=".7" />
+              <circle cx="76" cy="356" r="5" fill="#7dd3fc" opacity=".4" />
+              <path d="M52 158l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffd479" opacity=".8" />
+              <path d="M360 314l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" fill="#fda4af" opacity=".8" />
+              <path d="M92 44l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" fill="#7dd3fc" opacity=".65" />
+              <ellipse cx="210" cy="424" rx="132" ry="11" fill="#fb7185" opacity=".12" />
+            </g>
+
+            <!-- Tubuh karakter -->
+            <g id="jBody">
+              <!-- kaki -->
+              <path d="M182 344h23v55c0 9-23 9-23 0Z" fill="#4f63c9" stroke="#2c3a8f" stroke-width="3" stroke-linejoin="round" />
+              <path d="M215 344h23v55c0 9-23 9-23 0Z" fill="#4f63c9" stroke="#2c3a8f" stroke-width="3" stroke-linejoin="round" />
+              <path d="M178 398h27c4 0 7 3 7 7v9h-38v-9c0-4 2-7 4-7Z" fill="#f8fafc" stroke="#2c3a8f" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M215 398h27c2 0 4 3 4 7v9h-38v-9c0-4 3-7 7-7Z" fill="#f8fafc" stroke="#2c3a8f" stroke-width="2.8" stroke-linejoin="round" />
+
+              <!-- lengan di belakang baju -->
+              <path d="M166 170C140 183 131 216 135 250" fill="none" stroke="#ffd0a6" stroke-width="19" stroke-linecap="round" />
+              <path d="M166 170C140 183 131 216 135 250" fill="none" stroke="#c9875c" stroke-width="21" stroke-linecap="round" opacity=".16" />
+              <circle cx="135" cy="256" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <path d="M254 170C280 183 289 216 285 250" fill="none" stroke="#ffd0a6" stroke-width="19" stroke-linecap="round" />
+              <path d="M254 170C280 183 289 216 285 250" fill="none" stroke="#c9875c" stroke-width="21" stroke-linecap="round" opacity=".16" />
+              <circle cx="285" cy="256" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+
+              <!-- leher -->
+              <rect x="198" y="130" width="24" height="32" rx="11" fill="url(#jSkin)" stroke="#c9875c" stroke-width="2.8" />
+
+              <!-- baju -->
+              <path d="M166 158C152 162 149 180 151 200L158 338C160 358 180 364 210 364C240 364 260 358 262 338L269 200C271 180 268 162 254 158C238 153 182 153 166 158Z" fill="url(#jShirt)" stroke="#1d7fb0" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M184 158q26 17 52 0" fill="none" stroke="#e0f7ff" stroke-width="3.4" stroke-linecap="round" opacity=".9" />
+
+              <!-- jendela perut (cutaway) -->
+              <path d="M171 190C163 234 170 320 210 341C250 320 257 234 249 190C236 180 184 180 171 190Z" fill="#fff8f1" stroke="#e7b7a0" stroke-width="2.6" stroke-dasharray="6 6" />
+
+              <!-- kepala -->
+              <circle cx="157" cy="94" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <circle cx="263" cy="94" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <circle cx="210" cy="94" r="55" fill="url(#jSkin)" stroke="#c9875c" stroke-width="3.2" />
+              <path d="M156 85C154 49 184 27 213 31C244 35 262 58 262 86C246 72 224 65 200 65C183 66 167 73 156 85Z" fill="#5b3a29" stroke="#3d261a" stroke-width="3" stroke-linejoin="round" />
+              <path d="M203 33c5-10 17-12 24-6" fill="none" stroke="#5b3a29" stroke-width="6" stroke-linecap="round" />
+              <circle cx="191" cy="92" r="5.5" fill="#35231a" />
+              <circle cx="229" cy="92" r="5.5" fill="#35231a" />
+              <circle cx="192.6" cy="90.2" r="1.8" fill="#ffffff" />
+              <circle cx="230.6" cy="90.2" r="1.8" fill="#ffffff" />
+              <ellipse cx="176" cy="106" rx="8" ry="5" fill="#ff9e9e" opacity=".55" />
+              <ellipse cx="244" cy="106" rx="8" ry="5" fill="#ff9e9e" opacity=".55" />
+            </g>
+
+            <!-- Organ pencernaan sederhana -->
+            <g id="organs">
+              <!-- usus besar -->
+              <g class="organ" data-organ="large">
+                <path d="M258 318L258 272C258 258 246 248 232 248L194 248C180 248 168 258 168 272L168 318C168 331 178 340 190 340L228 339" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M258 318L258 272C258 258 246 248 232 248L194 248C180 248 168 258 168 272L168 318C168 331 178 340 190 340L228 339" fill="none" stroke="#ffedd5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".9" />
+              </g>
+              <!-- usus halus -->
+              <g class="organ" data-organ="small">
+                <path d="M200 252C190 266 230 268 230 284C230 300 188 298 188 314C188 330 224 330 234 316" fill="none" stroke="#f472b6" stroke-width="12" stroke-linecap="round" />
+                <path d="M200 252C190 266 230 268 230 284C230 300 188 298 188 314C188 330 224 330 234 316" fill="none" stroke="#fbcfe8" stroke-width="5.5" stroke-linecap="round" opacity=".9" />
+              </g>
+              <!-- lambung -->
+              <g class="organ" data-organ="stomach">
+                <path d="M197 195C176 188 156 200 155 222C154 246 174 262 199 258C222 254 234 232 226 212C221 200 210 197 197 195Z" fill="url(#jStomach)" stroke="#be123c" stroke-width="3" stroke-linejoin="round" />
+                <path d="M170 214C165 226 170 240 184 246" fill="none" stroke="#ffe4e6" stroke-width="4" stroke-linecap="round" opacity=".75" />
+                <circle cx="183" cy="222" r="2.6" fill="#7f1d3a" />
+                <circle cx="201" cy="222" r="2.6" fill="#7f1d3a" />
+                <path d="M185 232q7 6 14 0" fill="none" stroke="#7f1d3a" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <!-- kerongkongan -->
+              <g class="organ" data-organ="esophagus">
+                <path d="M210 122C210 148 205 170 195 190" fill="none" stroke="#f472b6" stroke-width="15" stroke-linecap="round" />
+                <path d="M210 122C210 148 205 170 195 190" fill="none" stroke="#fbcfe8" stroke-width="8" stroke-linecap="round" />
+              </g>
+              <!-- mulut -->
+              <g class="organ" data-organ="mouth">
+                <ellipse cx="210" cy="110" rx="16" ry="10" fill="#9f2d4c" stroke="#6f1d36" stroke-width="2.4" />
+                <ellipse cx="210" cy="115" rx="9" ry="4.5" fill="#fb7185" />
+              </g>
+            </g>
+
+            <!-- jalur apel -->
+            <path id="journeyPath" d="M210 122C209 148 205 170 195 195C183 222 186 244 200 258C216 274 232 286 226 304C222 318 198 330 174 322" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 9" opacity=".85" />
+
+            <!-- apel berkarakter -->
+            <circle id="journeySpot" cx="210" cy="126" r="27" fill="none" stroke="#ffd479" stroke-width="3" stroke-dasharray="5 7" opacity=".95" />
+            <g id="apple" transform="translate(210 126)" filter="url(#jShadow)">
+              <path d="M0-12C-6-20-20-15-18 0C-16 14-6 21 0 18C6 21 16 14 18 0C20-15 6-20 0-12Z" fill="url(#jApple)" stroke="#9f1239" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M0-12C1-18 4-22 8-23" fill="none" stroke="#7c4a21" stroke-width="3" stroke-linecap="round" />
+              <path d="M5-18c7-5 13-3 15 2-6 4-12 3-15-2Z" fill="#4ade80" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M-11-4C-13 2-12 8-9 12" fill="none" stroke="#ffdada" stroke-width="2.5" stroke-linecap="round" opacity=".8" />
+              <circle cx="-6" cy="2" r="2.2" fill="#4a1020" />
+              <circle cx="6" cy="2" r="2.2" fill="#4a1020" />
+              <path d="M-5 8Q0 12 5 8" fill="none" stroke="#4a1020" stroke-width="2" stroke-linecap="round" />
+              <circle cx="-11" cy="7" r="2.4" fill="#ffb3c1" opacity=".8" />
+              <circle cx="11" cy="7" r="2.4" fill="#ffb3c1" opacity=".8" />
+            </g>
+
+            <!-- kilau saat apel sampai tujuan -->
+            <g id="journeySparkles" aria-hidden="true">
+              <path class="spark sp1" d="M82 96l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#ffd479" />
+              <path class="spark sp2" d="M340 142l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fda4af" />
+              <path class="spark sp3" d="M102 322l3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5Z" fill="#7dd3fc" />
+              <path class="spark sp4" d="M330 348l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#ffd479" />
+              <path class="spark sp5" d="M116 52l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" fill="#fda4af" />
+              <path class="spark sp6" d="M320 250l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" fill="#7dd3fc" />
+            </g>
+          </svg>
+
+          <!-- ============ Panggung Detak Jantung ============ -->
+          <svg id="sceneHeart" viewBox="0 0 420 440" role="img" aria-labelledby="heartSvgTitle" hidden>
+            <title id="heartSvgTitle">Anak kartun tersenyum dengan jantung berkarakter di dadanya.</title>
+            <defs>
+              <linearGradient id="hSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe3c6" />
+                <stop offset="1" stop-color="#ffc99d" />
+              </linearGradient>
+              <linearGradient id="hShirt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a5b4fc" />
+                <stop offset="1" stop-color="#818cf8" />
+              </linearGradient>
+              <linearGradient id="hHeart" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff8fa3" />
+                <stop offset="1" stop-color="#e11d48" />
+              </linearGradient>
+              <filter id="hShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#6d1b3a" flood-opacity="0.2" />
+              </filter>
+            </defs>
+
+            <g class="deco" aria-hidden="true">
+              <circle cx="62" cy="110" r="6" fill="#fda4af" opacity=".42" />
+              <circle cx="358" cy="84" r="5" fill="#a5b4fc" opacity=".55" />
+              <circle cx="346" cy="326" r="4" fill="#ffd479" opacity=".7" />
+              <circle cx="82" cy="312" r="4" fill="#7dd3fc" opacity=".5" />
+              <path d="M48 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#c4b5fd" opacity=".75" />
+              <path d="M364 186l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffd479" opacity=".8" />
+              <path d="M104 44l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" fill="#fda4af" opacity=".7" />
+              <ellipse cx="210" cy="424" rx="132" ry="11" fill="#818cf8" opacity=".16" />
+            </g>
+
+            <!-- karakter yang melompat -->
+            <g id="jumper">
+              <!-- kaki -->
+              <path d="M182 344h23v55c0 9-23 9-23 0Z" fill="#5f6fd6" stroke="#343f9f" stroke-width="3" stroke-linejoin="round" />
+              <path d="M215 344h23v55c0 9-23 9-23 0Z" fill="#5f6fd6" stroke="#343f9f" stroke-width="3" stroke-linejoin="round" />
+              <path d="M178 398h27c4 0 7 3 7 7v9h-38v-9c0-4 2-7 4-7Z" fill="#f8fafc" stroke="#343f9f" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M215 398h27c2 0 4 3 4 7v9h-38v-9c0-4 3-7 7-7Z" fill="#f8fafc" stroke="#343f9f" stroke-width="2.8" stroke-linejoin="round" />
+
+              <!-- lengan -->
+              <path d="M166 170C139 184 128 214 130 248" fill="none" stroke="#ffd0a6" stroke-width="19" stroke-linecap="round" />
+              <circle cx="130" cy="254" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <path d="M254 170C281 184 292 214 290 248" fill="none" stroke="#ffd0a6" stroke-width="19" stroke-linecap="round" />
+              <circle cx="290" cy="254" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+
+              <!-- leher -->
+              <rect x="198" y="130" width="24" height="32" rx="11" fill="url(#hSkin)" stroke="#c9875c" stroke-width="2.8" />
+
+              <!-- baju -->
+              <path d="M166 158C152 162 149 180 151 200L158 338C160 358 180 364 210 364C240 364 260 358 262 338L269 200C271 180 268 162 254 158C238 153 182 153 166 158Z" fill="url(#hShirt)" stroke="#4f46e5" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M184 158q26 17 52 0" fill="none" stroke="#e0e7ff" stroke-width="3.4" stroke-linecap="round" opacity=".9" />
+
+              <!-- jendela dada -->
+              <ellipse cx="210" cy="222" rx="56" ry="64" fill="#fff8f5" stroke="#e7b7a0" stroke-width="2.6" stroke-dasharray="6 6" />
+              <g id="heartRings" aria-hidden="true">
+                <circle class="heart-ring r1" cx="210" cy="224" r="54" fill="none" stroke="#fb7185" stroke-width="3" opacity=".5" />
+                <circle class="heart-ring r2" cx="210" cy="224" r="54" fill="none" stroke="#fb7185" stroke-width="2.4" opacity=".35" />
+              </g>
+              <g id="heart" filter="url(#hShadow)">
+                <path d="M210 266C196 254 170 235 170 211C170 192 184 181 198 183C205 184 210 190 210 196C210 190 215 184 222 183C236 181 250 192 250 211C250 235 224 254 210 266Z" fill="url(#hHeart)" stroke="#9f1239" stroke-width="3.4" stroke-linejoin="round" />
+                <path d="M183 207C181 198 188 191 196 192" fill="none" stroke="#ffe4e6" stroke-width="4" stroke-linecap="round" opacity=".8" />
+                <circle cx="199" cy="216" r="3.2" fill="#4a1020" />
+                <circle cx="221" cy="216" r="3.2" fill="#4a1020" />
+                <path d="M200 228Q210 237 220 228" fill="none" stroke="#4a1020" stroke-width="2.8" stroke-linecap="round" />
+                <circle cx="189" cy="226" r="5" fill="#ffb3c1" opacity=".75" />
+                <circle cx="231" cy="226" r="5" fill="#ffb3c1" opacity=".75" />
+              </g>
+
+              <!-- kepala -->
+              <circle cx="157" cy="94" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <circle cx="263" cy="94" r="11" fill="#ffd0a6" stroke="#c9875c" stroke-width="2.6" />
+              <circle cx="210" cy="94" r="55" fill="url(#hSkin)" stroke="#c9875c" stroke-width="3.2" />
+              <path d="M156 85C154 49 184 27 213 31C244 35 262 58 262 86C246 72 224 65 200 65C183 66 167 73 156 85Z" fill="#5b3a29" stroke="#3d261a" stroke-width="3" stroke-linejoin="round" />
+              <path d="M203 33c5-10 17-12 24-6" fill="none" stroke="#5b3a29" stroke-width="6" stroke-linecap="round" />
+              <path d="M180 84q11-7 22 0M218 84q11-7 22 0" fill="none" stroke="#35231a" stroke-width="4" stroke-linecap="round" />
+              <circle cx="191" cy="93" r="5.5" fill="#35231a" />
+              <circle cx="229" cy="93" r="5.5" fill="#35231a" />
+              <circle cx="192.6" cy="91.2" r="1.8" fill="#ffffff" />
+              <circle cx="230.6" cy="91.2" r="1.8" fill="#ffffff" />
+              <ellipse cx="176" cy="107" rx="8" ry="5" fill="#ff9e9e" opacity=".55" />
+              <ellipse cx="244" cy="107" rx="8" ry="5" fill="#ff9e9e" opacity=".55" />
+              <path d="M196 110q14 13 28 0" fill="none" stroke="#7c3f2a" stroke-width="3.8" stroke-linecap="round" />
+            </g>
+
+            <!-- garis gerak saat melompat -->
+            <g id="jumpMarks" fill="none" stroke="#ffd479" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M132 356l-16 10M288 356l16 10M126 322l-15 4M294 322l15 4" />
+              <path d="M110 276l-12-6M310 276l12-6" opacity=".7" />
+            </g>
+          </svg>
+        </section>
+
+        <!-- Panel Perjalanan Apel -->
+        <section class="panel" id="panelJourney" role="tabpanel" aria-labelledby="tabJourney">
+          <div class="panel-head">
+            <span class="step-count" id="stepCount">Langkah 1 dari 5</span>
+          </div>
+          <div class="panel-copy" id="journeyCopy" aria-live="polite" aria-atomic="true">
+            <h2 id="stepTitle">Mulut</h2>
+            <p class="panel-text" id="stepText">Apel masuk ke mulut. Gigi mengunyahnya menjadi potongan kecil, dan air liur membasahinya.</p>
+          </div>
+          <div class="controls">
+            <button class="big-btn primary" id="btnNext" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path id="nextIconPath" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <span id="nextLabel">Lanjut</span>
+            </button>
+          </div>
+          <div class="action-row">
+            <button class="ghost-btn" id="btnPrev" type="button" disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+              <span data-i18n="prev">Kembali</span>
+            </button>
+            <button class="ghost-btn" id="btnSpeakStep" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+              </svg>
+              <span data-i18n="listen">Dengar</span>
+            </button>
+          </div>
+          <div class="stops" id="stops" role="group" aria-label="Pilih bagian tubuh" data-i18n-aria="stopsLabel">
+            <button class="stop-btn on" type="button" data-stop="0" aria-current="step">Mulut</button>
+            <button class="stop-btn" type="button" data-stop="1">Kerongkongan</button>
+            <button class="stop-btn" type="button" data-stop="2">Lambung</button>
+            <button class="stop-btn" type="button" data-stop="3">Usus halus</button>
+            <button class="stop-btn" type="button" data-stop="4">Usus besar</button>
+          </div>
+        </section>
+
+        <!-- Panel Detak Jantung -->
+        <section class="panel" id="panelHeart" role="tabpanel" aria-labelledby="tabHeart" data-level="0" hidden>
+          <div class="panel-head">
+            <span class="step-count" data-i18n="heartBadge">Detak jantung</span>
+          </div>
+          <div class="panel-copy" id="heartCopy" aria-live="polite" aria-atomic="true">
+            <h2 id="heartState">Tenang</h2>
+            <p class="panel-text" id="heartLine">Jantung berdetak pelan saat kamu tenang.</p>
+          </div>
+          <p class="panel-text small" id="heartBody">Jantung memompa darah ke seluruh tubuh. Saat kamu bergerak, otot butuh lebih banyak oksigen, jadi jantung berdetak lebih cepat.</p>
+          <div class="beat-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="controls">
+            <button class="big-btn primary" id="btnJump" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6M5 21h14" />
+              </svg>
+              <span data-i18n="jump">Lompat</span>
+            </button>
+            <button class="big-btn" id="btnRest" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+              <span data-i18n="rest">Istirahat</span>
+            </button>
+          </div>
+          <div class="action-row">
+            <button class="ghost-btn" id="btnHearHeart" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+              </svg>
+              <span data-i18n="hearHeart">Dengar penjelasan</span>
+            </button>
+          </div>
+          <p class="hint" id="heartHint" data-i18n="heartHint">Ketuk Lompat beberapa kali, lalu Istirahat.</p>
+        </section>
+      </div>
+
+      <section class="parent" aria-labelledby="parentTitle">
+        <h2 id="parentTitle" data-i18n="parentTitle">Untuk orang tua</h2>
+        <p id="parentBody">Ini penyederhanaan untuk balita: organ digambar sebagai karakter ramah, bukan anatomi medis.</p>
+      </section>
+
+      <p class="foot" id="foot" data-i18n="foot">Dibuat untuk Besta · © 2026 Little Lab</p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="/timer.js"></script>
+</body>
+</html>

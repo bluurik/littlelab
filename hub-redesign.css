@@ -11,9 +11,9 @@ html[data-theme="dark"] {
   --bg-2: rgba(29, 78, 168, 0.36);
   --bg-3: rgba(139, 92, 246, 0.24);
   --hero-glow: rgba(130, 170, 255, 0.24);
-  --chip-bg: linear-gradient(90deg, rgba(44, 52, 118, 0.9), rgba(62, 54, 134, 0.9));
-  --chip-border: rgba(255, 212, 121, 0.55);
-  --chip-glow: 0 0 22px rgba(255, 212, 121, 0.24), 0 8px 20px rgba(0, 0, 0, 0.28);
+  --chip-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+  --chip-border: rgba(255, 255, 255, 0.16);
+  --chip-glow: 0 6px 16px rgba(0, 0, 0, 0.16);
   --parents-box-bg: rgba(255, 255, 255, 0.07);
   --parents-box-line: rgba(255, 255, 255, 0.14);
   --made-pill-bg: linear-gradient(180deg, #ffe28a, #f4b942);
@@ -26,9 +26,9 @@ html[data-theme="light"] {
   --bg-2: rgba(135, 196, 255, 0.32);
   --bg-3: rgba(167, 243, 208, 0.28);
   --hero-glow: rgba(255, 202, 100, 0.34);
-  --chip-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(254, 247, 224, 0.95));
-  --chip-border: rgba(217, 154, 18, 0.45);
-  --chip-glow: 0 8px 22px rgba(217, 154, 18, 0.16), 0 2px 8px rgba(27, 36, 64, 0.06);
+  --chip-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.82), rgba(255, 252, 240, 0.82));
+  --chip-border: rgba(27, 36, 64, 0.14);
+  --chip-glow: 0 3px 10px rgba(27, 36, 64, 0.06);
   --parents-box-bg: rgba(255, 255, 255, 0.72);
   --parents-box-line: rgba(27, 36, 64, 0.10);
   --made-pill-bg: linear-gradient(180deg, #ffe28a, #f5b942);
@@ -53,6 +53,27 @@ html[data-theme="dark"] .stars {
 .hud {
   max-width: 760px;
   margin-bottom: 6px;
+}
+
+/* Timer homepage menempel di HUD (diisi timer.js), bukan chip melayang di atas kartu */
+.ll-timer-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--soft);
+  font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 html[data-theme="light"] .theme-opt-sun,
 html[data-theme="dark"] .theme-opt-moon {
@@ -345,6 +366,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.tanam {
   background: linear-gradient(165deg, #daf3be 0%, #bce594 100%);
 }
+.app-card .app.tubuh {
+  background: linear-gradient(165deg, #ffe3ea 0%, #ffc4d2 100%);
+}
 .app-card .app.sikat {
   background: linear-gradient(165deg, #d0f8f4 0%, #aeeee8 100%);
 }
@@ -367,32 +391,60 @@ html[data-theme="dark"] .app-card a.app:hover {
   background: linear-gradient(165deg, #ead8fc 0%, #d4b7f7 100%);
 }
 
-/* Tombol speaker pojok kanan atas */
+/* Tombol speaker pojok kanan atas: target sentuh 44px, visual kecil dan tenang */
 .card-speak {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 0;
+  right: 0;
   z-index: 3;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(23, 32, 60, 0.14);
+  border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
+  background: transparent;
   color: #1e293b;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+  box-shadow: none;
   touch-action: manipulation;
-  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.14s ease;
 }
-.card-speak::after {
+.card-speak::before {
   content: '';
   position: absolute;
-  inset: -5px;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(23, 32, 60, 0.10);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.card-speak svg {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  opacity: 0.82;
+  transition: opacity 0.18s ease;
 }
 .card-speak:hover {
-  transform: scale(1.08);
-  background: #ffffff;
+  transform: scale(1.06);
+}
+.card-speak:hover::before {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(23, 32, 60, 0.14);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.card-speak:hover svg {
+  opacity: 1;
 }
 .card-speak:active {
   transform: scale(0.92);
@@ -404,13 +456,17 @@ html[data-theme="dark"] .app-card a.app:hover {
 
 .app-card.solar .card-speak,
 .app-card.moon .card-speak {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.34);
   color: #ffffff;
 }
-.app-card.solar .card-speak:hover,
-.app-card.moon .card-speak:hover {
-  background: rgba(255, 255, 255, 0.34);
+.app-card.solar .card-speak::before,
+.app-card.moon .card-speak::before {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+}
+.app-card.solar .card-speak:hover::before,
+.app-card.moon .card-speak:hover::before {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .card-speak.speaking {
@@ -571,10 +627,12 @@ html[data-theme="dark"] .wonder {
     font-size: 11.5px;
   }
   .card-speak {
-    top: 8px;
-    right: 8px;
-    width: 30px;
-    height: 30px;
+    top: 0;
+    right: 0;
+  }
+  .card-speak::before {
+    width: 26px;
+    height: 26px;
   }
   .card-speak svg {
     width: 14px;
@@ -595,6 +653,33 @@ html[data-theme="dark"] .wonder {
   }
   .wonder-bubble {
     display: none;
+  }
+  /* Layar 320px: ringkas hero agar kartu pertama sudah mengintip di lipatan */
+  .hud,
+  .hud-left,
+  .hud-right {
+    gap: 4px;
+  }
+  .hero {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .hero-stage {
+    height: 128px;
+  }
+  .mascot {
+    width: 120px;
+    height: 116px;
+  }
+  .hero h1 {
+    font-size: 35px;
+  }
+  .tagline {
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .tonight-chip {
+    margin-top: 3px;
   }
 }
 
@@ -617,6 +702,28 @@ html[data-theme="dark"] .wonder {
   align-items: center;
   gap: 6px;
   text-decoration: none;
+}
+/* Hati tetap hangat, label & bingkai netral agar tidak bersaing dengan filter aktif */
+.love-btn,
+.love-btn:hover,
+html[data-theme="light"] .love-btn,
+html[data-theme="light"] .love-btn:hover {
+  color: var(--ink);
+}
+html[data-theme="light"] .love-btn {
+  border-color: var(--line-strong);
+}
+.love-btn svg {
+  color: #ff9fb3;
+}
+.love-btn:hover svg {
+  color: #ffc0ce;
+}
+html[data-theme="light"] .love-btn svg {
+  color: #c23b5e;
+}
+html[data-theme="light"] .love-btn:hover svg {
+  color: #a02f4f;
 }
 .love-label {
   display: inline;
@@ -684,3 +791,15 @@ html[data-theme="dark"] .footer-links a, html[data-theme="dark"] .made { color: 
 }
 .made strong { color: inherit; font-weight: 800; }
 .made svg { width: 14px; height: 14px; fill: #f5b942; flex: 0 0 auto; }
+
+/* HP sedang (≤480px): Support kembali jadi ikon hati agar timer di HUD tetap muat */
+@media (max-width: 480px) {
+  .love-btn {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .love-btn .love-label { display: none; }
+}
