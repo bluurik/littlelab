@@ -32,6 +32,8 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
 | `sampah/` | Pilah Sampah (organik vs anorganik, ketuk tong atau geser benda, tanpa skor) | ✅ siap |
 | `suara/` | Suara Apa Itu? (tebak bunyi hewan + kendaraan dari rekaman asli, tanpa skor) | ✅ siap |
+| `tubuh/` | Bengkel Tubuhku (Perjalanan Apel + Detak Jantung, organ sederhana, speaker ID/EN, mode terang/gelap) | ✅ siap |
+| `buah-sayur/` | Mengenal Buah & Sayur (10 buah + 10 sayur, ilustrasi SVG, nama ID/EN, cara baca, fakta singkat, speaker, mode terang/gelap) | ✅ siap |
 | `cetak/` | Halaman Cetak (kartu hewan/alfabet/angka/bentuk siap cetak A4; di menu hamburger) | ✅ siap |
 
 ### Halaman untuk orang tua
@@ -133,11 +135,14 @@ python3 -m http.server 8000
 
 ## Menambah app baru
 
-1. Buat folder baru (misalnya `bintang/`) berisi `index.html`, CSS, dan
-   JS-nya sendiri, plus `icon.svg`, `apple-touch-icon.png`, `README.md`.
-2. Buka `index.html` di root dan tambahkan kartu app-nya, mengikuti pola
-   kartu yang sudah ada (thumb SVG, judul + small, deskripsi, meta,
-   "Buka →"), lalu tambahkan kunci i18n ID/EN-nya di `hub.js`.
+Ikuti alur di [`docs/APP-SYSTEM.md`](docs/APP-SYSTEM.md). Ringkasnya:
+
+1. Klaim file di `WORKING.md`, lalu jalankan generator:
+   `node scripts/new-app.mjs --slug ... --id ... --en ... --category ...`.
+2. Lengkapi folder app (`index.html`, CSS, JS, `icon.svg`,
+   `apple-touch-icon.png` 180×180 RGB, `README.md`) dan integrasi kartu hub,
+   kunci i18n ID/EN, `sw.js`, `sitemap.xml`, serta redirect `vercel.json`.
+3. Jalankan `node scripts/doctor.mjs` sampai 0 error.
 
 Tiap app sengaja dibuat **mandiri** (HTML/CSS/JS sendiri, tanpa library) supaya
 mudah ditambah atau dihapus tanpa mengganggu app lain.

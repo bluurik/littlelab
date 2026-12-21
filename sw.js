@@ -4,7 +4,7 @@
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;
@@ -13,7 +13,7 @@ const CDN_MAX_ENTRIES = 120;
 const APP_DIRS = [
   'solar', 'hewan', 'roket', 'laut', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
   'habitat', 'bulan', 'warna', 'siang-malam', 'tenggelam', 'cuaca',
-  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara', 'tubuh',
+  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara', 'tubuh', 'buah-sayur',
 ];
 
 const PRECACHE_URLS = [
@@ -107,6 +107,10 @@ self.addEventListener('fetch', (event) => {
   // CDN assets (animal photos, greeting/hijaiyah/animal/vehicle audio):
   // runtime cache-first. Responses may be opaque (no CORS header yet);
   // opaque is fine for <img>/<audio> playback. Capped to bound quota.
+  // Safari media playback uses Range requests and needs 206 responses;
+  // a cached full 200 from the SW breaks audio on iOS. Never intercept
+  // range requests or audio files: let the browser fetch them directly.
+  if (req.headers.has('range') || /\.(m4a|mp3|wav|ogg)$/i.test(url.pathname)) return;
   if (url.origin === 'https://cdn.littlelab.my.id') {
     event.respondWith((async () => {
       const cache = await caches.open(CDN_CACHE);

@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "name": "Little Lab",
+    "origin": "https://littlelab.my.id",
+    "defaultLang": "id",
+    "languages": [
+      "id",
+      "en"
+    ]
+  },
+  "categories": {
+    "science": {
+      "filterKey": "filterScience",
+      "id": "Alam & Sains",
+      "en": "Nature & Science"
+    },
+    "learn": {
+      "filterKey": "filterLearn",
+      "id": "Huruf & Angka",
+      "en": "Letters & Numbers"
+    },
+    "play": {
+      "filterKey": "filterPlay",
+      "id": "Kebiasaan & Game",
+      "en": "Habits & Games"
+    }
+  },
+  "apps": [
+    {
+      "slug": "solar",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "solar",
+      "wide": true,
+      "titleKey": "solarTitle",
+      "metaKey": "solarMeta",
+      "title": {
+        "id": "Tata Surya",
+        "en": "Solar System"
+      },
+      "meta": {
+        "id": "Foto asli · suara ID/EN",
+        "en": "Real photos · ID/EN sound"
+      },
+      "path": "/solar/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "hewan",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "hewan",
+      "titleKey": "hewanTitle",
+      "metaKey": "hewanMeta",
+      "title": {
+        "id": "Mengenal Hewan",
+        "en": "Animals"
+      },
+      "meta": {
+        "id": "Foto asli · fakta singkat",
+        "en": "Real photos · short facts"
+      },
+      "path": "/hewan/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "roket",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "roket",
+      "titleKey": "roketTitle",
+      "metaKey": "roketMeta",
+      "title": {
+        "id": "Petualangan Roket",
+        "en": "Rocket Adventure"
+      },
+      "meta": {
+        "id": "Terbang ke planet · kumpulkan bintang",
+        "en": "Fly to planets · collect stars"
+      },
+      "path": "/roket/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "laut",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "laut",
+      "titleKey": "lautTitle",
+      "metaKey": "lautMeta",
+      "title": {
+        "id": "Menyelam Laut Dalam",
+        "en": "Deep Sea Dive"
+      },
+      "meta": {
+        "id": "Kapal selam · hewan laut dalam",
+        "en": "Submarine · deep-sea animals"
+      },
+      "path": "/laut/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "alfabet",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "alfabet",
+      "titleKey": "alfabetTitle",
+      "metaKey": "alfabetMeta",
+      "title": {
+        "id": "Alfabet",
+        "en": "Alphabet"
+      },
+      "meta": {
+        "id": "26 huruf · suara",
+        "en": "26 letters · sound"
+      },
+      "path": "/alfabet/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "hijaiyah",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "hijaiyah",
+      "titleKey": "hijaiyahTitle",
+      "metaKey": "hijaiyahMeta",
+      "title": {
+        "id": "Huruf Hijaiyah",
+        "en": "Hijaiyah Letters"
+      },
+      "meta": {
+        "id": "28 huruf · suara",
+        "en": "28 letters · sound"
+      },
+      "path": "/hijaiyah/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "angka",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "angka",
+      "titleKey": "angkaTitle",
+      "metaKey": "angkaMeta",
+      "title": {
+        "id": "Angka & Hitung",
+        "en": "Numbers & Counting"
+      },
+      "meta": {
+        "id": "Angka 1–10 · hitung bintang",
+        "en": "Numbers 1–10 · count stars"
+      },
+      "path": "/angka/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "bentuk",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "bentuk",
+      "titleKey": "bentukTitle",
+      "metaKey": "bentukMeta",
+      "title": {
+        "id": "Bentuk di Sekitar Kita",
+        "en": "Shapes Around Us"
+      },
+      "meta": {
+        "id": "8 bentuk · contoh sehari-hari",
+        "en": "8 shapes · everyday examples"
+      },
+      "path": "/bentuk/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "habitat",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "habitat",
+      "titleKey": "habitatTitle",
+      "metaKey": "habitatMeta",
+      "title": {
+        "id": "Hewan & Rumahnya",
+        "en": "Animal Homes"
+      },
+      "meta": {
+        "id": "Hutan · laut · kutub",
+        "en": "Forest · ocean · polar"
+      },
+      "path": "/habitat/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "bulan",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "moon",
+      "titleKey": "moonTitle",
+      "metaKey": "moonMeta",
+      "title": {
+        "id": "Fase Bulan",
+        "en": "Moon Phases"
+      },
+      "meta": {
+        "id": "8 fase · suara",
+        "en": "8 phases · sound"
+      },
+      "path": "/bulan/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "warna",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "warna",
+      "titleKey": "warnaTitle",
+      "metaKey": "warnaMeta",
+      "title": {
+        "id": "Campur Warna",
+        "en": "Color Mixing"
+      },
+      "meta": {
+        "id": "Eksperimen warna · suara",
+        "en": "Color experiment · sound"
+      },
+      "path": "/warna/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "siang-malam",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "siang",
+      "titleKey": "siangTitle",
+      "metaKey": "siangMeta",
+      "title": {
+        "id": "Siang & Malam",
+        "en": "Day & Night"
+      },
+      "meta": {
+        "id": "Bumi berputar · suara",
+        "en": "Spinning Earth · sound"
+      },
+      "path": "/siang-malam/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "tenggelam",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "tenggelam",
+      "titleKey": "tenggelamTitle",
+      "metaKey": "tenggelamMeta",
+      "title": {
+        "id": "Tenggelam atau Mengapung",
+        "en": "Sink or Float"
+      },
+      "meta": {
+        "id": "Tebak & coba · 8 benda",
+        "en": "Guess & try · 8 objects"
+      },
+      "path": "/tenggelam/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "cuaca",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "cuaca",
+      "titleKey": "cuacaTitle",
+      "metaKey": "cuacaMeta",
+      "title": {
+        "id": "Cuaca Hari Ini",
+        "en": "Today's Weather"
+      },
+      "meta": {
+        "id": "5 cuaca · suara",
+        "en": "5 weathers · sound"
+      },
+      "path": "/cuaca/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "hujan",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "hujan",
+      "titleKey": "hujanTitle",
+      "metaKey": "hujanMeta",
+      "title": {
+        "id": "Hujan dari Mana?",
+        "en": "Where Does Rain Come From?"
+      },
+      "meta": {
+        "id": "Siklus air · 5 tahap",
+        "en": "Water cycle · 5 steps"
+      },
+      "path": "/hujan/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "tanam",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "tanam",
+      "titleKey": "tanamTitle",
+      "metaKey": "tanamMeta",
+      "title": {
+        "id": "Tanam & Tumbuh",
+        "en": "Plant & Grow"
+      },
+      "meta": {
+        "id": "Siram sampai mekar",
+        "en": "Water it till it blooms"
+      },
+      "path": "/tanam/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "tubuh",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "tubuh",
+      "titleKey": "tubuhTitle",
+      "metaKey": "tubuhMeta",
+      "title": {
+        "id": "Bengkel Tubuhku",
+        "en": "Inside My Body"
+      },
+      "meta": {
+        "id": "Perjalanan apel · detak jantung",
+        "en": "Apple journey · heartbeat"
+      },
+      "path": "/tubuh/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "sikat-gigi",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "sikat",
+      "titleKey": "sikatTitle",
+      "metaKey": "sikatMeta",
+      "title": {
+        "id": "Timer Sikat Gigi",
+        "en": "Toothbrushing Timer"
+      },
+      "meta": {
+        "id": "2 menit · panduan suara",
+        "en": "2 minutes · voice guide"
+      },
+      "path": "/sikat-gigi/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "sampah",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "sampah",
+      "titleKey": "sampahTitle",
+      "metaKey": "sampahMeta",
+      "title": {
+        "id": "Pilah Sampah",
+        "en": "Sort the Trash"
+      },
+      "meta": {
+        "id": "Organik · anorganik",
+        "en": "Organic · inorganic"
+      },
+      "path": "/sampah/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "suara",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "suara",
+      "titleKey": "suaraTitle",
+      "metaKey": "suaraMeta",
+      "title": {
+        "id": "Suara Apa Itu?",
+        "en": "What Sound Is That?"
+      },
+      "meta": {
+        "id": "Tebak bunyi hewan · kendaraan",
+        "en": "Guess animal · vehicle sounds"
+      },
+      "path": "/suara/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "buah-sayur",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "buah-sayur",
+      "wide": false,
+      "titleKey": "buahSayurTitle",
+      "metaKey": "buahSayurMeta",
+      "title": {
+        "id": "Mengenal Buah & Sayur",
+        "en": "Fruits & Vegetables"
+      },
+      "meta": {
+        "id": "20 buah & sayur · nama ID/EN · fakta singkat",
+        "en": "20 fruits & vegetables · ID/EN names · short facts"
+      },
+      "path": "/buah-sayur/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "little",
+      "kind": "external",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "little",
+      "titleKey": "littleTitle",
+      "metaKey": "littleMeta",
+      "title": {
+        "id": "Meiword Little",
+        "en": "Meiword Little"
+      },
+      "meta": {
+        "id": "Flashcard Inggris · usia 3-6 · di meiword.id",
+        "en": "English flashcards · ages 3-6 · on meiword.id"
+      },
+      "url": "https://www.meiword.id/little",
+      "sw": false,
+      "sitemap": false,
+      "notes": "Kartu eksternal yang disengaja; dibuka di meiword.id."
+    },
+    {
+      "slug": "spell",
+      "kind": "external",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "spell",
+      "titleKey": "spellTitle",
+      "metaKey": "spellMeta",
+      "title": {
+        "id": "Meiword Spell",
+        "en": "Meiword Spell"
+      },
+      "meta": {
+        "id": "Game susun kata Inggris · di meiword.id, sebagian topik perlu kode",
+        "en": "English word-building game · on meiword.id, some topics need a code"
+      },
+      "url": "https://www.meiword.id/games/spell",
+      "sw": false,
+      "sitemap": false,
+      "notes": "Kartu eksternal yang disengaja; dibuka di meiword.id."
+    },
+    {
+      "slug": "cetak",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": false,
+      "titleKey": "cetakTitle",
+      "metaKey": "cetakMeta",
+      "title": {
+        "id": "Halaman Cetak",
+        "en": "Printables"
+      },
+      "meta": {
+        "id": "Kartu hewan · alfabet · angka",
+        "en": "Animal · alphabet · number cards"
+      },
+      "path": "/cetak/",
+      "sw": true,
+      "sitemap": true,
+      "nav": [
+        "menu",
+        "footer"
+      ],
+      "notes": "Bukan kartu grid; tautan ada di menu dan footer."
+    }
+  ]
+}
