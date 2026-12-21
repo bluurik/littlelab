@@ -1,6 +1,6 @@
 /* ============================================================
    Mengenal Buah & Sayur · Little Lab
-   20 ilustrasi SVG, dua kelompok (buah/sayur), detail dwibahasa,
+   foto asli CDN dengan ilustrasi SVG cadangan, dua kelompok (buah/sayur), detail dwibahasa,
    suara, tema, dan target sentuh 44px. Tanpa build/library.
    ============================================================ */
 'use strict';
@@ -192,7 +192,7 @@
   const TEXT = {
     id: {
       docTitle: 'Mengenal Buah & Sayur · Little Lab',
-      metaDesc: 'Mengenal buah & sayur · 20 gambar, nama Indonesia/English, cara baca, dan fakta singkat. Gratis, tanpa iklan, tanpa akun.',
+      metaDesc: 'Mengenal buah & sayur · gambar, nama Indonesia/English, cara baca, dan fakta singkat. Gratis, tanpa iklan, tanpa akun.',
       brand: 'Mengenal Buah & Sayur',
       h1: 'Mengenal Buah & Sayur · Fruits & Vegetables',
       lead: 'Ketuk buah atau sayur untuk melihat bentuk, nama, dan fakta kecilnya.',
@@ -221,7 +221,7 @@
     },
     en: {
       docTitle: 'Fruits & Vegetables · Little Lab',
-      metaDesc: 'Fruits & vegetables · 20 pictures, Indonesian/English names, pronunciation, and short facts. Free, no ads, no account.',
+      metaDesc: 'Fruits & vegetables · pictures, Indonesian/English names, pronunciation, and short facts. Free, no ads, no account.',
       brand: 'Fruits & Vegetables',
       h1: 'Mengenal Buah & Sayur · Fruits & Vegetables',
       lead: 'Tap a fruit or vegetable to see its shape, name, and a little fact.',
@@ -325,7 +325,7 @@
       const name = item[lang];
       const other = item[otherLang()];
       return `<button class="food-card ${item.kind}" type="button" data-key="${item.key}" aria-haspopup="dialog" aria-label="${name}, ${other}">
-        <span class="food-art" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#${item.art}"></use></svg></span>
+        <span class="food-art" aria-hidden="true"><img class="food-photo" src="https://cdn.littlelab.my.id/buah-sayur/img/${item.key}.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100"><use href="#${item.art}"></use></svg></span>
         <span class="food-name">${name}</span>
         <span class="food-en">${other}</span>
       </button>`;
@@ -337,6 +337,9 @@
   function renderDetail(item) {
     if (!item) return;
     const other = item[otherLang()];
+    let detailPhoto = detailArt.querySelector('.food-photo');
+    if (!detailPhoto) { detailPhoto = document.createElement('img'); detailPhoto.className = 'food-photo'; detailPhoto.alt = ''; detailPhoto.onerror = () => detailPhoto.remove(); detailArt.prepend(detailPhoto); }
+    detailPhoto.src = 'https://cdn.littlelab.my.id/buah-sayur/img/' + item.key + '.jpg';
     detailUse.setAttribute('href', `#${item.art}`);
     detailUse.setAttribute('xlink:href', `#${item.art}`);
     detailArt.classList.toggle('veg', item.kind === 'veg');
@@ -386,6 +389,7 @@
     }
   }
 
+  if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.addEventListener?.('voiceschanged', () => window.speechSynthesis.getVoices()); }
   function speak(text) {
     if (!soundOn || !text || !('speechSynthesis' in window)) return;
     try {
@@ -397,7 +401,7 @@
       const voices = window.speechSynthesis.getVoices();
       const match = voices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith(lang));
       if (match) utterance.voice = match;
-      window.speechSynthesis.speak(utterance);
+      window.speechSynthesis.resume(); window.speechSynthesis.speak(utterance);
     } catch (error) {
       /* Suara opsional; app tetap berjalan tanpa audio. */
     }
