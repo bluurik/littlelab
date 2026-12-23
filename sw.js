@@ -4,7 +4,7 @@
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;

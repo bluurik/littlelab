@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#05081a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Angka &amp; Hitung · kenali angka 1–10 dan berlatih menghitung bintang. Ketuk bintang satu per satu, dengar suara angka, dan coba hitung semua. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
+  <meta name="description" content="Angka &amp; Hitung · kenali angka 1–10, hitung bintang, dan main tebak angka. Ketuk bintang untuk menghitung, dengar suara angka, dan coba tebak jumlah atau lambang angkanya. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
   <title>Angka &amp; Hitung · Little Lab</title>
   <link rel="canonical" href="https://littlelab.my.id/angka/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Little Lab" />
   <meta property="og:title" content="Angka &amp; Hitung · Little Lab" />
-  <meta property="og:description" content="Angka &amp; Hitung · kenali angka 1–10 dan berlatih menghitung bintang. Ketuk bintang satu per satu, dengar suara angka, dan coba hitung semua. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
+  <meta property="og:description" content="Angka &amp; Hitung · kenali angka 1–10, hitung bintang, dan main tebak angka. Ketuk bintang untuk menghitung, dengar suara angka, dan coba tebak jumlah atau lambang angkanya. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
   <meta property="og:url" content="https://littlelab.my.id/angka/" />
   <meta property="og:image" content="https://littlelab.my.id/angka/apple-touch-icon.png" />
   <meta name="twitter:card" content="summary" />
@@ -52,6 +52,16 @@
     <div class="subbar">
       <p class="lead" id="lead">Ketuk angka, lalu hitung bintangnya.</p>
       <div class="toggles">
+        <button class="round-btn" id="btnSound" type="button" aria-pressed="true" aria-label="Matikan suara" title="Matikan suara">
+          <svg class="ico ico-snd-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <svg class="ico ico-snd-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="m16 9 5 6M21 9l-5 6" />
+          </svg>
+        </button>
         <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
           <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.1" />
@@ -69,31 +79,93 @@
     </div>
 
     <main>
-      <section class="stage" id="stage" aria-label="Panggung angka">
-        <div class="num-row">
-          <div class="num-display" id="numDisplay" aria-hidden="true"><span id="numGlyph">1</span></div>
-          <div class="num-info">
-            <h1 class="num-name">
-              <span id="numWord">Satu</span>
-              <span class="other" id="numOther">(One)</span>
-            </h1>
-            <button class="say-pill" id="btnSay" type="button" aria-label="Dengarkan Satu" title="Dengarkan Satu">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5 6 9H3v6h3l5 4V5z" />
-                <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
-                <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
-              </svg>
-              <span id="sayLabel">Dengar</span>
+      <h1 class="sr-only" id="appTitle">Angka &amp; Hitung · Numbers &amp; Counting</h1>
+
+      <div class="modes" id="modeTabs" role="tablist" aria-label="Kegiatan angka">
+        <button class="mode-tab" id="tab-learn" type="button" role="tab" aria-selected="true" aria-controls="stage" tabindex="0" data-mode="learn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <use href="#star-shape"></use>
+          </svg>
+          <span id="tabLearnLabel">Kenali</span>
+        </button>
+        <button class="mode-tab" id="tab-quiz" type="button" role="tab" aria-selected="false" aria-controls="stage" tabindex="-1" data-mode="quiz">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10.7" cy="10.7" r="5.7" />
+            <path d="m15 15 4.3 4.3" />
+            <path d="M8.8 9.2a2 2 0 1 1 3.1 1.6c-.8.6-1.2 1-1.2 1.9" />
+            <circle cx="10.7" cy="14.1" r=".8" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="tabQuizLabel">Tebak</span>
+        </button>
+      </div>
+
+      <section class="stage" id="stage" role="tabpanel" aria-labelledby="tab-learn" data-mode="learn">
+        <div class="learn-view" id="learnView">
+          <div class="num-row">
+            <button class="num-display" id="numDisplay" type="button" aria-label="Dengarkan Satu" title="Dengarkan Satu">
+              <span id="numGlyph">1</span>
             </button>
+            <div class="num-info">
+              <h2 class="num-name">
+                <span id="numWord">Satu</span>
+                <span class="other" id="numOther">(One)</span>
+              </h2>
+              <button class="say-pill" id="btnSay" type="button" aria-label="Dengarkan Satu" title="Dengarkan Satu">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                  <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
+                  <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
+                </svg>
+                <span id="sayLabel">Dengar</span>
+              </button>
+            </div>
           </div>
+
+          <p class="count-prompt" id="numPrompt">Ketuk setiap bintang untuk menghitung, satu per satu.</p>
+          <div class="stars" id="stars" role="group" aria-label="Bintang untuk dihitung"></div>
+          <p class="status" id="countStatus" role="status" aria-live="polite">0 dari 1 bintang</p>
         </div>
 
-        <p class="count-prompt" id="numPrompt">Ketuk setiap bintang untuk menghitung, satu per satu.</p>
-        <div class="stars" id="stars" role="group" aria-label="Bintang untuk dihitung"></div>
-        <p class="status" id="countStatus" role="status">0 dari 1 bintang</p>
+        <div class="quiz-view" id="quizView" hidden>
+          <div class="quiz-heading">
+            <div class="quiz-copy">
+              <p class="kicker" id="quizKicker">Tebak angka</p>
+              <h2 class="quiz-title" id="quizPrompt" tabindex="-1">Mana angka Satu?</h2>
+            </div>
+            <button class="round-btn speak-btn" id="btnQuizSpeak" type="button" aria-label="Dengarkan pertanyaan" title="Dengarkan pertanyaan">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="quiz-showcase" id="quizShowcase"></div>
+          <div class="answers" id="quizAnswers" role="group" aria-label="Pilih jawaban"></div>
+          <p class="feedback" id="quizFeedback" role="status" aria-live="polite" data-tone="neutral">
+            <span id="quizFeedbackText">Pilih jawaban yang benar.</span>
+          </p>
+          <div class="quiz-actions">
+            <button class="primary-btn" id="btnNextQuestion" type="button" hidden>
+              <span id="nextQuestionText">Soal berikutnya</span>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <button class="ghost-btn" id="btnNewQuestion" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 11a8 8 0 1 1 2.3 6.6" />
+                <path d="M4 4v7h7" />
+              </svg>
+              <span id="newQuestionText">Soal lain</span>
+            </button>
+          </div>
+          <p class="hintline" id="quizHint">Pilih angka yang cocok dengan kata di atas.</p>
+        </div>
+        <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="learnPanel">
         <div class="nav">
           <button class="navbtn" id="btnPrev" type="button" aria-label="Angka sebelumnya">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -128,7 +200,7 @@
           </button>
         </div>
 
-        <p class="explain" id="explain">Setiap bintang yang menyala berarti satu. Hitung sampai semua bintang menyala, lalu coba angka lain.</p>
+        <p class="explain" id="explain">Setiap bintang yang menyala berarti satu. Ketuk angka untuk mendengar namanya, lalu hitung semua bintang dan coba angka lain.</p>
         <p class="hintline" id="hintline">Ketuk bintang, atau tekan Hitung semua</p>
       </section>
     </main>
