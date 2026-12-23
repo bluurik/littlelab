@@ -1,22 +1,25 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<script>if(location.hostname==="bluurik.github.io"){location.replace("https://littlelab.my.id"+location.pathname.replace(/^\/littlelab/,"")+location.search+location.hash);}</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f3ea" />
-  <meta name="description" content="Mengenal buah &amp; sayur · gambar, nama Indonesia/English, cara baca, dan fakta singkat. Gratis, tanpa iklan, tanpa akun." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Mengenal Buah &amp; Sayur · ketuk foto buah atau sayur untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
   <title>Mengenal Buah &amp; Sayur · Little Lab</title>
   <link rel="canonical" href="https://littlelab.my.id/buah-sayur/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Little Lab" />
   <meta property="og:title" content="Mengenal Buah &amp; Sayur · Little Lab" />
-  <meta property="og:description" content="Mengenal buah &amp; sayur · gambar, nama Indonesia/English, cara baca, dan fakta singkat. Gratis, tanpa iklan, tanpa akun." />
+  <meta property="og:description" content="Mengenal Buah &amp; Sayur · ketuk foto buah atau sayur untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
   <meta property="og:url" content="https://littlelab.my.id/buah-sayur/" />
-  <meta property="og:image" content="https://littlelab.my.id/buah-sayur/apple-touch-icon.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://cdn.littlelab.my.id/buah-sayur/img/apel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mengenal Buah &amp; Sayur · Little Lab" />
-  <meta name="twitter:description" content="Mengenal buah &amp; sayur · gambar, nama Indonesia/English, cara baca, dan fakta singkat. Gratis, tanpa iklan, tanpa akun." />
-  <meta name="twitter:image" content="https://littlelab.my.id/buah-sayur/apple-touch-icon.png" />
+  <meta name="twitter:description" content="Mengenal Buah &amp; Sayur · ketuk foto buah atau sayur untuk melihat nama, cara baca, fakta singkat, dan kelompoknya. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
+  <meta name="twitter:image" content="https://cdn.littlelab.my.id/buah-sayur/img/apel.jpg" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
     (function () {
@@ -26,7 +29,7 @@
         var m = document.querySelector('meta[name="theme-color"]');
         document.documentElement.lang = l === 'id' ? 'id' : 'en';
         document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
-        if (m) m.setAttribute('content', t === 'dark' ? '#0b1026' : '#f7f3ea');
+        if (m) m.setAttribute('content', t === 'dark' ? '#05081a' : '#f7f3ea');
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
@@ -34,9 +37,7 @@
   </script>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Buah &amp; Sayur" />
+  <meta name="apple-mobile-web-app-title" content="Mengenal Buah &amp; Sayur" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -337,11 +338,13 @@
     </symbol>
   </svg>
 
+  <div class="bg" aria-hidden="true"></div>
+
   <div class="wrap">
     <header class="bar">
       <div class="brand">
         <span class="brand-ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="16" height="16" fill="none" aria-hidden="true">
             <path d="M6 15h20l-2 12H8Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" />
             <path d="M10 15c0-5 3-8 6-8s6 3 6 8" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" />
             <circle cx="13" cy="20" r="2.4" fill="#ef4444" />
@@ -349,9 +352,9 @@
             <path d="M21 16c1-2 2-3 3-3" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" />
           </svg>
         </span>
-        <span data-i18n="brand">Mengenal Buah &amp; Sayur</span>
+        <span id="brandText">Mengenal Buah &amp; Sayur</span>
       </div>
-      <a class="back" href="/" aria-label="Kembali ke Little Lab" data-i18n-aria="backLabel">
+      <a class="back" href="/">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" />
         </svg>
@@ -360,90 +363,110 @@
     </header>
 
     <div class="subbar">
-      <p class="lead" data-i18n="lead">Ketuk buah atau sayur untuk melihat bentuk, nama, dan fakta kecilnya.</p>
+      <p class="lead" id="lead">Ketuk buah atau sayur untuk melihat lebih dekat.</p>
       <div class="toggles">
-        <button class="round-btn" id="btnSound" type="button" aria-pressed="true" aria-label="Matikan suara" data-i18n-aria="soundOff">
-          <svg class="ico snd-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
-          </svg>
-          <svg class="ico snd-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
-            <path d="m16 9 5 6M21 9l-5 6" />
-          </svg>
-        </button>
-        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" data-i18n-aria="themeToLight">
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
           <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4" />
           </svg>
           <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
             <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
           </svg>
         </button>
-        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa" data-i18n-aria="langLabel">
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa">
           <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
           <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
 
+    <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Mode bermain">
+      <button class="mode-tab on" type="button" role="tab" data-mode="jelajah" aria-selected="true"><span id="modeExplore">Jelajah</span></button>
+      <button class="mode-tab" type="button" role="tab" data-mode="bayangan" aria-selected="false"><span id="modeShadow">Bayangan</span></button>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Kelompok buah &amp; sayur"></nav>
+
     <main>
-      <h1 class="sr-only" data-i18n="h1">Mengenal Buah &amp; Sayur · Fruits &amp; Vegetables</h1>
+      <h1 class="sr-only">Mengenal Buah &amp; Sayur · Fruits &amp; Vegetables</h1>
+      <div class="grid" id="grid" role="tabpanel"></div>
 
-      <div class="tabs" role="tablist" aria-label="Pilih buah atau sayur" data-i18n-aria="tabsLabel">
-        <button class="tab on" id="tabFruit" type="button" role="tab" aria-selected="true" aria-controls="foodPanel" data-kind="fruit">
-          <span class="tab-ico" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><use href="#art-apel"></use></svg>
-          </span>
-          <span data-i18n="tabFruit">Buah</span>
-          <span class="tab-count" id="countFruit">10</span>
+      <section class="shadow-stage" id="shadowStage" hidden>
+        <p class="shadow-prompt" id="shadowPrompt">Buah atau sayur apa ini?</p>
+        <button class="shadow-photo" id="shadowPhoto" type="button" aria-label="Lihat buah atau sayur ini">
+          <svg class="shadow-fallback" viewBox="0 0 100 100" aria-hidden="true"><use id="shadowFallbackUse" href="#art-apel"></use></svg>
+          <img id="shadowImg" alt="" width="640" height="480" decoding="async" draggable="false" />
         </button>
-        <button class="tab" id="tabVeg" type="button" role="tab" aria-selected="false" aria-controls="foodPanel" data-kind="veg" tabindex="-1">
-          <span class="tab-ico" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><use href="#art-wortel"></use></svg>
-          </span>
-          <span data-i18n="tabVeg">Sayur</span>
-          <span class="tab-count" id="countVeg">10</span>
-        </button>
-      </div>
-
-      <section class="panel" id="foodPanel" role="tabpanel" aria-labelledby="tabFruit" tabindex="0">
-        <div class="grid" id="foodGrid" aria-label="Daftar buah" data-i18n-aria="gridFruit"></div>
+        <div class="shadow-choices" id="shadowChoices"></div>
+        <p class="shadow-result" id="shadowResult" aria-live="polite"></p>
+        <p class="shadow-fact" id="shadowFact" hidden></p>
+        <div class="shadow-actions">
+          <button class="shadow-btn primary" id="shadowReveal" type="button">Lihat!</button>
+          <button class="shadow-btn" id="shadowNext" type="button" hidden>Berikutnya</button>
+        </div>
       </section>
 
       <aside class="parent-note">
-        <h2 data-i18n="parentTitle">Untuk orang tua</h2>
-        <p data-i18n="parentNote">Di dapur, kita biasa membagi makanan menjadi buah dan sayur. Secara botani, tomat adalah buah dan jagung adalah biji-bijian; app ini memakai kelompok dapur agar mudah untuk anak. Ajak anak menamai, mencium, dan mencoba rasa baru dengan aman.</p>
+        <h2 id="parentTitle">Untuk orang tua</h2>
+        <p id="parentNote">Di dapur, kita biasa membagi makanan menjadi buah dan sayur. Secara botani, tomat adalah buah dan jagung adalah biji-bijian; app ini memakai kelompok dapur agar mudah untuk anak. Ajak anak menamai, mencium, dan mencoba rasa baru dengan aman.</p>
       </aside>
     </main>
 
-    <footer class="foot">
-      <p><span data-i18n="madeLead">Dibuat untuk</span> <strong>Besta</strong></p>
-      <p class="small" data-i18n="footerNote">Tanpa iklan, tanpa akun, tanpa skor.</p>
+    <footer class="credit">
+      <span><span id="creditLead">Dibuat untuk</span> <strong>Besta</strong> <svg class="heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.3-8A5.4 5.4 0 0 1 12 6.7a5.4 5.4 0 0 1 9.3 5.8c-2.1 3.6-9.3 8-9.3 8Z"/></svg></span>
+      <small class="copyright"><span id="footerNote">Tanpa iklan, tanpa akun, tanpa skor.</span><br />© 2026 Little Lab</small>
     </footer>
   </div>
 
-  <dialog class="detail" id="detail" aria-labelledby="detailName">
-    <div class="detail-card">
-      <button class="close" id="btnClose" type="button" aria-label="Tutup" data-i18n-aria="close">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18" />
+  <!-- kartu besar: foto + nama + cara baca + fakta -->
+  <div class="detail" id="detail" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1">
+      <button class="close" id="dClose" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
-      <div class="detail-art">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use id="detailUse" href="#art-apel"></use></svg>
-      </div>
-      <p class="detail-kind" id="detailKind"></p>
-      <h2 id="detailName"></h2>
-      <p class="detail-other" id="detailOther"></p>
-      <p class="detail-pron" id="detailPron"></p>
-      <p class="detail-fact" id="detailFact"></p>
-      <button class="play-btn" id="btnSpeakDetail" type="button" data-i18n="listen">Dengar</button>
-    </div>
-  </dialog>
 
-  <script src="../timer.js"></script>
+      <button class="photo-btn" id="dPhoto" type="button" aria-label="Ketuk foto untuk kejutan">
+        <svg class="fallback" viewBox="0 0 100 100" aria-hidden="true"><use id="dFallbackUse" href="#art-apel"></use></svg>
+        <img id="dImg" alt="" width="640" height="480" decoding="async" draggable="false" />
+        <span class="burst" id="burst" aria-hidden="true"></span>
+      </button>
+
+      <div class="panel">
+        <div class="name-row">
+          <h2 class="dname" id="dName"><span id="dNameText">Apel</span> <span class="en" id="dEn">(Apple)</span></h2>
+          <button class="say" id="dSayMain" type="button" aria-label="Dengarkan Apel" title="Dengarkan Apel">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5z" />
+              <path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4" />
+              <path d="M18.2 6a8.6 8.6 0 0 1 0 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="pron" id="dPron"></p>
+        <div class="chips" id="dChips"></div>
+        <p class="fact" id="dFact"></p>
+        <div class="nav">
+          <button class="navbtn" id="dPrev" type="button" aria-label="Buah atau sayur sebelumnya">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <span class="count" id="dCount">1 / 20</span>
+          <button class="navbtn" id="dNext" type="button" aria-label="Buah atau sayur berikutnya">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <p class="hintline" id="hintline">Geser foto atau ketuk panah untuk pindah buah atau sayur</p>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+<script src="/timer.js"></script>
 </body>
 </html>

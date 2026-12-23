@@ -342,6 +342,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.angka {
   background: linear-gradient(165deg, #dcf5bc 0%, #bfe693 100%);
 }
+.app-card .app.matematika {
+  background: linear-gradient(165deg, #d5f4ff 0%, #b6e7fb 48%, #ffe3ac 100%);
+}
 .app-card .app.bentuk {
   background: linear-gradient(165deg, #ffdcd9 0%, #fbbcb9 100%);
 }

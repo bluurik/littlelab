@@ -15,12 +15,14 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | --- | --- | --- |
 | `solar/` | Tata Surya (planet, 3D, zoom, suara ID/EN) | ✅ siap |
 | `hewan/` | Mengenal Hewan (tab Semua + 4 kelompok; foto dari CDN, nama, cara baca, speaker ID/EN, fakta; mode Jelajah + Tebak Bayangan foto buram; tombol Dengar suaranya untuk hewan yang punya rekaman asli; mode terang/gelap, ID/EN) | ✅ siap |
+| `buah-sayur/` | Mengenal Buah & Sayur (template Mengenal Hewan; 10 buah + 10 sayur, tab Semua/Buah/Sayur, foto CDN + ilustrasi SVG cadangan, nama ID/EN, cara baca, chip info, fakta, speaker ID/EN, mode Jelajah + Bayangan, mode terang/gelap) | ✅ siap |
 | `roket/` | Petualangan Roket (terbang ke Matahari, Bulan, dan semua planet, gambar dari Tata Surya, banner jarak + progress terbang, koleksi bintang) | ✅ siap |
 | `laut/` | Menyelam Laut Dalam (kapal selam turun 3 zona laut, 8 hewan kedalaman akurat, banner kedalaman, koleksi bintang) | ✅ siap |
 | `alfabet/` | Alfabet A–Z (26 huruf; ilustrasi SVG contoh kata, warna per huruf, cara baca, kata contoh bisa diputar ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `hijaiyah/` | Huruf Hijaiyah (28 huruf inti; grid kanan-ke-kiri, mode Ummi Huruf/Fathah, tulisan Arab, cara baca, contoh, bunyi huruf + fathah rekaman asli dari CDN, mode terang/gelap, ID/EN) | ✅ siap |
 | `bulan/` | Fase Bulan (8 fase animasi otomatis bisa dijeda, fase malam ini, Kalender Bulan Ini, speaker ID/EN, mode terang/gelap, ID/EN) | ✅ siap |
 | `angka/` | Angka & Hitung (1–10, ketuk untuk menghitung, speaker ID/EN) | ✅ siap |
+| `matematika/` | Petualangan Matematika (Hitung di sepuluh bingkai, Pasangan angka, Tambah visual; 6 benda SVG, suara ID/EN, tema terang/gelap, tanpa skor) | ✅ siap |
 | `bentuk/` | Bentuk di Sekitar Kita (8 bentuk + contoh sehari-hari, speaker ID/EN) | ✅ siap |
 | `habitat/` | Hewan & Rumahnya (jelajah + tebak habitat hutan/laut/padang rumput/kutub, latar foto asli) | ✅ siap |
 | `warna/` | Campur Warna (5 warna termasuk putih/hitam, campur sampai 3 warna, mode Tebak, koleksi pelangi) | ✅ siap |
@@ -33,7 +35,6 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | `sampah/` | Pilah Sampah (organik vs anorganik, ketuk tong atau geser benda, tanpa skor) | ✅ siap |
 | `suara/` | Suara Apa Itu? (tebak bunyi hewan + kendaraan dari rekaman asli, tanpa skor) | ✅ siap |
 | `tubuh/` | Bengkel Tubuhku (Perjalanan Apel + Detak Jantung, organ sederhana, speaker ID/EN, mode terang/gelap) | ✅ siap |
-| `buah-sayur/` | Mengenal Buah & Sayur (10 buah + 10 sayur, ilustrasi SVG, nama ID/EN, cara baca, fakta singkat, speaker, mode terang/gelap) | ✅ siap |
 | `cetak/` | Halaman Cetak (kartu hewan/alfabet/angka/bentuk siap cetak A4; di menu hamburger) | ✅ siap |
 
 ### Halaman untuk orang tua
@@ -49,7 +50,7 @@ Semua halaman tersedia dalam **Indonesia dan English**, punya tombol tema
 terang/gelap, dan bisa dibuka langsung dari hub. Pengunjung baru mulai dari
 mode terang + English; pilihan tersimpan dihormati.
 
-Foto hewan, audio sapaan, rekaman Hijaiyah, suara hewan, dan suara kendaraan dimuat dari CDN
+Foto hewan, foto buah & sayur, audio sapaan, rekaman Hijaiyah, suara hewan, dan suara kendaraan dimuat dari CDN
 `cdn.littlelab.my.id` (bukan dari repo), jadi butuh internet. Timer waktu
 bermain otomatis (`timer.js`): sesi 20 menit lalu layar istirahat 2 jam,
 tersimpan di `localStorage` (`littlelab.timer`); orang tua membuka kunci

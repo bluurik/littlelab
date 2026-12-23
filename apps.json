@@ -71,6 +71,28 @@
       "sitemap": true
     },
     {
+      "slug": "buah-sayur",
+      "kind": "local",
+      "status": "live",
+      "category": "science",
+      "hub": true,
+      "cardClass": "buah-sayur",
+      "wide": false,
+      "titleKey": "buahSayurTitle",
+      "metaKey": "buahSayurMeta",
+      "title": {
+        "id": "Mengenal Buah & Sayur",
+        "en": "Fruits & Vegetables"
+      },
+      "meta": {
+        "id": "Buah & sayur · nama ID/EN · fakta singkat",
+        "en": "Fruits & vegetables · ID/EN names · short facts"
+      },
+      "path": "/buah-sayur/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
       "slug": "roket",
       "kind": "local",
       "status": "live",
@@ -172,6 +194,27 @@
         "en": "Numbers 1–10 · count stars"
       },
       "path": "/angka/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
+      "slug": "matematika",
+      "kind": "local",
+      "status": "live",
+      "category": "learn",
+      "hub": true,
+      "cardClass": "matematika",
+      "titleKey": "matematikaTitle",
+      "metaKey": "matematikaMeta",
+      "title": {
+        "id": "Petualangan Matematika",
+        "en": "Math Adventure"
+      },
+      "meta": {
+        "id": "Hitung · pasangan angka · tambah",
+        "en": "Count · number pairs · add"
+      },
+      "path": "/matematika/",
       "sw": true,
       "sitemap": true
     },
@@ -445,28 +488,6 @@
         "en": "Guess animal · vehicle sounds"
       },
       "path": "/suara/",
-      "sw": true,
-      "sitemap": true
-    },
-    {
-      "slug": "buah-sayur",
-      "kind": "local",
-      "status": "live",
-      "category": "science",
-      "hub": true,
-      "cardClass": "buah-sayur",
-      "wide": false,
-      "titleKey": "buahSayurTitle",
-      "metaKey": "buahSayurMeta",
-      "title": {
-        "id": "Mengenal Buah & Sayur",
-        "en": "Fruits & Vegetables"
-      },
-      "meta": {
-        "id": "Buah & sayur · nama ID/EN · fakta singkat",
-        "en": "Fruits & vegetables · ID/EN names · short facts"
-      },
-      "path": "/buah-sayur/",
       "sw": true,
       "sitemap": true
     },
