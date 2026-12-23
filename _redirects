@@ -1,0 +1,10 @@
+https://www.littlelab.my.id/* https://littlelab.my.id/:splat 301
+/index.html / 301
+/panduan.html /panduan 301
+/ketentuan.html /ketentuan 301
+/privasi.html /privasi 301
+/donasi.html /donasi 301
+/panduan/ /panduan 301
+/ketentuan/ /ketentuan 301
+/privasi/ /privasi 301
+/donasi/ /donasi 301
