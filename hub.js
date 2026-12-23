@@ -318,7 +318,7 @@
 
     langSwitch.setAttribute('aria-label', t.langLabel);
     if (btnMenu) btnMenu.setAttribute('aria-label', t.menuLabel);
-    if (loveBtn) loveBtn.title = t.supportTitle;
+    if (loveBtn) { loveBtn.setAttribute('aria-label', t.supportTitle); loveBtn.title = t.supportTitle; }
     if (btnMascot) btnMascot.setAttribute('aria-label', t.mascotLabel);
     for (const btn of cardSpeakBtns) {
       const title = t[btn.dataset.speakKey] || '';

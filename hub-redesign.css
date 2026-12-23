@@ -858,19 +858,20 @@ html[data-theme="light"] .support-card-icon {
   .support-card-cta:hover { transform: none; }
 }
 
-/* Love + Support Us pill; toggle tema lebih ringkas (2026-12-18) */
+/* Love: ikon hati saja di HUD; label & bingkai netral agar tidak bersaing dengan filter aktif */
 .love-btn {
   box-shadow: var(--pill-shadow);
-  width: auto;
+  width: 44px;
+  min-width: 44px;
   height: 44px;
-  padding: 0 14px 0 12px;
+  padding: 0;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 0;
   text-decoration: none;
 }
-/* Hati tetap hangat, label & bingkai netral agar tidak bersaing dengan filter aktif */
 .love-btn,
 .love-btn:hover,
 html[data-theme="light"] .love-btn,
@@ -892,13 +893,6 @@ html[data-theme="light"] .love-btn svg {
 html[data-theme="light"] .love-btn:hover svg {
   color: #a02f4f;
 }
-.love-label {
-  display: inline;
-  font-size: 0.85rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.love-btn .love-label-short { display: none; }
 
 /* Toggle tema satu tombol: ikon mode aktif saja (2026-12-18) */
 .round-btn.theme-pill {
@@ -954,34 +948,3 @@ html[data-theme="dark"] .footer-links a, html[data-theme="dark"] .made { color: 
 }
 .made strong { color: inherit; font-weight: 800; }
 .made svg { width: 14px; height: 14px; fill: #f5b942; flex: 0 0 auto; }
-
-/* HP ≤480px: label hati memakai versi pendek (Donasi/Donate) agar tetap terbaca.
-   Di layar ≤370px ikon+label disusun vertikal supaya timer & kontrol HUD tetap muat. */
-@media (max-width: 480px) {
-  .love-btn {
-    width: auto;
-    min-width: 44px;
-    padding: 0 10px 0 9px;
-    gap: 5px;
-  }
-  .love-btn .love-label-full { display: none; }
-  .love-btn .love-label-short {
-    display: inline;
-    font-size: 11.5px;
-    line-height: 1;
-  }
-}
-@media (max-width: 370px) {
-  .love-btn {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0;
-    min-width: 48px;
-    padding: 0 2px 4px;
-  }
-  .love-btn svg { width: 14px; height: 14px; }
-  .love-btn .love-label-short {
-    font-size: 11px;
-    letter-spacing: 0.01em;
-  }
-}
