@@ -545,3 +545,17 @@ body {
   padding: 18px 14px 14px;
   margin-top: 6px;
 }
+
+/* Footer seragam: hanya hak cipta (Little Lab v1.0) */
+.credit, .foot, footer {
+  display: block;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}

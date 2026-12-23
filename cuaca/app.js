@@ -74,7 +74,6 @@
       duar: 'Duar!',
       parentTitle: 'Untuk orang tua',
       parentText: 'Ajak anak melihat langit sungguhan dari jendela atau teras, lalu cocokkan: cerah, berawan, atau hujan? Pelangi muncul saat hujan reda dan Matahari bersinar. Saat ada petir, tetaplah di dalam rumah dan jauhi pohon serta benda logam, guntur yang terdengar dari jauh aman dinikmati dari dalam.',
-      creditLead: 'Dibuat untuk'
     },
     en: {
       brand: 'Today\'s Weather',
@@ -87,7 +86,6 @@
       duar: 'Boom!',
       parentTitle: 'For grown-ups',
       parentText: 'Look at the real sky together from a window or porch, then match it: sunny, cloudy, or rainy? A rainbow appears when the rain stops and the sun shines. During a thunderstorm, stay inside the house and away from trees and metal objects, distant thunder is safe to enjoy from indoors.',
-      creditLead: 'Made for'
     }
   };
 
@@ -204,7 +202,6 @@
     document.getElementById('randomText').textContent = t.random;
     document.getElementById('parentTitle').textContent = t.parentTitle;
     document.getElementById('parentText').textContent = t.parentText;
-    document.getElementById('creditLead').textContent = t.creditLead;
     WEATHERS.forEach(function (w) {
       buttons[w.id].querySelector('span').textContent = w.name[lang];
       buttons[w.id].setAttribute('aria-label', w.name[lang]);

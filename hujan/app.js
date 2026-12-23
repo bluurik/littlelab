@@ -14,7 +14,7 @@
       hintDone: 'Airnya berputar terus. Mau lagi?',
       parentsTitle: 'Untuk orang tua',
       parentsText: 'Air di bumi berputar terus dalam siklus yang sama: matahari memanaskan air, uapnya naik dan berkumpul jadi awan, lalu turun lagi sebagai hujan, air yang sama, berulang-ulang. Hujan bukan awan yang bocor, melainkan titik-titik air kecil di awan yang makin berat sampai jatuh. Ajak anak melihat genangan setelah hujan, atau uap yang naik dari air hangat dari jauh, selalu dengan pengawasan, dan jangan dekat-dekat air panas.',
-      footer: 'Dibuat untuk Besta · © 2026 Little Lab'
+      footer: '© 2026 Little Lab'
     },
     en: {
       title: 'Where Does Rain Come From?',
@@ -28,7 +28,7 @@
       hintDone: 'The water goes round and round. Again?',
       parentsTitle: 'For grown-ups',
       parentsText: 'Water on Earth goes round and round in the same cycle: the Sun warms the water, vapor rises and gathers into clouds, then falls again as rain, the same water, over and over. Rain is not a leaking cloud; the tiny droplets in the cloud grow heavier until they fall. Let your child look at puddles after rain, or watch steam rising from warm water from a distance, always supervised, and never close to hot water.',
-      footer: 'Made for Besta · © 2026 Little Lab'
+      footer: '© 2026 Little Lab'
     }
   };
 

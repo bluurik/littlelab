@@ -15,7 +15,7 @@
   <meta property="og:title" content="Cuaca Hari Ini · Little Lab" />
   <meta property="og:description" content="Cuaca Hari Ini · ketuk dan lihat langit berubah: cerah, berawan, hujan, badai petir, dan pelangi. Suara ID/EN. Gratis, tanpa iklan, tanpa akun." />
   <meta property="og:url" content="https://littlelab.my.id/cuaca/" />
-  <meta property="og:image" content="https://littlelab.my.id/solar/img/sun.jpg" />
+  <meta property="og:image" content="https://littlelab.my.id/cuaca/apple-touch-icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Pasang tema & bahasa sebelum render supaya tidak berkedip.
@@ -238,17 +238,14 @@
           <span id="randomText">Cuaca Acak</span>
         </button>
 
-        <div class="parent-card">
-          <h2 id="parentTitle">Untuk orang tua</h2>
+        <details class="parent-card parent-drop">
+          <summary><span id="parentTitle">Untuk orang tua</span><svg class="drop-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <p id="parentText"></p>
-        </div>
+        </details>
       </section>
     </main>
 
-    <footer class="credit">
-      <span><span id="creditLead">Dibuat untuk</span> <strong>Besta</strong> <span aria-hidden="true">💛</span></span>
-      <small class="copyright">© 2026 Little Lab</small>
-    </footer>
+    <footer class="credit">© 2026 Little Lab</footer>
   </div>
 
   <script src="app.js"></script>

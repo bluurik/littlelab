@@ -25,9 +25,9 @@
       sceneLabel: 'Ketuk Bumi untuk memutarnya lebih cepat',
       themeToLight: 'Ganti ke mode terang',
       themeToDark: 'Ganti ke mode gelap',
-      explain: 'Untuk orang tua: Bumi berputar seperti gasing. Sisi yang menghadap Matahari mengalami siang, sisi sebaliknya malam. Satu putaran penuh Bumi memakan waktu satu hari, itulah sebabnya siang dan malam selalu bergantian.',
+      explainTitle: 'Untuk orang tua',
+      explain: 'Bumi berputar seperti gasing. Sisi yang menghadap Matahari mengalami siang, sisi sebaliknya malam. Satu putaran penuh Bumi memakan waktu satu hari, itulah sebabnya siang dan malam selalu bergantian.',
       hint: 'Ketuk Bumi untuk memutarnya lebih cepat',
-      creditLead: 'Dibuat untuk',
       speakDay: 'Siang! Ayo main!',
       speakNight: 'Malam! Waktunya tidur.',
     },
@@ -48,9 +48,9 @@
       sceneLabel: 'Tap the Earth to spin it faster',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
-      explain: 'For grown-ups: Earth spins like a top. The side facing the Sun has daytime, and the other side has night. One full spin of Earth takes one day, that is why day and night always take turns.',
+      explainTitle: 'For grown-ups',
+      explain: 'Earth spins like a top. The side facing the Sun has daytime, and the other side has night. One full spin of Earth takes one day, that is why day and night always take turns.',
       hint: 'Tap the Earth to spin it faster',
-      creditLead: 'Made for',
       speakDay: "Daytime! Let's play!",
       speakNight: 'Nighttime! Time to sleep.',
     },
@@ -168,9 +168,9 @@
     $('lead').textContent = t.lead;
     $('dayText').textContent = t.dayBtn;
     $('nightText').textContent = t.nightBtn;
+    $('explainTitle').textContent = t.explainTitle;
     $('explain').textContent = t.explain;
     $('hintline').textContent = t.hint;
-    $('creditLead').textContent = t.creditLead;
     $('btnSay').setAttribute('aria-label', t.sayLabel);
     $('btnSay').title = t.sayLabel;
     $('sceneBtn').setAttribute('aria-label', t.sceneLabel);

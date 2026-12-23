@@ -170,7 +170,7 @@ h1 { text-align: center; font-size: clamp(30px, 6vw, 42px); margin: 18px 0 4px; 
   border: 1px solid var(--line); border-radius: 20px;
   background: var(--glass); padding: 16px 20px;
 }
-.parents h2 { margin: 0 0 6px; font-size: 17px; }
+.parents > summary { margin: 0 0 6px; font-size: 17px; }
 .parents p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 15px; }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
@@ -239,7 +239,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3
   .hint { margin-top: 8px; min-height: 22px; font-size: 15px; }
 
   .parents { margin-top: 18px; padding: 14px 16px; border-radius: 18px; }
-  .parents h2 { font-size: 16px; }
+  .parents > summary { font-size: 16px; }
   .parents p { font-size: 14px; line-height: 1.5; }
   footer { margin-top: 20px; }
 }
@@ -293,3 +293,40 @@ body {
   margin-top: 6px;
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Footer seragam: hanya hak cipta (Little Lab v1.0) */
+.credit, .foot, footer {
+  display: block;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+
+/* Catatan orang tua: dropdown (v1.0) */
+.parent-drop > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: -6px;
+  margin-bottom: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.parent-drop > summary::-webkit-details-marker { display: none; }
+.parent-drop > summary::marker { content: ""; }
+.parent-drop > summary:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; border-radius: 10px; }
+.parent-drop > summary .drop-chev { flex: none; transition: transform .18s ease; color: var(--muted, currentColor); }
+.parent-drop[open] > summary .drop-chev { transform: rotate(180deg); }
+.parent-drop[open] > p { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .parent-drop > summary .drop-chev { transition: none; }
+}

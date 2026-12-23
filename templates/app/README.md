@@ -28,7 +28,9 @@ Setelah app dibuat, lengkapi semuanya sebelum dianggap selesai:
 3. `hub.js` — kunci judul, meta, dan label filter untuk ID/EN.
 4. `sw.js` — slug masuk `APP_DIRS`.
 5. `sitemap.xml` — URL `/{{SLUG}}/`.
-6. `vercel.json` — pola redirect clean URL untuk `{{SLUG}}`.
+6. Cloudflare — tidak perlu entri redirect untuk folder app (clean URL
+   trailing slash otomatis); tambahkan ke `_redirects` hanya bila membuat
+   halaman `.html` baru di root.
 7. `docs/APP-SYSTEM.md` — tidak perlu diubah kecuali ada aturan baru.
 
 Jalankan `node scripts/doctor.mjs` sampai 0 error. Warning boleh dirapikan

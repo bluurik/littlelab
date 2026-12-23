@@ -65,4 +65,4 @@ Little Lab.
 - Kartu hub ditambahkan di `index.html` dengan kategori `science`, teks ID/EN di
   `hub.js`, dan gaya latar di `hub-redesign.css`.
 - `sw.js` memasukkan direktori `tubuh` ke daftar precache agar bisa offline.
-- Halaman memakai URL bersih `/tubuh/` (tanpa `.html`) sesuai `vercel.json`.
+- Halaman memakai URL bersih `/tubuh/` (tanpa `.html`) sesuai konfigurasi Cloudflare (`wrangler.jsonc` + `_redirects`).

@@ -70,8 +70,6 @@
       ],
       parentTitle: 'Catatan untuk orang tua',
       parentNote: 'Tiga kegiatan singkat untuk mengenal bilangan: menghitung benda di sepuluh bingkai, melengkapi pasangan angka, dan menjumlahkan dua kelompok. Tidak ada skor atau hukuman; jawaban keliru bisa dicoba lagi. Suara memakai Web Speech API dan nada lembut Web Audio, tanpa mengirim data anak ke mana pun.',
-      madeLead: 'Dibuat untuk',
-      footerNote: 'Tanpa iklan, tanpa akun, tanpa skor.',
     },
     en: {
       docTitle: 'Math Adventure · Little Lab',
@@ -124,8 +122,6 @@
       ],
       parentTitle: 'Note for grown-ups',
       parentNote: 'Three short number activities: counting objects in a ten-frame, completing number pairs, and adding two groups. There is no score and no penalty; a wrong answer can always be tried again. Sound uses Web Speech API and gentle Web Audio tones, with no child data sent anywhere.',
-      madeLead: 'Made for',
-      footerNote: 'No ads, no account, no score.',
     },
   };
 

@@ -1164,7 +1164,7 @@ html[data-theme="dark"] .count-badge {
   line-height: 1.55;
 }
 
-.parent-note h2 {
+.parent-note > summary {
   margin: 0 0 4px;
   color: var(--muted);
   font-size: 0.76rem;
@@ -1313,4 +1313,41 @@ html[data-theme="dark"] .count-badge {
   .bond-part-group.missing .bond-question {
     animation: none;
   }
+}
+
+/* Footer seragam: hanya hak cipta (Little Lab v1.0) */
+.credit, .foot, footer {
+  display: block;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+
+/* Catatan orang tua: dropdown (v1.0) */
+.parent-drop > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: -6px;
+  margin-bottom: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.parent-drop > summary::-webkit-details-marker { display: none; }
+.parent-drop > summary::marker { content: ""; }
+.parent-drop > summary:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; border-radius: 10px; }
+.parent-drop > summary .drop-chev { flex: none; transition: transform .18s ease; color: var(--muted, currentColor); }
+.parent-drop[open] > summary .drop-chev { transform: rotate(180deg); }
+.parent-drop[open] > p { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .parent-drop > summary .drop-chev { transition: none; }
 }

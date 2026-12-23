@@ -10,8 +10,8 @@ library/build step/akun/iklan/skor. Hub (`index.html`) + Tata Surya
 (`solar/`) + Mengenal Hewan (`hewan/`) + Alfabet (`alfabet/`) +
 Huruf Hijaiyah (`hijaiyah/`) + 4 halaman orang tua
 (`panduan.html`, `ketentuan.html`, `privasi.html`, `donasi.html`).
-Repo publik: github.com/bluurik/littlelab (MIT), hosting Vercel
-`https://littlelab.my.id`.
+Repo publik: github.com/bluurik/littlelab (MIT), hosting Cloudflare
+`https://littlelab.my.id` (foto & audio lewat CDN `cdn.littlelab.my.id`).
 
 ## Koordinasi antar-agent (WAJIB)
 
@@ -64,7 +64,14 @@ Repo publik: github.com/bluurik/littlelab (MIT), hosting Vercel
 - Link eksternal yang disengaja: GitHub repo, Meiword Little
   (`meiword.id/little`), Meiword Spell (`meiword.id/spell`).
 - OG/canonical mengarah ke `https://littlelab.my.id` (URL bersih tanpa
-  `.html` lewat `vercel.json`). Halaman baru wajib ikut pola meta yang sama.
+  `.html` lewat `_redirects` + `html_handling` di `wrangler.jsonc`).
+  Halaman baru wajib ikut pola meta yang sama.
+- Deploy Cloudflare: `_headers` mengatur header keamanan + CSP (Web
+  Analytics Cloudflare diizinkan di `script-src`/`connect-src`),
+  `_redirects` mengarahkan `.html`/trailing slash halaman orang tua, dan
+  `.assetsignore` menyembunyikan file internal (`README.md`, `scripts/`,
+  `docs/`, `templates/`, `wrangler.jsonc`); `LICENSE` tetap publik.
+  Foto hewan/buah-sayur & audio ada di CDN, bukan di repo.
 - PWA & offline: sudah memakai `manifest.webmanifest` + `sw.js`
   (cache lokal aset statis saat diakses via HTTP/HTTPS; tetap jalan via
   `file://` lokal tanpa service worker).

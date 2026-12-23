@@ -13,6 +13,10 @@
       metaDesc: 'Little Lab: kumpulan simulasi sains sederhana untuk anak. Dibuat untuk Besta.',
       appsLabel: 'Daftar aplikasi',
       tagline: 'Laboratorium kecil untuk rasa ingin tahu yang besar.',
+      heroSupport: 'Gratis, tanpa iklan · Cara mendukung',
+      supportCardTitle: 'Senang bermain di Little Lab?',
+      supportCardText: 'Little Lab gratis, tanpa iklan, dan tanpa akun. Kalau bermanfaat, kamu bisa ikut mendukung lewat donasi atau membagikannya.',
+      supportCardCta: 'Cara membantu',
       solarTitle: 'Tata Surya',
       solarAlt: 'Matahari',
       solarMeta: 'Foto asli · suara ID/EN',
@@ -105,6 +109,10 @@
       metaDesc: 'Little Lab: simple science simulations for kids. Made for Besta.',
       appsLabel: 'App list',
       tagline: 'A little lab for big curiosity.',
+      heroSupport: 'Free, no ads · How to support',
+      supportCardTitle: 'Enjoying Little Lab?',
+      supportCardText: 'Little Lab is free, ad-free, and needs no account. If it helps, you can support it by donating or sharing it.',
+      supportCardCta: 'How to help',
       solarTitle: 'Solar System',
       solarAlt: 'Sun',
       solarMeta: 'Real photos · ID/EN sound',
@@ -310,7 +318,7 @@
 
     langSwitch.setAttribute('aria-label', t.langLabel);
     if (btnMenu) btnMenu.setAttribute('aria-label', t.menuLabel);
-    if (loveBtn) { loveBtn.setAttribute('aria-label', t.supportTitle); loveBtn.title = t.supportTitle; }
+    if (loveBtn) loveBtn.title = t.supportTitle;
     if (btnMascot) btnMascot.setAttribute('aria-label', t.mascotLabel);
     for (const btn of cardSpeakBtns) {
       const title = t[btn.dataset.speakKey] || '';

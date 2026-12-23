@@ -409,8 +409,6 @@ const TEXT = {
     lead: 'Ketuk buah atau sayur untuk melihat lebih dekat.',
     tabsLabel: 'Kelompok buah & sayur',
     modeLabel: 'Mode bermain',
-    creditLead: 'Dibuat untuk',
-    footerNote: 'Tanpa iklan, tanpa akun, tanpa skor.',
     parentTitle: 'Untuk orang tua',
     parentNote: 'Di dapur, kita biasa membagi makanan menjadi buah dan sayur. Secara botani, tomat adalah buah dan jagung adalah biji-bijian; app ini memakai kelompok dapur agar mudah untuk anak. Ajak anak menamai, mencium, dan mencoba rasa baru dengan aman.',
     hintline: 'Geser foto atau ketuk panah untuk pindah buah atau sayur',
@@ -442,8 +440,6 @@ const TEXT = {
     lead: 'Tap a fruit or vegetable to take a closer look.',
     tabsLabel: 'Fruit & vegetable groups',
     modeLabel: 'Play mode',
-    creditLead: 'Made for',
-    footerNote: 'No ads, no account, no score.',
     parentTitle: 'For grown-ups',
     parentNote: 'In the kitchen, we often group foods into fruits and vegetables. Botanically, tomato is a fruit and corn is a grain; this app uses kitchen groups to keep it simple for children. Invite your child to name, smell, and safely taste new foods.',
     hintline: 'Swipe the photo or tap the arrows to move between fruits and vegetables',
@@ -481,8 +477,6 @@ const brandText = document.getElementById('brandText');
 const leadEl = document.getElementById('lead');
 const tabsEl = document.getElementById('tabs');
 const gridEl = document.getElementById('grid');
-const creditLead = document.getElementById('creditLead');
-const footerNoteEl = document.getElementById('footerNote');
 const parentTitleEl = document.getElementById('parentTitle');
 const parentNoteEl = document.getElementById('parentNote');
 const btnTheme = document.getElementById('btnTheme');
@@ -558,8 +552,6 @@ function applyLang() {
   leadEl.textContent = t.lead;
   tabsEl.setAttribute('aria-label', t.tabsLabel);
   modeTabsEl.setAttribute('aria-label', t.modeLabel);
-  creditLead.textContent = t.creditLead;
-  footerNoteEl.textContent = t.footerNote;
   parentTitleEl.textContent = t.parentTitle;
   parentNoteEl.textContent = t.parentNote;
   hintlineEl.textContent = t.hintline;

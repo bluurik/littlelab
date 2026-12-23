@@ -85,7 +85,6 @@
       newQuestion: 'Soal lain',
       nextQuestionLabel: 'Ke soal berikutnya',
       newQuestionLabel: 'Ganti dengan soal lain',
-      creditLead: 'Dibuat untuk',
       title: 'Angka & Hitung · Little Lab',
       metaDesc: 'Angka & Hitung · kenali angka 1–10, hitung bintang, dan main tebak angka. Ketuk bintang untuk menghitung, dengar suara angka, dan coba tebak jumlah atau lambang angkanya. Suara ID/EN, mode terang/gelap. Tanpa iklan, tanpa akun, tanpa skor. Dibuat untuk Besta.'
     },
@@ -140,7 +139,6 @@
       newQuestion: 'Another question',
       nextQuestionLabel: 'Go to the next question',
       newQuestionLabel: 'Try another question',
-      creditLead: 'Made for',
       title: 'Numbers & Counting · Little Lab',
       metaDesc: 'Numbers & Counting · learn numbers 1–10, count glowing stars, and play a guessing game. Explore numbers, hear them spoken, count at your own pace, and guess the amount or numeral. ID/EN sound, light/dark mode, no score, no ads, no account. Made for Besta.'
     }
@@ -747,7 +745,6 @@
     $('numPrompt').textContent = t.prompt;
     $('explain').textContent = t.explain;
     $('hintline').textContent = t.hint;
-    $('creditLead').textContent = t.creditLead;
     $('nextQuestionText').textContent = t.nextQuestion;
     $('newQuestionText').textContent = t.newQuestion;
     $('btnNextQuestion').setAttribute('aria-label', t.nextQuestionLabel);

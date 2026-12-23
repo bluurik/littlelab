@@ -198,7 +198,6 @@
       themeLight: 'Ganti ke mode terang',
       themeDark: 'Ganti ke mode gelap',
       hint: 'Geser atau ketuk panah untuk pindah bentuk',
-      creditLead: 'Dibuat untuk',
       title: 'Bentuk di Sekitar Kita · Little Lab',
       metaDesc: 'Bentuk di Sekitar Kita · kenali 8 bentuk dasar dan temukan contohnya di sekitar kita: roda, kotak, atap, pintu, telur, bintang laut, daun, dan semangka. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
     },
@@ -219,7 +218,6 @@
       themeLight: 'Switch to light mode',
       themeDark: 'Switch to dark mode',
       hint: 'Swipe or tap the arrows to change shape',
-      creditLead: 'Made for',
       title: 'Shapes Around Us · Little Lab',
       metaDesc: 'Shapes Around Us · learn 8 basic shapes and find examples around you: wheel, box, roof, door, egg, starfish, leaf, and watermelon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
     }
@@ -393,7 +391,6 @@
     $('brandText').textContent = t.brand;
     $('lead').textContent = t.lead;
     $('hintline').textContent = t.hint;
-    $('creditLead').textContent = t.creditLead;
     $('stage').setAttribute('aria-label', t.stageLabel);
     $('minis').setAttribute('aria-label', t.minisLabel);
     $('langSwitch').setAttribute('aria-label', t.langLabel);

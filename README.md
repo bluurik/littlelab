@@ -1,10 +1,18 @@
 # Little Lab 🧪
 
 Kumpulan simulasi sains sederhana untuk balita.
-**Dibuat untuk Besta** 💛
+**Dibuat untuk Besta** 💛 · **Versi 1.0**
 
 Semua app tanpa akun, tanpa iklan, tanpa skor, dan tanpa "kalah" —
 cukup buka dan main.
+
+## Versi
+
+Little Lab saat ini **v1.0**. Aturan sederhananya:
+
+- `1.0.x` — perbaikan kecil, typo, atau penyesuaian teknis.
+- `1.x` (1.1, 1.2, …) — app baru atau fitur baru.
+- `2.0` — perubahan besar yang mengubah cara main atau tampilan secara menyeluruh.
 
 Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 (lihat [`LICENSE`](LICENSE)).
@@ -142,7 +150,7 @@ Ikuti alur di [`docs/APP-SYSTEM.md`](docs/APP-SYSTEM.md). Ringkasnya:
    `node scripts/new-app.mjs --slug ... --id ... --en ... --category ...`.
 2. Lengkapi folder app (`index.html`, CSS, JS, `icon.svg`,
    `apple-touch-icon.png` 180×180 RGB, `README.md`) dan integrasi kartu hub,
-   kunci i18n ID/EN, `sw.js`, `sitemap.xml`, serta redirect `vercel.json`.
+   kunci i18n ID/EN, `sw.js`, serta `sitemap.xml`.
 3. Jalankan `node scripts/doctor.mjs` sampai 0 error.
 
 Tiap app sengaja dibuat **mandiri** (HTML/CSS/JS sendiri, tanpa library) supaya
@@ -165,10 +173,15 @@ Cek `git status` dulu sebelum `git add -A` — pastikan tidak ada file pribadi
 atau file kerja sementara yang ikut ter-commit (`.gitignore` saat ini hanya
 mengecualikan `.DS_Store` dan file `_*.html`).
 
-Hosting utama memakai Vercel pada domain **<https://littlelab.my.id>**
-(konfigurasi di `vercel.json`: `cleanUrls` tanpa `.html` di address bar,
-redirect trailing slash folder app, serta header keamanan HSTS, CSP,
-`X-Frame-Options`, `X-Content-Type-Options`, dan `Referrer-Policy`):
+Hosting utama memakai Cloudflare pada domain **<https://littlelab.my.id>**
+(konfigurasi di `wrangler.jsonc`, `_headers`, `_redirects`, dan
+`.assetsignore`): clean URL tanpa `.html`, redirect `.html` dan trailing
+slash halaman orang tua, serta header keamanan HSTS, CSP (termasuk Web
+Analytics Cloudflare tanpa cookie), `X-Frame-Options`,
+`X-Content-Type-Options`, dan `Referrer-Policy`. Foto hewan, buah-sayur,
+dan audio disajikan lewat CDN `cdn.littlelab.my.id`; file internal
+(`README.md`, `scripts/`, `docs/`, `templates/`) tidak ikut ter-deploy.
+Deploy ulang berjalan otomatis dari branch `main` setelah `git push`.
 
 - Hub: `https://littlelab.my.id/`
 - Tata Surya: `https://littlelab.my.id/solar/`

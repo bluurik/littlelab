@@ -933,7 +933,6 @@ const TEXT = {
     brand: 'Mengenal Hewan',
     lead: 'Ketuk hewan untuk melihat lebih dekat.',
     tabsLabel: 'Kelompok hewan',
-    creditLead: 'Dibuat untuk',
     hintline: 'Geser foto atau ketuk panah untuk pindah hewan',
     close: 'Tutup',
     prev: 'Hewan sebelumnya',
@@ -962,7 +961,6 @@ const TEXT = {
     brand: 'Animals',
     lead: 'Tap an animal to take a closer look.',
     tabsLabel: 'Animal groups',
-    creditLead: 'Made for',
     hintline: 'Swipe the photo or tap the arrows to see more animals',
     close: 'Close',
     prev: 'Previous animal',
@@ -998,7 +996,6 @@ const brandText = document.getElementById('brandText');
 const leadEl = document.getElementById('lead');
 const tabsEl = document.getElementById('tabs');
 const gridEl = document.getElementById('grid');
-const creditLead = document.getElementById('creditLead');
 const btnTheme = document.getElementById('btnTheme');
 const langSwitch = document.getElementById('langSwitch');
 const langBtns = Array.from(langSwitch.querySelectorAll('.lang-btn'));
@@ -1068,7 +1065,6 @@ function applyLang() {
   brandText.textContent = t.brand;
   leadEl.textContent = t.lead;
   tabsEl.setAttribute('aria-label', t.tabsLabel);
-  creditLead.textContent = t.creditLead;
   hintlineEl.textContent = t.hintline;
   langSwitch.setAttribute('aria-label', t.langLabel);
   dClose.setAttribute('aria-label', t.close);

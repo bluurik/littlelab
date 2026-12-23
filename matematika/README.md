@@ -57,7 +57,7 @@ Terdaftar di `apps.json` (kategori `learn`, kartu hub setelah
 **Angka & Hitung**), kartu hub di `index.html`, kunci `matematikaTitle` /
 `matematikaMeta` di `hub.js`, gradasi `.app.matematika` di
 `hub-redesign.css`, `'matematika'` di `APP_DIRS` (`sw.js`), URL di
-`sitemap.xml`, dan pola redirect clean URL di `vercel.json`. Jalankan
+`sitemap.xml`. Clean URL ditangani Cloudflare (`wrangler.jsonc`). Jalankan
 `node scripts/doctor.mjs` untuk memeriksa.
 
 ## Aset & lisensi

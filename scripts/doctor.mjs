@@ -655,7 +655,7 @@ if (!exists(swFile)) {
 }
 
 /* ---------------------------------------------------------- */
-/* Sitemap, Vercel, clean URL                                 */
+/* Sitemap, Cloudflare, clean URL                               */
 /* ---------------------------------------------------------- */
 
 const sitemapFile = path.join(ROOT, 'sitemap.xml');
@@ -672,21 +672,31 @@ if (!exists(sitemapFile)) {
   }
 }
 
-const vercelFile = path.join(ROOT, 'vercel.json');
-if (exists(vercelFile)) {
-  try {
-    const vercel = JSON.parse(read(vercelFile));
-    if (vercel.cleanUrls !== true) {
-      addWarning('VERCEL_CLEAN_URLS', 'vercel.json sebaiknya memakai cleanUrls: true.', vercelFile);
+const headersFile = path.join(ROOT, '_headers');
+if (!exists(headersFile)) {
+  addWarning('CLOUDFLARE_HEADERS_MISSING', '_headers Cloudflare tidak ditemukan.', headersFile);
+} else {
+  const headers = read(headersFile);
+  if (!/content-security-policy:/i.test(headers)) {
+    addWarning('CLOUDFLARE_CSP_MISSING', '_headers belum memuat Content-Security-Policy.', headersFile);
+  }
+  for (const origin of ['https://static.cloudflareinsights.com', 'https://cloudflareinsights.com']) {
+    if (!headers.includes(origin)) {
+      addWarning('CLOUDFLARE_ANALYTICS_CSP', `CSP _headers belum mengizinkan ${origin} untuk Web Analytics Cloudflare.`, headersFile);
     }
-    const redirectSources = (vercel.redirects || []).map((redirect) => redirect.source || '').join('\n');
-    for (const app of localApps) {
-      if (!redirectSources.includes(app.slug)) {
-        addWarning('VERCEL_APP_REDIRECT', `Redirect clean URL untuk "${app.slug}" belum terlihat di vercel.json.`, vercelFile);
-      }
+  }
+}
+
+const redirectsFile = path.join(ROOT, '_redirects');
+if (!exists(redirectsFile)) {
+  addWarning('CLOUDFLARE_REDIRECTS_MISSING', '_redirects Cloudflare tidak ditemukan.', redirectsFile);
+} else {
+  const redirects = read(redirectsFile);
+  for (const page of ['panduan', 'ketentuan', 'privasi', 'donasi']) {
+    const pattern = new RegExp(`^/${page}\\.html\\s+/${page}\\s+301\\s*$`, 'm');
+    if (!pattern.test(redirects)) {
+      addWarning('CLOUDFLARE_PAGE_REDIRECT', `Redirect clean URL /${page}.html → /${page} belum ada di _redirects.`, redirectsFile);
     }
-  } catch (error) {
-    addWarning('VERCEL_PARSE', `vercel.json tidak bisa dibaca: ${error.message}`, vercelFile);
   }
 }
 

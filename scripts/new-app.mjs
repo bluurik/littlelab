@@ -61,7 +61,7 @@ Opsi:
   --dry-run            tampilkan rencana tanpa menulis file
   --help               bantuan ini
 
-Generator tidak mengubah index.html, hub.js, sw.js, sitemap.xml, atau vercel.json.
+Generator tidak mengubah index.html, hub.js, sw.js, atau sitemap.xml.
 Setelah membuat app, lengkapi integrasi di file-file tersebut lalu jalankan doctor.`);
   process.exit(0);
 }
@@ -229,7 +229,7 @@ if (!options.noHub) {
 }
 console.log(`3. sw.js: tambahkan '${options.slug}' ke APP_DIRS.`);
 console.log(`4. sitemap.xml: tambahkan https://littlelab.my.id/${options.slug}/.`);
-console.log(`5. vercel.json: tambahkan ${options.slug} ke pola redirect clean URL.`);
+console.log(`5. Cloudflare: folder app /${options.slug}/ memakai clean URL otomatis; tidak perlu menambah redirect di _redirects.`);
 console.log('6. Ganti ikon generik di icon.svg dan apple-touch-icon.png (180×180 RGB).');
 console.log('7. Ganti teks/kegiatan contoh di app.js dan README.md.');
 console.log('8. Jalankan: node scripts/doctor.mjs');

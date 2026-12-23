@@ -1017,3 +1017,17 @@ html[data-theme="light"] .stage[data-n="10"] { --n-strong: #c03572; --n-ink: #6b
   .mode-tab:active { transform: none !important; }
   .confetti { display: none !important; }
 }
+
+/* Footer seragam: hanya hak cipta (Little Lab v1.0) */
+.credit, .foot, footer {
+  display: block;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}

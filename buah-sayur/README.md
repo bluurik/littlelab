@@ -66,5 +66,5 @@ timun, terong, kacang panjang.
 
 Sudah terdaftar di `apps.json`, kartu hub di `index.html` (tepat setelah
 **Mengenal Hewan**), kunci i18n di `hub.js`, gradasi kartu di
-`hub-redesign.css`, `APP_DIRS` di `sw.js`, `sitemap.xml`, dan pola redirect
-`vercel.json`. Jalankan `node scripts/doctor.mjs` untuk memeriksa.
+`hub-redesign.css`, `APP_DIRS` di `sw.js`, dan `sitemap.xml` (clean URL
+ditangani Cloudflare). Jalankan `node scripts/doctor.mjs` untuk memeriksa.

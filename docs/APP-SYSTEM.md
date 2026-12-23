@@ -88,7 +88,7 @@ sederhana. Kalau ada pengecualian baru, catat di `notes` dan jelaskan di
   tautan kembali ke `/` belum ada.
 - ID HTML ganda.
 - Teks fallback kartu hub berbeda dari registry.
-- URL app belum ada di `sitemap.xml` atau pola clean URL `vercel.json`.
+- URL app belum ada di `sitemap.xml`.
 
 ## Alur menambah app baru
 
@@ -103,8 +103,9 @@ sederhana. Kalau ada pengecualian baru, catat di `notes` dan jelaskan di
    - `index.html`: kartu hub, `data-cat`, `data-speak-key`;
    - `hub.js`: kunci judul/meta ID/EN;
    - `sw.js`: slug di `APP_DIRS`;
-   - `sitemap.xml`: URL app;
-   - `vercel.json`: pola redirect clean URL.
+   - `sitemap.xml`: URL app.
+   Folder app memakai clean URL otomatis (`html_handling` di
+   `wrangler.jsonc`); tidak perlu menambah redirect di `_redirects`.
 6. Jalankan `node scripts/doctor.mjs` sampai 0 error.
 7. Uji di browser: ID/EN, tema terang/gelap, keyboard, speaker, reduced motion,
    lebar 320/360/390/430/768/1024, dan mode offline bila memakai SW.
@@ -146,8 +147,8 @@ sendiri. Warning yang tersisa adalah pekerjaan bertahap, bukan blocker sistem:
 - `solar/`, `roket/`, dan `laut/` belum menunjukkan penyimpanan
   `littlelab.theme`.
 
-`buah-sayur` dan `tubuh` sudah masuk `sitemap.xml` dan pola redirect
-`vercel.json` saat integrasi app baru ini.
+`buah-sayur` dan `tubuh` sudah masuk `sitemap.xml`; clean URL folder app
+ditangani Cloudflare lewat `html_handling` (`wrangler.jsonc`).
 
 ## Tahap berikutnya (belum dikerjakan)
 

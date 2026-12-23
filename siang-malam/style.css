@@ -173,3 +173,48 @@ body {
   margin-top: 6px;
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Footer seragam: hanya hak cipta (Little Lab v1.0) */
+.credit, .foot, footer {
+  display: block;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+
+/* Catatan orang tua: dropdown (v1.0) */
+.explain-drop {
+  margin: 18px auto 0;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--muted);
+}
+.explain-drop > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.explain-drop > summary::-webkit-details-marker { display: none; }
+.explain-drop > summary::marker { content: ""; }
+.explain-drop > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+.explain-drop > summary .drop-chev { flex: none; transition: transform .18s ease; color: var(--muted); }
+.explain-drop[open] > summary .drop-chev { transform: rotate(180deg); }
+.explain { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; text-align: left; }
+@media (prefers-reduced-motion: reduce) {
+  .explain-drop > summary .drop-chev { transition: none; }
+}

@@ -204,6 +204,44 @@ html[data-theme="light"] .hero h1 {
   color: var(--gold);
 }
 
+/* Link dukungan ringkas di bawah chip Bulan (2026-12-23) */
+.hero-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: -4px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.hero-support svg {
+  flex: 0 0 auto;
+  color: #ff9fb3;
+}
+.hero-support:hover {
+  color: var(--ink);
+  background: var(--glass);
+  border-color: var(--line);
+}
+.hero-support:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.hero-support-arrow {
+  font-weight: 800;
+  color: var(--gold);
+}
+html[data-theme="light"] .hero-support svg { color: #c23b5e; }
+
 /* --- Grid Kartu Aplikasi --- */
 .wrap {
   max-width: 760px;
@@ -571,6 +609,88 @@ html[data-theme="dark"] .wonder {
   background: linear-gradient(180deg, #ff7b7b 0%, #be123c 100%);
 }
 
+/* --- Kartu dukungan ringkas setelah wonder (2026-12-23) --- */
+.support-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, rgba(255, 159, 179, 0.10), rgba(156, 192, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  text-align: left;
+}
+html[data-theme="light"] .support-card {
+  background: linear-gradient(120deg, rgba(255, 241, 244, 0.92), rgba(240, 247, 255, 0.92));
+  border-color: rgba(27, 36, 64, 0.10);
+  box-shadow: 0 10px 24px rgba(40, 50, 90, 0.08);
+}
+.support-card-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 159, 179, 0.16);
+  color: #ff9fb3;
+}
+html[data-theme="light"] .support-card-icon {
+  background: rgba(194, 59, 94, 0.10);
+  color: #a81f45;
+}
+.support-card-copy { min-width: 0; }
+.support-card-copy h2 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.support-card-copy p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+.support-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+.support-card-cta:hover {
+  background: var(--glass-hi);
+  border-color: var(--card-hover-line);
+  transform: translateY(-1px);
+}
+.support-card-cta:active { transform: scale(0.97); }
+.support-card-cta:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.support-card-cta-arrow {
+  font-weight: 800;
+  color: var(--gold);
+}
+
 /* --- Zona Orang Tua & Footer --- */
 .credit {
   max-width: 760px;
@@ -653,6 +773,26 @@ html[data-theme="dark"] .wonder {
   }
 }
 
+@media (max-width: 620px) {
+  .support-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .support-card-icon {
+    width: 38px;
+    height: 38px;
+    align-self: start;
+  }
+  .support-card-copy h2 { font-size: 15.5px; }
+  .support-card-copy p { font-size: 13px; }
+  .support-card-cta {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
 @media (max-width: 350px) {
   .card-body h2 {
     font-size: 14.5px;
@@ -687,6 +827,22 @@ html[data-theme="dark"] .wonder {
   .tonight-chip {
     margin-top: 3px;
   }
+  .hero-support {
+    margin-top: -5px;
+    padding: 4px 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .support-card {
+    gap: 8px 10px;
+    margin-top: 14px;
+    padding: 13px 12px;
+    border-radius: 20px;
+  }
+  .support-card-icon {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -695,6 +851,11 @@ html[data-theme="dark"] .wonder {
   .card-speak.speaking {
     animation: none;
   }
+  .support-card-cta,
+  .hero-support {
+    transition: none;
+  }
+  .support-card-cta:hover { transform: none; }
 }
 
 /* Love + Support Us pill; toggle tema lebih ringkas (2026-12-18) */
@@ -737,6 +898,7 @@ html[data-theme="light"] .love-btn:hover svg {
   font-weight: 800;
   white-space: nowrap;
 }
+.love-btn .love-label-short { display: none; }
 
 /* Toggle tema satu tombol: ikon mode aktif saja (2026-12-18) */
 .round-btn.theme-pill {
@@ -776,11 +938,6 @@ html[data-theme="dark"] .theme-opt-moon { color: #ffffff; }
 .footer-links a, .made { opacity: 1; }
 html[data-theme="light"] .footer-links a, html[data-theme="light"] .made { color: rgba(27,36,64,.82); }
 html[data-theme="dark"] .footer-links a, html[data-theme="dark"] .made { color: rgba(234,241,255,.85); }
-@media (max-width: 400px) {
-  .love-btn { padding: 0 10px 0 9px; gap: 5px; }
-  .love-label { display: inline; font-size: 0.78rem; }
-}
-
 /* Made for Besta: teks polos, bukan badge */
 .made {
   background: transparent;
@@ -798,14 +955,33 @@ html[data-theme="dark"] .footer-links a, html[data-theme="dark"] .made { color: 
 .made strong { color: inherit; font-weight: 800; }
 .made svg { width: 14px; height: 14px; fill: #f5b942; flex: 0 0 auto; }
 
-/* HP sedang (≤480px): Support kembali jadi ikon hati agar timer di HUD tetap muat */
+/* HP ≤480px: label hati memakai versi pendek (Donasi/Donate) agar tetap terbaca.
+   Di layar ≤370px ikon+label disusun vertikal supaya timer & kontrol HUD tetap muat. */
 @media (max-width: 480px) {
   .love-btn {
-    width: 44px;
+    width: auto;
     min-width: 44px;
-    padding: 0;
-    gap: 0;
-    justify-content: center;
+    padding: 0 10px 0 9px;
+    gap: 5px;
   }
-  .love-btn .love-label { display: none; }
+  .love-btn .love-label-full { display: none; }
+  .love-btn .love-label-short {
+    display: inline;
+    font-size: 11.5px;
+    line-height: 1;
+  }
+}
+@media (max-width: 370px) {
+  .love-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    min-width: 48px;
+    padding: 0 2px 4px;
+  }
+  .love-btn svg { width: 14px; height: 14px; }
+  .love-btn .love-label-short {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
 }

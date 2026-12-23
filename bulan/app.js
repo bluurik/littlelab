@@ -109,7 +109,6 @@
       calInfo: function (d, name, pct) { return 'Tanggal ' + d + ': ' + name + ' · ' + pct + '% terang'; },
       weekdays: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
       months: ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
-      creditLead: 'Dibuat untuk',
       title: 'Fase Bulan · Little Lab',
       metaDesc: 'Fase Bulan · lihat Bulan berubah bentuk dari malam ke malam: bulan baru, sabit, paruh, cembung, sampai purnama. Nama Indonesia/English, suara pengucapan, mode terang/gelap. Tanpa iklan dan tanpa akun. Dibuat untuk Besta.'
     },
@@ -139,7 +138,6 @@
       calInfo: function (d, name, pct) { return 'Day ' + d + ': ' + name + ' · ' + pct + '% lit'; },
       weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
-      creditLead: 'Made for',
       title: 'Moon Phases · Little Lab',
       metaDesc: 'Moon Phases · watch the Moon change shape night after night: new moon, crescent, quarter, gibbous, and full moon. Indonesian/English names, pronunciation, light/dark mode. No ads and no account. Made for Besta.'
     }
@@ -357,7 +355,6 @@
     $('hintline').textContent = ui.hint;
     $('tonightBtnText').textContent = ui.tonightBtn;
     updatePlayBtn();
-    $('creditLead').textContent = ui.creditLead;
     var btns = document.querySelectorAll('.lang-btn');
     btns.forEach(function (b) {
       var on = b.dataset.lang === lang;

@@ -44,7 +44,7 @@
       parentTitle: 'Untuk orang tua',
       journeyNote: 'Ini penyederhanaan untuk balita: organ digambar sebagai karakter ramah, bukan anatomi medis. Istilah yang dipakai adalah lambung (bukan “perut” untuk organ), usus halus, dan usus besar. Perjalanan makanan bisa memakan waktu beberapa jam; ajak anak bercerita tanpa perlu menghafal urutan.',
       heartNote: 'Detak jantung di sini adalah simulasi sederhana untuk mengenalkan bahwa jantung memompa darah dan berdetak lebih cepat saat tubuh aktif. Ini bukan alat medis maupun angka medis. Suara detak dibuat lembut langsung di peramban; bila suara tidak tersedia, kegiatan tetap berjalan secara visual.',
-      foot: 'Dibuat untuk Besta · © 2026 Little Lab'
+      foot: '© 2026 Little Lab'
     },
     en: {
       brand: 'Inside My Body',
@@ -83,7 +83,7 @@
       parentTitle: 'For grown-ups',
       journeyNote: 'A simplified view for young children: organs are drawn as friendly characters, not medical anatomy. The terms used are stomach, small intestine, and large intestine. Food can take a few hours to travel through the body; invite your child to tell the story rather than memorise the order.',
       heartNote: 'The heartbeat here is a simple simulation to introduce how the heart pumps blood and beats faster when the body is active. It is not a medical tool or a medical measurement. Heartbeat sounds are soft and generated in the browser; if sound is unavailable, the visual activity still works.',
-      foot: 'Made for Besta · © 2026 Little Lab'
+      foot: '© 2026 Little Lab'
     }
   };
 
