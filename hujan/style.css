@@ -60,26 +60,18 @@ h1 { text-align: center; font-size: clamp(30px, 6vw, 42px); margin: 18px 0 4px; 
 /* --- keadaan adegan per tahap (data-stage di .scene) --- */
 #sunRays { transform-origin: 62px 62px; animation: spin 40s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-#beam, #heat, #vapor, #rain, #rainbow, #ripples { transition: opacity .5s ease; }
+#beam, #vapor, #rain, #rainbow, #ripples { transition: opacity .5s ease; }
 #cloud { transform-origin: 222px 76px; transition: transform .8s cubic-bezier(.34, 1.3, .5, 1); }
 #cloudBody { transition: fill .8s ease; }
 #puddle { transform-origin: 168px 288px; transition: transform .8s ease; }
 #bloom { transform-origin: 324px 224px; transform: scale(.72); transition: transform .8s cubic-bezier(.34, 1.5, .5, 1); }
 
-/* tahap 1: matahari memanaskan air */
+/* tahap 1: matahari memanaskan air (sinar berdenyut + berkas cahaya) */
 .scene[data-stage="1"] #beam { opacity: 1; }
-.scene[data-stage="1"] #heat { opacity: 1; }
 .scene[data-stage="1"] #sunRays { animation: pulse 1.5s ease-in-out infinite; }
 @keyframes pulse {
   0%, 100% { transform: scale(1); opacity: .75; }
   50% { transform: scale(1.14); opacity: 1; }
-}
-#heat path { animation: wobble 1.6s ease-in-out infinite; }
-#heat path:nth-child(2) { animation-delay: .35s; }
-#heat path:nth-child(3) { animation-delay: .7s; }
-@keyframes wobble {
-  0%, 100% { transform: translateY(0); opacity: .55; }
-  50% { transform: translateY(-6px); opacity: 1; }
 }
 
 /* tahap 2: uap naik ke awan */
@@ -170,9 +162,9 @@ h1 { text-align: center; font-size: clamp(30px, 6vw, 42px); margin: 18px 0 4px; 
 footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
 
 @media (prefers-reduced-motion: reduce) {
-  #beam, #heat, #vapor, #rain, #rainbow, #ripples, #cloud, #cloudBody,
+  #beam, #vapor, #rain, #rainbow, #ripples, #cloud, #cloudBody,
   #puddle, #bloom, .dots span, .next-btn { transition: none; }
-  #sunRays, .scene[data-stage="1"] #sunRays, #heat path, .next-btn { animation: none; }
+  #sunRays, .scene[data-stage="1"] #sunRays, .next-btn { animation: none; }
   /* elemen tahap tampil diam di posisi akhirnya, tidak berjalan */
   #vapor circle, #rain line, #ripples .ripple { animation: none; opacity: .9; }
   #rain line { transform: translateY(60px); }
