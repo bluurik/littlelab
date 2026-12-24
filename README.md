@@ -42,7 +42,7 @@ Repo publik: <https://github.com/bluurik/littlelab> · Lisensi kode: MIT
 | `sikat-gigi/` | Timer Sikat Gigi (2 menit, 4 zona panduan suara) | ✅ siap |
 | `sampah/` | Pilah Sampah (organik vs anorganik, ketuk tong atau geser benda, tanpa skor) | ✅ siap |
 | `suara/` | Suara Apa Itu? (tebak bunyi hewan + kendaraan dari rekaman asli, tanpa skor) | ✅ siap |
-| `monster/` | Pabrik Monster Ajaib (rakit monster lucu dari warna, tubuh, mata, mulut, aksesori; acak, hidupkan, gelitik, beri makan, lompat; Web Audio, tema terang/gelap, ID/EN, tanpa skor) | ✅ siap |
+| `monster/` | Pabrik Monster Ajaib (rakit monster lucu dari warna, tubuh, mata, mulut, 10 pilihan aksesori; acak, hidupkan, gelitik, beri makan sampai kenyang, lompat, menari, main bola; Web Audio, tema terang/gelap, ID/EN, tanpa skor) | ✅ siap |
 | `tubuh/` | Bengkel Tubuhku (Perjalanan Apel + Detak Jantung, organ sederhana, speaker ID/EN, mode terang/gelap) | ✅ siap |
 | `cetak/` | Halaman Cetak (kartu hewan/alfabet/angka/bentuk siap cetak A4; di menu hamburger) | ✅ siap |
 

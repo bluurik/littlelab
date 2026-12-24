@@ -1,11 +1,12 @@
 /* ============================================================
    Pabrik Monster Ajaib · Little Lab
    Rakit monster lucu (warna, tubuh, mata, mulut, aksesori),
-   acak, hidupkan, lalu gelitik, beri makan, dan ajak lompat.
-   Terinspirasi little_lab_pabrik_monster_ajaib.html, diadaptasi
-   ke sistem Little Lab: SVG inline, ID/EN, tema terang/gelap,
-   Web Audio lembut, keyboard/ARIA, reduced-motion, tanpa skor,
-   tanpa library.
+   acak, hidupkan, lalu gelitik, beri makan, lompat, menari,
+   dan main bola sampai monster kenyang. Terinspirasi
+   little_lab_pabrik_monster_ajaib.html, diadaptasi ke sistem
+   Little Lab: SVG inline, ID/EN, tema terang/gelap, Web Audio
+   lembut, keyboard/ARIA, reduced-motion, tanpa skor, tanpa
+   library.
 
    Tersimpan di localStorage:
    - littlelab.lang  : 'id' | 'en'
@@ -47,15 +48,23 @@
       life: 'Hidupkan!',
       playHint: 'Ketuk monster untuk menggelitik, atau pilih kegiatan di bawah.',
       feed: 'Beri Makan',
+      fullBtn: 'Kenyang',
       jump: 'Lompat',
+      dance: 'Menari',
+      ball: 'Main Bola',
+      tummyLabel: 'Perut',
+      tummyAria: 'Tingkat kenyang',
       edit: 'Rakit Ulang',
       parentTitle: 'Catatan untuk orang tua',
-      parentNote: 'Pabrik Monster Ajaib adalah permainan imajinasi: anak memilih warna, bentuk tubuh, mata, mulut, dan aksesori untuk merakit monster lucu, lalu mengajaknya bermain (gelitik, beri makan, lompat). Tidak ada skor, jawaban benar atau salah, maupun data yang dikirim. Semua efek suara dibuat lokal di perangkat dengan Web Audio; pilihan bahasa, tema, dan suara tersimpan di browser.',
+      parentNote: 'Pabrik Monster Ajaib adalah permainan imajinasi: anak memilih warna, bentuk tubuh, mata, mulut, dan aksesori untuk merakit monster lucu, lalu mengajaknya bermain (gelitik, beri makan, lompat, menari, main bola). Setelah tiga camilan monster kenyang; ajak bergerak lagi agar lapar. Tidak ada skor, jawaban benar atau salah, maupun data yang dikirim. Semua efek suara dibuat lokal di perangkat dengan Web Audio; pilihan bahasa, tema, dan suara tersimpan di browser.',
       buildHint: 'Rakit monster lucumu!',
       aliveHint: 'Yeay! Ketuk monsternya untuk menggelitik!',
       giggleHint: 'Hihihi! Geli sekali!',
       feedHint: 'Nyam-nyam! Enak sekali!',
+      fullHint: 'Kenyang! Perutnya penuh. Coba kegiatan lain dulu!',
       jumpHint: 'Horee! Lompat tinggi!',
+      danceHint: 'Lalala! Asyik menari bersama!',
+      ballHint: 'Bola melambung! Hore!',
       randomHint: 'Monster baru siap!',
       monsterTap: 'Ketuk monster untuk mendengar suara',
       monsterTickle: 'Gelitik monster'
@@ -86,15 +95,23 @@
       life: 'Bring to Life!',
       playHint: 'Tap the monster to tickle it, or pick an activity below.',
       feed: 'Feed',
+      fullBtn: 'Full',
       jump: 'Jump',
+      dance: 'Dance',
+      ball: 'Play Ball',
+      tummyLabel: 'Tummy',
+      tummyAria: 'Fullness level',
       edit: 'Edit Again',
       parentTitle: 'Note for parents',
-      parentNote: 'Magic Monster Factory is imaginative play: children choose colors, body shapes, eyes, mouths, and extras to build a cute monster, then play with it (tickle, feed, jump). There is no score, no right or wrong answer, and no data sent anywhere. All sound effects are made locally on the device with Web Audio; language, theme, and sound choices are saved in the browser.',
+      parentNote: 'Magic Monster Factory is imaginative play: children choose colors, body shapes, eyes, mouths, and extras to build a cute monster, then play with it (tickle, feed, jump, dance, play ball). After three snacks the monster is full; move around to make room for more. There is no score, no right or wrong answer, and no data sent anywhere. All sound effects are made locally on the device with Web Audio; language, theme, and sound choices are saved in the browser.',
       buildHint: 'Build your cute monster!',
       aliveHint: 'Yay! Tap your monster to tickle it!',
       giggleHint: 'Hehehe! That tickles!',
       feedHint: 'Yum-yum! So tasty!',
+      fullHint: 'Full! Tummy is full. Try another activity first!',
       jumpHint: 'Wheee! Big jump!',
+      danceHint: 'La-la-la! Dancing together is fun!',
+      ballHint: 'Ball is bouncing! Hooray!',
       randomHint: 'A new monster is ready!',
       monsterTap: 'Tap the monster for a sound',
       monsterTickle: 'Tickle the monster'
@@ -140,7 +157,12 @@
     { id: 'horns', name: { id: 'Tanduk', en: 'Horns' } },
     { id: 'antenna', name: { id: 'Antena', en: 'Antenna' } },
     { id: 'ears', name: { id: 'Telinga', en: 'Cat Ears' } },
-    { id: 'hat', name: { id: 'Topi', en: 'Party Hat' } }
+    { id: 'hat', name: { id: 'Topi', en: 'Party Hat' } },
+    { id: 'crown', name: { id: 'Mahkota', en: 'Crown' } },
+    { id: 'bow', name: { id: 'Pita', en: 'Bow' } },
+    { id: 'flower', name: { id: 'Bunga', en: 'Flower' } },
+    { id: 'wings', name: { id: 'Sayap', en: 'Wings' } },
+    { id: 'headset', name: { id: 'Headset', en: 'Headset' } }
   ];
 
   const FOODS = [
@@ -153,7 +175,8 @@
 
   const PARTS = ['color', 'body', 'eyes', 'mouth', 'acc'];
   const DEFAULT_MONSTER = { color: 'mint', body: 'round', eyes: '2', mouth: 'smile', acc: 'antenna' };
-  const ANIM_CLASSES = ['anim-dance', 'anim-tickle', 'anim-jump', 'anim-munch'];
+  const MAX_FEEDS = 3;
+  const ANIM_CLASSES = ['anim-dance', 'anim-tickle', 'anim-jump', 'anim-munch', 'anim-kick', 'anim-full'];
   const CHECK_BADGE = '<span class="opt-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3 3 6.6-7"/></svg></span>';
 
   /* ---------------------------------------------------------- */
@@ -165,11 +188,13 @@
   let currentTab = 'color';
   let isAlive = false;
   let statusKey = 'buildHint';
+  let fullness = 0;
   let monster = Object.assign({}, DEFAULT_MONSTER);
   let reduceMotion = false;
   let audioCtx = null;
   let animTimer = 0;
   let feedTimer = 0;
+  let funTimer = 0;
   let confettiRaf = 0;
 
   function t() {
@@ -225,6 +250,7 @@
     stagePill: document.getElementById('stagePill'),
     starfield: document.getElementById('starfield'),
     foodLayer: document.getElementById('foodLayer'),
+    funLayer: document.getElementById('funLayer'),
     monsterBtn: document.getElementById('monsterBtn'),
     monsterWrap: document.getElementById('monsterWrap'),
     monsterSvg: document.getElementById('monsterSvg'),
@@ -237,8 +263,13 @@
     btnRandom: document.getElementById('btnRandom'),
     btnLife: document.getElementById('btnLife'),
     btnFeed: document.getElementById('btnFeed'),
+    feedLabel: document.getElementById('feedLabel'),
     btnJump: document.getElementById('btnJump'),
+    btnDance: document.getElementById('btnDance'),
+    btnBall: document.getElementById('btnBall'),
     btnEdit: document.getElementById('btnEdit'),
+    tummyMeter: document.getElementById('tummyMeter'),
+    tummyDots: Array.from(document.querySelectorAll('#tummyMeter .tummy-dot')),
     confetti: document.getElementById('confettiCanvas')
   };
 
@@ -309,6 +340,7 @@
 
   function accPreviewSvg(accId, colObj) {
     let behind = '';
+    let front = '';
     if (accId === 'horns') {
       behind = '<path d="M11 31 Q3 18 10 10 Q19 15 22 29 Z" fill="#fef08a" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/><path d="M37 31 Q45 18 38 10 Q29 15 26 29 Z" fill="#fef08a" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/>';
     } else if (accId === 'antenna') {
@@ -318,9 +350,19 @@
         '<polygon points="35,31 43,12 24,23" fill="' + colObj.hex + '" stroke="' + colObj.stroke + '" stroke-width="2.4" stroke-linejoin="round"/><polygon points="35,27 39,17 29,23" fill="#fbcfe8"/>';
     } else if (accId === 'hat') {
       behind = '<polygon points="24,3 12,29 36,29" fill="#f43f5e" stroke="#9f1239" stroke-width="2.2" stroke-linejoin="round"/><line x1="17.5" y1="19" x2="30.5" y2="19" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="4" r="3.4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>';
+    } else if (accId === 'crown') {
+      behind = '<path d="M11 29 9 12l9 7 6-12 6 12 9-7-2 17Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><rect x="11" y="25" width="26" height="6" rx="2.2" fill="#fcd34d" stroke="#b45309" stroke-width="2"/><circle cx="24" cy="22" r="2.6" fill="#f43f5e"/><circle cx="16" cy="28" r="1.5" fill="#38bdf8"/><circle cx="32" cy="28" r="1.5" fill="#38bdf8"/>';
+    } else if (accId === 'bow') {
+      behind = '<path d="M32 15C25 7 16 8 15 13c-1 5 7 9 17 6Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 15c7-8 16-7 17-2 1 5-7 9-17 6Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="17" r="4.2" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/><circle cx="30.7" cy="15.7" r="1.2" fill="#fecdd3"/>';
+    } else if (accId === 'flower') {
+      behind = '<circle cx="34" cy="7.5" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/><circle cx="41" cy="12" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/><circle cx="38.5" cy="20.5" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/><circle cx="29.5" cy="20.5" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/><circle cx="27" cy="12" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/><circle cx="34" cy="14.5" r="4" fill="#fde047" stroke="#a16207" stroke-width="1.8"/>';
+    } else if (accId === 'wings') {
+      behind = '<path d="M20 28C13 18 6 10 3 15c-2 5 3 10 6 12-4 2-6 6-2 9 4 2 9-2 13-7Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/><path d="M28 28c7-10 14-18 17-13 2 5-3 10-6 12 4 2 6 6 2 9-4 2-9-2-13-7Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>';
+    } else if (accId === 'headset') {
+      front = '<path d="M7 36V27a17 17 0 0 1 34 0v9" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/><rect x="2.5" y="27" width="9" height="13" rx="4.5" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><rect x="36.5" y="27" width="9" height="13" rx="4.5" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><rect x="4.5" y="30" width="2.6" height="7" rx="1.3" fill="#bae6fd" opacity=".8"/><rect x="40.9" y="30" width="2.6" height="7" rx="1.3" fill="#bae6fd" opacity=".8"/>';
     }
     const head = '<path d="M9 43a15 15 0 0 1 30 0Z" fill="' + colObj.hex + '" stroke="' + colObj.stroke + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M13.5 39.5c2-3.6 4.6-5.4 7.6-5.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>';
-    return '<svg viewBox="0 0 48 44" aria-hidden="true" focusable="false">' + behind + head + '</svg>';
+    return '<svg viewBox="0 0 48 44" aria-hidden="true" focusable="false">' + behind + head + front + '</svg>';
   }
 
   function renderMonster() {
@@ -328,6 +370,7 @@
     els.stageGlow.style.background = colObj.glow;
 
     let accSvg = '';
+    let frontAccSvg = '';
     if (monster.acc === 'horns') {
       accSvg = '<path d="M62 66 Q44 36 58 24 Q70 36 80 60 Z" fill="#fef08a" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/><path d="M158 66 Q176 36 162 24 Q150 36 140 60 Z" fill="#fef08a" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/>';
     } else if (monster.acc === 'antenna') {
@@ -337,6 +380,32 @@
         '<polygon points="166,76 178,26 128,56" fill="' + colObj.hex + '" stroke="' + colObj.stroke + '" stroke-width="5" stroke-linejoin="round"/><polygon points="162,68 170,39 140,58" fill="#fbcfe8"/>';
     } else if (monster.acc === 'hat') {
       accSvg = '<polygon points="110,8 78,60 142,60" fill="#f43f5e" stroke="#9f1239" stroke-width="4" stroke-linejoin="round"/><line x1="92" y1="38" x2="128" y2="38" stroke="#fde047" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="10" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>';
+    } else if (monster.acc === 'crown') {
+      accSvg = '<path d="M70 64 64 28l24 14 22-24 22 24 24-14-6 36Z" fill="#fbbf24" stroke="#b45309" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<rect x="68" y="52" width="84" height="14" rx="5" fill="#fcd34d" stroke="#b45309" stroke-width="4"/>' +
+        '<circle cx="110" cy="45" r="6" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>' +
+        '<circle cx="84" cy="55" r="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>' +
+        '<circle cx="136" cy="55" r="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>';
+    } else if (monster.acc === 'bow') {
+      accSvg = '<path d="M148 50c-16-26-42-30-46-12-4 16 18 26 46 14Z" fill="#fb7185" stroke="#be123c" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<path d="M148 50c16-26 42-30 46-12 4 16-18 26-46 14Z" fill="#fb7185" stroke="#be123c" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<circle cx="148" cy="54" r="10" fill="#f43f5e" stroke="#9f1239" stroke-width="4"/><circle cx="145" cy="51" r="3" fill="#fecdd3"/>';
+    } else if (monster.acc === 'flower') {
+      accSvg = '<circle cx="76" cy="25" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="4"/>' +
+        '<circle cx="90" cy="33" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="4"/>' +
+        '<circle cx="85" cy="49" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="4"/>' +
+        '<circle cx="67" cy="49" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="4"/>' +
+        '<circle cx="62" cy="33" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="4"/>' +
+        '<circle cx="76" cy="38" r="9.5" fill="#fde047" stroke="#a16207" stroke-width="4"/>';
+    } else if (monster.acc === 'wings') {
+      accSvg = '<path d="M70 116C50 86 26 64 14 78 6 88 14 104 26 110 14 116 10 130 20 138c12 10 32-2 48-14Z" fill="#bae6fd" stroke="#0369a1" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<path d="M150 116c20-30 44-52 56-38 8 10 0 26-12 32 12 6 16 20 6 28-12 10-32-2-48-14Z" fill="#bae6fd" stroke="#0369a1" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<path d="M62 116c-14-14-28-28-36-32M60 124c-12-2-24-5-32-10M158 116c14-14 28-28 36-32M160 124c12-2 24-5 32-10" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>';
+    } else if (monster.acc === 'headset') {
+      frontAccSvg = '<path d="M50 114C46 10 174 10 170 114" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>' +
+        '<path d="M50 114C46 10 174 10 170 114" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity=".65"/>' +
+        '<rect x="28" y="90" width="26" height="46" rx="13" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4.5"/><rect x="34" y="99" width="9" height="28" rx="4.5" fill="#bae6fd" opacity=".72"/>' +
+        '<rect x="166" y="90" width="26" height="46" rx="13" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4.5"/><rect x="177" y="99" width="9" height="28" rx="4.5" fill="#bae6fd" opacity=".72"/>';
     }
 
     const limbsSvg = '<ellipse cx="44" cy="126" rx="16" ry="11" fill="' + colObj.hex + '" stroke="' + colObj.stroke + '" stroke-width="4.5" transform="rotate(-18 44 126)"/>' +
@@ -359,7 +428,7 @@
     }
 
     const cheeksSvg = '<ellipse cx="66" cy="124" rx="9" ry="5.5" fill="#fb7185" opacity="0.5"/><ellipse cx="154" cy="124" rx="9" ry="5.5" fill="#fb7185" opacity="0.5"/>';
-    els.monsterSvg.innerHTML = accSvg + limbsSvg + bodySvg + eyesSvg + cheeksSvg + getMouthSvg(monster.mouth);
+    els.monsterSvg.innerHTML = accSvg + limbsSvg + bodySvg + eyesSvg + cheeksSvg + frontAccSvg + getMouthSvg(monster.mouth);
   }
 
   /* ---------------------------------------------------------- */
@@ -499,14 +568,64 @@
     if (els.foodLayer) els.foodLayer.replaceChildren();
   }
 
+  function clearFun() {
+    clearTimeout(funTimer);
+    funTimer = 0;
+    if (els.funLayer) els.funLayer.replaceChildren();
+  }
+
+  function updateFullnessUI() {
+    if (!els.tummyMeter) return;
+    const tr = t();
+    const full = fullness >= MAX_FEEDS;
+    els.tummyMeter.setAttribute('aria-valuenow', String(fullness));
+    els.tummyMeter.setAttribute('aria-label', tr.tummyAria);
+    els.tummyMeter.setAttribute('aria-valuetext',
+      lang === 'id' ? fullness + ' dari ' + MAX_FEEDS + ' camilan' : fullness + ' of ' + MAX_FEEDS + ' snacks');
+    els.tummyMeter.dataset.full = String(full);
+    els.tummyDots.forEach((dot, index) => dot.classList.toggle('is-on', index < fullness));
+    if (els.feedLabel) els.feedLabel.textContent = full ? tr.fullBtn : tr.feed;
+    if (els.btnFeed) els.btnFeed.classList.toggle('is-full', full);
+  }
+
+  function burnFullness() {
+    if (fullness <= 0) return;
+    fullness -= 1;
+    updateFullnessUI();
+  }
+
+  function showFun(kind) {
+    clearFun();
+    if (reduceMotion || !els.funLayer) return;
+    const frag = document.createDocumentFragment();
+    if (kind === 'ball') {
+      const ball = document.createElement('span');
+      ball.className = 'fun-ball';
+      ball.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#fx-ball"></use></svg>';
+      frag.appendChild(ball);
+    } else if (kind === 'dance') {
+      ['n1', 'n2', 'n3'].forEach((cls) => {
+        const note = document.createElement('span');
+        note.className = 'fun-note ' + cls;
+        note.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#fx-note"></use></svg>';
+        frag.appendChild(note);
+      });
+    }
+    els.funLayer.appendChild(frag);
+    funTimer = window.setTimeout(clearFun, 1300);
+  }
+
   function bringToLife() {
     if (isAlive) return;
     isAlive = true;
+    fullness = 0;
     cancelFeed();
+    clearFun();
     els.builderPanel.hidden = true;
     els.playPanel.hidden = false;
     els.stage.dataset.alive = 'true';
     setStatus('aliveHint');
+    updateFullnessUI();
     updateMonsterButton();
     playMonsterGiggle();
     triggerAnim('dance', 850);
@@ -516,13 +635,16 @@
 
   function backToBuilder(focusTab) {
     isAlive = false;
+    fullness = 0;
     cancelFeed();
+    clearFun();
     stopAnim();
     stopConfetti();
     els.playPanel.hidden = true;
     els.builderPanel.hidden = false;
     els.stage.dataset.alive = 'false';
     setStatus('buildHint');
+    updateFullnessUI();
     updateMonsterButton();
     playPop();
     if (focusTab) {
@@ -533,6 +655,7 @@
 
   function handleMonsterTap() {
     cancelFeed();
+    clearFun();
     setStatus('giggleHint');
     playMonsterGiggle();
     triggerAnim('tickle', 450);
@@ -541,6 +664,13 @@
   function feedMonster() {
     if (!isAlive) return;
     cancelFeed();
+    clearFun();
+    if (fullness >= MAX_FEEDS) {
+      setStatus('fullHint');
+      playFull();
+      triggerAnim('full', 620);
+      return;
+    }
     const food = FOODS[Math.floor(Math.random() * FOODS.length)];
     if (!reduceMotion) {
       const el = document.createElement('div');
@@ -552,18 +682,42 @@
     feedTimer = window.setTimeout(() => {
       feedTimer = 0;
       if (!isAlive) return;
+      fullness = Math.min(MAX_FEEDS, fullness + 1);
+      updateFullnessUI();
       playCrunch();
       triggerAnim('munch', 550);
-      setStatus('feedHint');
+      setStatus(fullness >= MAX_FEEDS ? 'fullHint' : 'feedHint');
     }, reduceMotion ? 0 : 280);
   }
 
   function jumpMonster() {
     if (!isAlive) return;
     cancelFeed();
+    clearFun();
+    burnFullness();
     playBoing();
     triggerAnim('jump', 650);
     setStatus('jumpHint');
+  }
+
+  function danceMonster() {
+    if (!isAlive) return;
+    cancelFeed();
+    burnFullness();
+    playDanceTune();
+    showFun('dance');
+    triggerAnim('dance', 900);
+    setStatus('danceHint');
+  }
+
+  function playBall() {
+    if (!isAlive) return;
+    cancelFeed();
+    burnFullness();
+    playBounce();
+    showFun('ball');
+    triggerAnim('kick', 560);
+    setStatus('ballHint');
   }
 
   function resetMonster() {
@@ -689,6 +843,79 @@
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.4);
+    } catch (error) { /* abaikan */ }
+  }
+
+  function playDanceTune() {
+    if (!soundOn) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 783.99];
+      notes.forEach((freq, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const start = now + index * 0.11;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.2);
+      });
+    } catch (error) { /* abaikan */ }
+  }
+
+  function playBounce() {
+    if (!soundOn) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      [0, 0.16, 0.32].forEach((offset, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const start = now + offset;
+        const base = [300, 420, 360][index];
+        osc.frequency.setValueAtTime(base, start);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.55, start + 0.08);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.13, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.16);
+      });
+    } catch (error) { /* abaikan */ }
+  }
+
+  function playFull() {
+    if (!soundOn) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      [0, 0.16].forEach((offset, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const start = now + offset;
+        osc.frequency.setValueAtTime(index === 0 ? 300 : 240, start);
+        osc.frequency.exponentialRampToValueAtTime(index === 0 ? 250 : 180, start + 0.2);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.26);
+      });
     } catch (error) { /* abaikan */ }
   }
 
@@ -845,6 +1072,7 @@
     applyTheme();
     syncTabs();
     renderOptions();
+    updateFullnessUI();
   }
 
   /* ---------------------------------------------------------- */
@@ -860,6 +1088,7 @@
       stopConfetti();
       stopAnim();
       cancelFeed();
+      clearFun();
     }
   }
 
@@ -915,6 +1144,8 @@
     els.btnLife.addEventListener('click', bringToLife);
     els.btnFeed.addEventListener('click', feedMonster);
     els.btnJump.addEventListener('click', jumpMonster);
+    els.btnDance.addEventListener('click', danceMonster);
+    els.btnBall.addEventListener('click', playBall);
     els.btnEdit.addEventListener('click', () => backToBuilder(true));
 
     if (motionQuery) {
@@ -941,6 +1172,7 @@
     renderMonster();
     applyLang(lang);
     bindEvents();
+    updateFullnessUI();
     updateMonsterButton();
   }
 

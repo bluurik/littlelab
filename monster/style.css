@@ -1,8 +1,9 @@
 /* ============================================================
    Pabrik Monster Ajaib · Little Lab
    Rakit monster lucu, hidupkan, lalu gelitik, beri makan,
-   dan ajak lompat. Tema terang/gelap, ID/EN, target sentuh
-   44px, reduced-motion. Tanpa library, iklan, akun, atau skor.
+   lompat, menari, dan main bola sampai kenyang. Tema terang/
+   gelap, ID/EN, target sentuh 44px, reduced-motion. Tanpa
+   library, iklan, akun, atau skor.
    ============================================================ */
 
 :root {
@@ -36,6 +37,9 @@
   --star-opacity: 0.5;
   --floor: rgba(43, 31, 92, 0.24);
   --monster-shadow: rgba(38, 28, 86, 0.3);
+  --note-1: #7c3aed;
+  --note-2: #db2777;
+  --note-3: #0284c7;
   --tab-bg: rgba(255, 255, 255, 0.76);
   --tab-ink: var(--ink);
   --tab-line: rgba(29, 24, 56, 0.13);
@@ -92,6 +96,9 @@ html[data-theme="dark"] {
   --star-opacity: 0.95;
   --floor: rgba(3, 5, 20, 0.6);
   --monster-shadow: rgba(2, 4, 18, 0.55);
+  --note-1: #c4b5fd;
+  --note-2: #f9a8d4;
+  --note-3: #7dd3fc;
   --tab-bg: rgba(255, 255, 255, 0.06);
   --tab-ink: #e8edff;
   --tab-line: rgba(255, 255, 255, 0.13);
@@ -550,6 +557,14 @@ main {
   animation: monsterMunch 0.55s ease-in-out;
 }
 
+.monster-wrap.anim-kick {
+  animation: monsterKick 0.55s ease-in-out;
+}
+
+.monster-wrap.anim-full {
+  animation: monsterFull 0.62s ease-in-out;
+}
+
 @keyframes monsterDance {
   0%,
   100% {
@@ -620,6 +635,38 @@ main {
   }
 }
 
+@keyframes monsterKick {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-8px) rotate(-4deg) scale(1.02);
+  }
+  55% {
+    transform: translateX(14px) rotate(5deg) scale(1.03);
+  }
+  78% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+}
+
+@keyframes monsterFull {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.08, 0.94) translateY(2px);
+  }
+  50% {
+    transform: scale(0.97, 1.05) translateY(-2px);
+  }
+  75% {
+    transform: scale(1.05, 0.97) translateY(1px);
+  }
+}
+
 .floor-shadow {
   position: relative;
   z-index: 1;
@@ -638,6 +685,106 @@ main {
   inset: 0;
   z-index: 4;
   pointer-events: none;
+}
+
+.fun-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fun-ball {
+  position: absolute;
+  top: 58%;
+  left: 14%;
+  display: block;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  animation: ballPlay 0.95s cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+}
+
+.fun-ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ballPlay {
+  0% {
+    left: 14%;
+    opacity: 0;
+    transform: translateY(24px) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  46% {
+    left: 50%;
+    opacity: 1;
+    transform: translateY(-58px) rotate(200deg);
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    left: 84%;
+    opacity: 0;
+    transform: translateY(16px) rotate(400deg);
+  }
+}
+
+.fun-note {
+  position: absolute;
+  display: block;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+  animation: noteFloat 0.95s ease-out forwards;
+}
+
+.fun-note svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fun-note.n1 {
+  top: 62%;
+  left: 23%;
+  color: var(--note-1);
+}
+
+.fun-note.n2 {
+  top: 57%;
+  left: 67%;
+  color: var(--note-2);
+  animation-delay: 0.08s;
+}
+
+.fun-note.n3 {
+  top: 42%;
+  left: 47%;
+  color: var(--note-3);
+  animation-delay: 0.16s;
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.75) rotate(-10deg);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-52px) scale(1.12) rotate(12deg);
+  }
 }
 
 .food-fly {
@@ -671,7 +818,7 @@ main {
   }
 }
 
-@media (min-width: 780px) {
+@media (min-width: 1360px) {
   .factory {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 16px;
@@ -773,7 +920,10 @@ main {
   align-content: center;
 }
 
-.options-grid[data-part="color"],
+.options-grid[data-part="color"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .options-grid[data-part="acc"] {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -978,11 +1128,32 @@ main {
   color: #4a0a24;
 }
 
+.btn-feed.is-full {
+  --btn-edge: #a66a13;
+  --btn-glow: rgba(180, 120, 20, 0.2);
+  background: linear-gradient(180deg, #ffe4a3 0%, #ffd070 100%);
+  color: #452b00;
+}
+
 .btn-jump {
   --btn-edge: #1a7db8;
   --btn-glow: rgba(20, 100, 160, 0.22);
   background: linear-gradient(180deg, #9bdcff 0%, #5bc0f8 100%);
   color: #082f4a;
+}
+
+.btn-dance {
+  --btn-edge: #7e44cf;
+  --btn-glow: rgba(100, 60, 190, 0.22);
+  background: linear-gradient(180deg, #e3c4ff 0%, #c79bfa 100%);
+  color: #2c1055;
+}
+
+.btn-ball {
+  --btn-edge: #b96a10;
+  --btn-glow: rgba(180, 110, 20, 0.22);
+  background: linear-gradient(180deg, #ffd59e 0%, #ffb765 100%);
+  color: #4a2604;
 }
 
 .btn-edit {
@@ -995,6 +1166,45 @@ main {
 .play-panel {
   justify-content: center;
   gap: 12px;
+}
+
+.tummy-meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -2px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tummy-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tummy-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--option-bg);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.tummy-dot.is-on {
+  border-color: #b83263;
+  background: #fb86a8;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), 0 1px 3px rgba(184, 50, 99, 0.24);
+  transform: scale(1.06);
+}
+
+.tummy-meter[data-full="true"] .tummy-label {
+  color: var(--ink);
 }
 
 .play-hint {
@@ -1144,6 +1354,10 @@ main {
   .options-grid[data-part="color"],
   .options-grid[data-part="acc"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .options-grid[data-part="acc"] .option:last-child:nth-child(3n+1) {
+    grid-column: 2;
   }
 
   .option {
@@ -1301,11 +1515,15 @@ main {
   .monster-wrap.anim-dance,
   .monster-wrap.anim-tickle,
   .monster-wrap.anim-jump,
-  .monster-wrap.anim-munch {
+  .monster-wrap.anim-munch,
+  .monster-wrap.anim-kick,
+  .monster-wrap.anim-full {
     animation: none !important;
   }
 
-  .food-fly {
+  .food-fly,
+  .fun-ball,
+  .fun-note {
     display: none !important;
   }
 }
