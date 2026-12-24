@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-sound="on">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f1ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Pabrik Monster Ajaib: rakit monster lucu dari warna, tubuh, mata, mulut, dan aksesori, lalu hidupkan dan ajak bermain. Gratis, tanpa iklan, tanpa akun, tanpa skor." />
+  <title>Pabrik Monster Ajaib · Little Lab</title>
+  <link rel="canonical" href="https://littlelab.my.id/monster/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Lab" />
+  <meta property="og:title" content="Pabrik Monster Ajaib · Little Lab" />
+  <meta property="og:description" content="Pabrik Monster Ajaib: rakit monster lucu dari warna, tubuh, mata, mulut, dan aksesori, lalu hidupkan dan ajak bermain. Gratis, tanpa iklan, tanpa akun, tanpa skor." />
+  <meta property="og:url" content="https://littlelab.my.id/monster/" />
+  <meta property="og:image" content="https://littlelab.my.id/monster/apple-touch-icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pabrik Monster Ajaib · Little Lab" />
+  <meta name="twitter:description" content="Pabrik Monster Ajaib: rakit monster lucu dari warna, tubuh, mata, mulut, dan aksesori, lalu hidupkan dan ajak bermain. Gratis, tanpa iklan, tanpa akun, tanpa skor." />
+  <meta name="twitter:image" content="https://littlelab.my.id/monster/apple-touch-icon.png" />
+  <script>
+    // Pasang tema, bahasa, dan suara sebelum render supaya tidak berkedip.
+    (function () {
+      try {
+        var l = localStorage.getItem('littlelab.lang');
+        var t = localStorage.getItem('littlelab.theme');
+        var s = localStorage.getItem('littlelab.sound');
+        var m = document.querySelector('meta[name="theme-color"]');
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.sound = s === 'off' ? 'off' : 'on';
+        if (m) m.setAttribute('content', t === 'dark' ? '#0b1026' : '#f6f1ff');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Pabrik Monster Ajaib" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="food-apple" viewBox="0 0 64 64">
+        <path d="M32 20c-6-5-17-5-22 2-6 8-4 23 4 32 4 5 9 7 14 4 5 3 10 1 14-4 8-9 10-24 4-32-5-7-16-7-22-2Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M32 20c0-6 1-10 5-14" fill="none" stroke="#7c4a21" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M37 12c5-5 12-4 15-2-2 7-9 10-15 5Z" fill="#4ade80" stroke="#166534" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M17 33c2-6 7-9 12-9" fill="none" stroke="#fecaca" stroke-width="3.4" stroke-linecap="round" opacity=".9" />
+      </symbol>
+      <symbol id="food-cookie" viewBox="0 0 64 64">
+        <circle cx="32" cy="33" r="23" fill="#f2b35c" stroke="#92400e" stroke-width="2.6" />
+        <g fill="#5b2c0a">
+          <circle cx="22" cy="24" r="3.2" /><circle cx="39" cy="21" r="3" /><circle cx="44" cy="37" r="3.4" /><circle cx="29" cy="42" r="3" /><circle cx="31" cy="31" r="2.6" />
+        </g>
+        <path d="M17 28c2-6 7-10 13-10" fill="none" stroke="#fde7b8" stroke-width="3" stroke-linecap="round" opacity=".75" />
+      </symbol>
+      <symbol id="food-berry" viewBox="0 0 64 64">
+        <path d="M32 18c9-6 22-3 23 8 1 10-10 25-23 33-13-8-24-23-23-33 1-11 14-14 23-8Z" fill="#fb7185" stroke="#be123c" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M32 18c-4-6-11-8-17-5 3 5 8 8 14 8M32 18c4-6 11-8 17-5-3 5-8 8-14 8M32 18c-1-5 1-10 4-13 2 4 2 8 0 12" fill="#4ade80" stroke="#166534" stroke-width="2" stroke-linejoin="round" />
+        <g fill="#fde68a">
+          <circle cx="22" cy="30" r="1.5" /><circle cx="33" cy="28" r="1.5" /><circle cx="43" cy="32" r="1.5" /><circle cx="27" cy="41" r="1.5" /><circle cx="38" cy="42" r="1.5" /><circle cx="33" cy="50" r="1.5" />
+        </g>
+      </symbol>
+      <symbol id="food-banana" viewBox="0 0 64 64">
+        <path d="M15 14c-2 2-1 5 1 11 6 16 17 25 36 23 4 0 5-5 1-6-14-1-24-8-30-21-3-6-4-10-8-7Z" fill="#fde047" stroke="#a16207" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M20 22c4 12 13 20 28 22" fill="none" stroke="#fef3c7" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+        <path d="M12 13l6 2" fill="none" stroke="#7c4a21" stroke-width="3.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="food-cupcake" viewBox="0 0 64 64">
+        <path d="M18 32h28l-4 23H22Z" fill="#fda4af" stroke="#9f1239" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M22 38h20M23 45h18" stroke="#be123c" stroke-width="2" opacity=".55" />
+        <path d="M16 33c0-6 5-9 8-8 0-6 6-9 10-6 4-4 12-2 12 5 4 0 7 3 7 7 0 2-2 4-5 4H20c-3 0-4-1-4-2Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.4" stroke-linejoin="round" />
+        <circle cx="32" cy="16" r="4" fill="#ef4444" stroke="#991b1b" stroke-width="1.8" />
+        <g fill="#fde047"><circle cx="25" cy="27" r="1.4" /><circle cx="40" cy="26" r="1.4" /><circle cx="32" cy="29" r="1.4" /></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand">
+        <span class="brand-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="#ede4ff" stroke="#6d4ae0" stroke-width="1.9" />
+            <path d="M16 9V5.6" stroke="#6d4ae0" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="4.6" r="2" fill="#fbbf24" stroke="#b45309" stroke-width="1" />
+            <path d="M16 9.4c4.8 0 7.8 3.8 7.8 8.6 0 4.8-3 7.8-7.8 7.8s-7.8-3-7.8-7.8c0-4.8 3-8.6 7.8-8.6Z" fill="#5ee0b0" stroke="#15803d" stroke-width="1.8" />
+            <circle cx="13" cy="16" r="2.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+            <circle cx="19" cy="16" r="2.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+            <circle cx="13" cy="16" r=".9" fill="#1e293b" />
+            <circle cx="19" cy="16" r=".9" fill="#1e293b" />
+            <path d="M13.4 20.5q2.6 2.4 5.2 0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span data-i18n="brand">Pabrik Monster Ajaib</span>
+      </div>
+      <a class="back" href="/" aria-label="Kembali ke Little Lab" data-i18n-aria="backLabel">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        <span>Little Lab</span>
+      </a>
+    </header>
+
+    <div class="subbar">
+      <p class="lead" data-i18n="lead">Rakit monster lucumu, lalu hidupkan dan ajak bermain!</p>
+      <div class="toggles">
+        <button class="round-btn" id="btnReset" type="button" aria-label="Kembalikan monster ke awal" title="Kembalikan monster ke awal" data-i18n-aria="resetLabel">
+          <svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 10a8 8 0 1 1 2 8.3" />
+            <path d="M4.5 4.5V10h5.5" />
+          </svg>
+        </button>
+        <button class="round-btn" id="btnSound" type="button" aria-pressed="true" aria-label="Matikan suara" title="Matikan suara">
+          <svg class="ico snd-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <svg class="ico snd-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="m16 9 5 6M21 9l-5 6" />
+          </svg>
+        </button>
+        <button class="round-btn" id="btnTheme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+          </svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M20.6 14.5A8.7 8.7 0 0 1 9.5 3.4a8.7 8.7 0 1 0 11.1 11.1Z" />
+          </svg>
+        </button>
+        <div class="lang" id="langSwitch" role="group" aria-label="Bahasa" data-i18n-aria="langLabel">
+          <button class="lang-btn on" type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <h1 class="sr-only" data-i18n="h1">Pabrik Monster Ajaib · Magic Monster Factory</h1>
+
+      <div class="factory">
+        <section class="stage" id="stage" data-alive="false" aria-label="Panggung monster" data-i18n-aria="stageLabel">
+          <div class="starfield" id="starfield" aria-hidden="true"></div>
+          <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+          <p class="stage-pill" id="stagePill" role="status" aria-live="polite">Rakit monster lucumu!</p>
+          <div class="food-layer" id="foodLayer" aria-hidden="true"></div>
+          <button class="monster-btn" id="monsterBtn" type="button" aria-label="Ketuk monster untuk mendengar suara" title="Ketuk monster untuk mendengar suara">
+            <span class="monster-wrap" id="monsterWrap">
+              <svg id="monsterSvg" class="monster-svg" viewBox="0 0 220 220" aria-hidden="true" focusable="false"></svg>
+            </span>
+          </button>
+          <div class="floor-shadow" aria-hidden="true"></div>
+        </section>
+
+        <div class="controls">
+          <section class="panel builder-panel" id="builderPanel" aria-label="Perakit monster" data-i18n-aria="builderLabel">
+            <div class="tabs" id="partTabs" role="tablist" aria-label="Bagian monster" data-i18n-aria="tabsLabel">
+              <button class="tab" id="tab-color" type="button" role="tab" aria-selected="true" aria-controls="optionsPanel" tabindex="0" data-part="color">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.5-3.3 2 2 0 0 1 1.5-3.3H18a3 3 0 0 0 3-3 8 8 0 0 0-9-8.4Z" />
+                  <circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none" />
+                  <circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="9.5" r="1.1" fill="currentColor" stroke="none" />
+                </svg>
+                <span data-i18n="tabColor">Warna</span>
+              </button>
+              <button class="tab" id="tab-body" type="button" role="tab" aria-selected="false" aria-controls="optionsPanel" tabindex="-1" data-part="body">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4c4.4 0 7 3.2 7 7.2 0 4.6-2.8 8.8-7 8.8s-7-4.2-7-8.8C5 7.2 7.6 4 12 4Z" />
+                  <path d="M6.2 13.5c-1.8.2-2.8 1.3-2.8 2.7M17.8 13.5c1.8.2 2.8 1.3 2.8 2.7" />
+                  <path d="M9.5 20.4c.4.8 1.4 1.2 2.5 1.2s2.1-.4 2.5-1.2" />
+                </svg>
+                <span data-i18n="tabBody">Tubuh</span>
+              </button>
+              <button class="tab" id="tab-eyes" type="button" role="tab" aria-selected="false" aria-controls="optionsPanel" tabindex="-1" data-part="eyes">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="8.5" cy="12" rx="3.2" ry="4.4" />
+                  <ellipse cx="15.5" cy="12" rx="3.2" ry="4.4" />
+                  <circle cx="8.5" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="15.5" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                </svg>
+                <span data-i18n="tabEyes">Mata</span>
+              </button>
+              <button class="tab" id="tab-mouth" type="button" role="tab" aria-selected="false" aria-controls="optionsPanel" tabindex="-1" data-part="mouth">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10c1.2 4.8 4.1 7.2 7 7.2s5.8-2.4 7-7.2" />
+                  <path d="M9 20.8h6" opacity=".55" />
+                </svg>
+                <span data-i18n="tabMouth">Mulut</span>
+              </button>
+              <button class="tab" id="tab-acc" type="button" role="tab" aria-selected="false" aria-controls="optionsPanel" tabindex="-1" data-part="acc">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M11 3.5l1.6 4.2 4.2 1.6-4.2 1.6L11 15.1l-1.6-4.2-4.2-1.6 4.2-1.6L11 3.5Z" />
+                  <path d="M18.2 13.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1 1-2.6Z" />
+                </svg>
+                <span data-i18n="tabAcc">Aksesoris</span>
+              </button>
+            </div>
+
+            <div class="options-panel" id="optionsPanel" role="tabpanel" aria-labelledby="tab-color">
+              <div class="options-grid" id="optionsGrid" data-part="color"></div>
+            </div>
+
+            <div class="actions builder-actions">
+              <button class="btn btn-random" id="btnRandom" type="button">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" fill-opacity=".16" />
+                  <circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <span data-i18n="random">Acak</span>
+              </button>
+              <button class="btn btn-life" id="btnLife" type="button">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2.8 6.2 12h4.6l-1 9.2L17.8 11h-4.9L13 2.8Z" fill="currentColor" fill-opacity=".22" />
+                  <path d="M19.5 4.5v3M18 6h3" />
+                </svg>
+                <span data-i18n="life">Hidupkan!</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel play-panel" id="playPanel" hidden aria-label="Ajak monster bermain" data-i18n-aria="playLabel">
+            <p class="play-hint" data-i18n="playHint">Ketuk monster untuk menggelitik, atau pilih kegiatan di bawah.</p>
+            <div class="play-grid">
+              <button class="btn btn-play btn-feed" id="btnFeed" type="button">
+                <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 7.5c-2.2-1.8-6.6-1-7.2 3-.6 3.9 1.9 8.2 4.4 8.7 1.1.2 1.8-.6 2.8-.6s1.7.8 2.8.6c2.5-.5 5-4.8 4.4-8.7-.6-4-5-4.8-7.2-3Z" fill="currentColor" fill-opacity=".18" />
+                  <path d="M12 7.5c0-2.2.9-3.6 2.5-4.5" />
+                  <path d="M13 5.3c1.3-2.3 3.8-2.4 5-1.6-.6 2.2-2.8 3.4-5 1.6Z" fill="currentColor" stroke="none" />
+                </svg>
+                <span data-i18n="feed">Beri Makan</span>
+              </button>
+              <button class="btn btn-play btn-jump" id="btnJump" type="button">
+                <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v11M7 8l5-5 5 5" />
+                  <path d="M5 16c2-2 4-2 7 0s5 2 7 0" />
+                  <path d="M5 20c2-2 4-2 7 0s5 2 7 0" opacity=".55" />
+                </svg>
+                <span data-i18n="jump">Lompat</span>
+              </button>
+            </div>
+            <button class="btn btn-edit" id="btnEdit" type="button">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" />
+              </svg>
+              <span data-i18n="edit">Rakit Ulang</span>
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <details class="parent-note parent-drop">
+        <summary>
+          <span data-i18n="parentTitle">Catatan untuk orang tua</span>
+          <svg class="drop-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <p data-i18n="parentNote">Pabrik Monster Ajaib adalah permainan imajinasi: anak memilih warna, bentuk tubuh, mata, mulut, dan aksesori untuk merakit monster lucu, lalu mengajaknya bermain (gelitik, beri makan, lompat). Tidak ada skor, jawaban benar atau salah, maupun data yang dikirim. Semua efek suara dibuat lokal di perangkat dengan Web Audio; pilihan bahasa, tema, dan suara tersimpan di browser.</p>
+      </details>
+    </main>
+
+    <footer class="credit">© 2026 Little Lab</footer>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+  <script src="../timer.js"></script>
+</body>
+</html>

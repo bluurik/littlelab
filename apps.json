@@ -492,6 +492,27 @@
       "sitemap": true
     },
     {
+      "slug": "monster",
+      "kind": "local",
+      "status": "live",
+      "category": "play",
+      "hub": true,
+      "cardClass": "monster",
+      "titleKey": "monsterTitle",
+      "metaKey": "monsterMeta",
+      "title": {
+        "id": "Pabrik Monster Ajaib",
+        "en": "Magic Monster Factory"
+      },
+      "meta": {
+        "id": "Rakit monster · hidupkan · ajak main",
+        "en": "Build a monster · bring it to life · play"
+      },
+      "path": "/monster/",
+      "sw": true,
+      "sitemap": true
+    },
+    {
       "slug": "little",
       "kind": "external",
       "status": "live",

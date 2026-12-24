@@ -1,10 +1,10 @@
-/* Little Lab service worker v9.
+/* Little Lab service worker v10.
    Clean URLs only (no .html), no local audio (CDN now), no og-image precache.
    HTML: network-first. Static same-origin: cache-first.
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v9';
+const VERSION = 'v10';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;
@@ -13,7 +13,7 @@ const CDN_MAX_ENTRIES = 120;
 const APP_DIRS = [
   'solar', 'hewan', 'roket', 'laut', 'alfabet', 'hijaiyah', 'angka', 'bentuk',
   'habitat', 'bulan', 'warna', 'siang-malam', 'tenggelam', 'cuaca',
-  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara', 'tubuh', 'buah-sayur', 'matematika',
+  'hujan', 'tanam', 'sikat-gigi', 'sampah', 'cetak', 'suara', 'tubuh', 'buah-sayur', 'matematika', 'monster',
 ];
 
 const PRECACHE_URLS = [

@@ -419,6 +419,9 @@ html[data-theme="dark"] .app-card a.app:hover {
 .app-card .app.suara {
   background: linear-gradient(165deg, #ffe9c9 0%, #ffd9a0 100%);
 }
+.app-card .app.monster {
+  background: linear-gradient(165deg, #e3d7ff 0%, #cfe2ff 50%, #d8f8ee 100%);
+}
 .app-card .app.buah-sayur {
   background: linear-gradient(165deg, #eaf9dc 0%, #d3f1bd 48%, #ffe0cf 100%);
 }
