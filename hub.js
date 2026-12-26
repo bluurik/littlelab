@@ -245,6 +245,7 @@
   const tonightText = document.getElementById('tonightText');
   const tonightLit = document.getElementById('tonightLit');
   const cardSpeakBtns = Array.from(document.querySelectorAll('.card-speak'));
+  const filterBar = document.getElementById('filterBar');
   const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
   const appCards = Array.from(document.querySelectorAll('.app-card'));
 
@@ -334,6 +335,7 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
     }
+    revealFilterPill(filterBtns.find((b) => b.classList.contains('on')));
 
     applyTheme();
   }
@@ -362,6 +364,16 @@
     btnWonder.classList.add('spin');
   });
 
+  function revealFilterPill(pill) {
+    if (!pill || !filterBar || filterBar.scrollWidth <= filterBar.clientWidth + 1) return;
+    const barRect = filterBar.getBoundingClientRect();
+    const pillRect = pill.getBoundingClientRect();
+    if (pillRect.left >= barRect.left + 8 && pillRect.right <= barRect.right - 8) return;
+    const pillStart = pillRect.left - barRect.left + filterBar.scrollLeft;
+    const target = pillStart - (filterBar.clientWidth - pillRect.width) / 2;
+    filterBar.scrollLeft = Math.max(0, Math.min(target, filterBar.scrollWidth - filterBar.clientWidth));
+  }
+
   function applyFilter(cat) {
     for (const b of filterBtns) {
       const on = (b.dataset.filter || 'all') === cat;
@@ -371,6 +383,7 @@
     for (const card of appCards) {
       card.hidden = cat !== 'all' && card.dataset.cat !== cat;
     }
+    revealFilterPill(filterBtns.find((b) => (b.dataset.filter || 'all') === cat));
   }
   for (const pill of filterBtns) {
     pill.addEventListener('click', () => {

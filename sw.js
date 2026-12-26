@@ -1,10 +1,10 @@
-/* Little Lab service worker v11.
+/* Little Lab service worker v12.
    Clean URLs only (no .html), no local audio (CDN now), no og-image precache.
    HTML: network-first. Static same-origin: cache-first.
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v11';
+const VERSION = 'v12';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;

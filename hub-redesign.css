@@ -11,9 +11,9 @@ html[data-theme="dark"] {
   --bg-2: rgba(29, 78, 168, 0.36);
   --bg-3: rgba(139, 92, 246, 0.24);
   --hero-glow: rgba(130, 170, 255, 0.24);
-  --chip-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
-  --chip-border: rgba(255, 255, 255, 0.16);
-  --chip-glow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  --chip-bg: linear-gradient(90deg, rgba(255, 232, 163, 0.14), rgba(255, 212, 121, 0.08));
+  --chip-border: rgba(255, 212, 121, 0.36);
+  --chip-glow: 0 6px 16px rgba(0, 0, 0, 0.18);
   --parents-box-bg: rgba(255, 255, 255, 0.07);
   --parents-box-line: rgba(255, 255, 255, 0.14);
   --made-pill-bg: linear-gradient(180deg, #ffe28a, #f4b942);
@@ -26,9 +26,9 @@ html[data-theme="light"] {
   --bg-2: rgba(135, 196, 255, 0.32);
   --bg-3: rgba(167, 243, 208, 0.28);
   --hero-glow: rgba(255, 202, 100, 0.34);
-  --chip-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.82), rgba(255, 252, 240, 0.82));
-  --chip-border: rgba(27, 36, 64, 0.14);
-  --chip-glow: 0 3px 10px rgba(27, 36, 64, 0.06);
+  --chip-bg: linear-gradient(180deg, #fff5d6, #ffe9a8);
+  --chip-border: rgba(217, 154, 18, 0.42);
+  --chip-glow: 0 4px 12px rgba(217, 154, 18, 0.14);
   --parents-box-bg: rgba(255, 255, 255, 0.72);
   --parents-box-line: rgba(27, 36, 64, 0.10);
   --made-pill-bg: linear-gradient(180deg, #ffe28a, #f5b942);
@@ -185,23 +185,30 @@ html[data-theme="light"] .hero h1 {
 }
 
 .tonight-chip {
-  margin-top: 8px;
-  padding: 8px 18px 8px 10px;
+  margin-top: 6px;
+  padding: 7px 16px 7px 9px;
   background: var(--chip-bg);
   border: 1.5px solid var(--chip-border);
   box-shadow: var(--chip-glow);
-  font-size: 14px;
+  color: var(--ink);
+  font-size: 13.5px;
   font-weight: 700;
   transition: transform 0.14s ease, filter 0.18s ease;
 }
 .tonight-chip:hover {
   background: var(--chip-bg);
   transform: translateY(-2px);
-  filter: brightness(1.05);
+  filter: brightness(1.03);
 }
 .chip-arrow {
   font-weight: 800;
   color: var(--gold);
+}
+html[data-theme="light"] .tonight-chip {
+  color: #3b2800;
+}
+html[data-theme="light"] .tonight-chip .chip-arrow {
+  color: #926000;
 }
 
 /* Link dukungan ringkas di bawah chip Bulan (2026-12-23) */
@@ -533,8 +540,9 @@ html[data-theme="dark"] .app-card a.app:hover {
   align-items: center;
   text-align: center;
   gap: 10px;
-  margin-top: 22px;
-  padding: 22px 20px 24px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding: 20px 20px 22px;
   border-radius: 28px;
   background: linear-gradient(180deg, #dff2ff 0%, #c1e6ff 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.72);

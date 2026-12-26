@@ -231,6 +231,53 @@
   </header>
 
   <main class="wrap">
+    <!-- Kartu Pertanyaan Kecil -->
+    <section class="wonder" aria-labelledby="wonderTitle">
+      <svg class="wonder-sky" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M180 180a120 120 0 0 1 240 0" fill="none" stroke="#fda4af" stroke-width="10" opacity=".32" />
+        <path d="M194 180a106 106 0 0 1 212 0" fill="none" stroke="#fde047" stroke-width="10" opacity=".32" />
+        <path d="M208 180a92 92 0 0 1 184 0" fill="none" stroke="#7dd3fc" stroke-width="10" opacity=".32" />
+        <path d="M0 155c25-24 65-20 84-2 18-16 52-10 66 8 24-12 52-4 64 19H0ZM410 180c12-22 44-28 66-14 16-20 52-18 68 2 22-14 48-6 56 12Z" fill="#ffffff" opacity=".82" />
+      </svg>
+
+      <div class="wonder-head">
+        <p class="wonder-kicker" id="wonderTitle" data-i18n="wonderKicker">Pertanyaan kecil hari ini</p>
+        <svg class="wonder-bang" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#ef4444" />
+          <path d="M12 7v6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="12" cy="16.8" r="1.4" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <p class="wonder-q" id="wonderQ" aria-live="polite">Kenapa langit berwarna biru?</p>
+
+      <div class="wonder-actions">
+        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="22" rx="11" fill="#fde047" />
+          <path d="M10 22l-4 7 9-5Z" fill="#fde047" />
+          <circle cx="13" cy="13" r="2" fill="#92400e" />
+          <circle cx="21" cy="13" r="2" fill="#92400e" />
+          <circle cx="29" cy="13" r="2" fill="#92400e" />
+        </svg>
+
+        <button class="wonder-btn" id="btnWonder" type="button" aria-label="Ganti pertanyaan">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+            <path d="M20 4v7h-7" />
+          </svg>
+          <span data-i18n="wonderNext">Tanya lagi</span>
+        </button>
+
+        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="22" rx="11" fill="#7dd3fc" />
+          <path d="M32 22l4 7-9-5Z" fill="#7dd3fc" />
+          <circle cx="13" cy="13" r="2" fill="#075985" />
+          <circle cx="21" cy="13" r="2" fill="#075985" />
+          <circle cx="29" cy="13" r="2" fill="#075985" />
+        </svg>
+      </div>
+    </section>
+
     <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori aplikasi" data-i18n-aria="filterLabel">
       <button class="filter-pill on" type="button" data-filter="all" aria-pressed="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1301,53 +1348,6 @@
         </button>
       </article>
 
-    </section>
-
-    <!-- Kartu Pertanyaan Kecil -->
-    <section class="wonder" aria-labelledby="wonderTitle">
-      <svg class="wonder-sky" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M180 180a120 120 0 0 1 240 0" fill="none" stroke="#fda4af" stroke-width="10" opacity=".32" />
-        <path d="M194 180a106 106 0 0 1 212 0" fill="none" stroke="#fde047" stroke-width="10" opacity=".32" />
-        <path d="M208 180a92 92 0 0 1 184 0" fill="none" stroke="#7dd3fc" stroke-width="10" opacity=".32" />
-        <path d="M0 155c25-24 65-20 84-2 18-16 52-10 66 8 24-12 52-4 64 19H0ZM410 180c12-22 44-28 66-14 16-20 52-18 68 2 22-14 48-6 56 12Z" fill="#ffffff" opacity=".82" />
-      </svg>
-
-      <div class="wonder-head">
-        <p class="wonder-kicker" id="wonderTitle" data-i18n="wonderKicker">Pertanyaan kecil hari ini</p>
-        <svg class="wonder-bang" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="#ef4444" />
-          <path d="M12 7v6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
-          <circle cx="12" cy="16.8" r="1.4" fill="#ffffff" />
-        </svg>
-      </div>
-
-      <p class="wonder-q" id="wonderQ" aria-live="polite">Kenapa langit berwarna biru?</p>
-
-      <div class="wonder-actions">
-        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
-          <rect x="2" y="2" width="38" height="22" rx="11" fill="#fde047" />
-          <path d="M10 22l-4 7 9-5Z" fill="#fde047" />
-          <circle cx="13" cy="13" r="2" fill="#92400e" />
-          <circle cx="21" cy="13" r="2" fill="#92400e" />
-          <circle cx="29" cy="13" r="2" fill="#92400e" />
-        </svg>
-
-        <button class="wonder-btn" id="btnWonder" type="button" aria-label="Ganti pertanyaan">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 11a8 8 0 1 0-2.3 5.7" />
-            <path d="M20 4v7h-7" />
-          </svg>
-          <span data-i18n="wonderNext">Tanya lagi</span>
-        </button>
-
-        <svg class="wonder-bubble" viewBox="0 0 42 32" width="38" height="28" aria-hidden="true">
-          <rect x="2" y="2" width="38" height="22" rx="11" fill="#7dd3fc" />
-          <path d="M32 22l4 7-9-5Z" fill="#7dd3fc" />
-          <circle cx="13" cy="13" r="2" fill="#075985" />
-          <circle cx="21" cy="13" r="2" fill="#075985" />
-          <circle cx="29" cy="13" r="2" fill="#075985" />
-        </svg>
-      </div>
     </section>
 
     <!-- Kartu dukungan ringkas -->
