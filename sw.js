@@ -1,10 +1,10 @@
-/* Little Lab service worker v12.
+/* Little Lab service worker v13.
    Clean URLs only (no .html), no local audio (CDN now), no og-image precache.
    HTML: network-first. Static same-origin: cache-first.
    CDN images/audio: runtime cache-first (opaque ok), capped. */
 'use strict';
 
-const VERSION = 'v12';
+const VERSION = 'v13';
 const STATIC_CACHE = 'littlelab-static-' + VERSION;
 const PAGES_CACHE = 'littlelab-pages-' + VERSION;
 const CDN_CACHE = 'littlelab-cdn-' + VERSION;
@@ -18,7 +18,7 @@ const APP_DIRS = [
 
 const PRECACHE_URLS = [
   '/',
-  '/panduan', '/ketentuan', '/privasi', '/donasi',
+  '/panduan', '/ketentuan', '/privasi', '/donasi', '/kerjasama',
   '/hub.css', '/hub-redesign.css', '/hub-filters.css', '/hub.js',
   '/pages.css', '/pages.js', '/theme-init.js', '/timer.js',
   '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png',
