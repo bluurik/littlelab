@@ -18,7 +18,72 @@
   <script src="theme-init.js"></script>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="pages.css" />
+  <style>
+    .sheet h1 { margin-bottom: 18px; line-height: 1.12; }
+    .sheet .lead { margin-bottom: 24px; line-height: 1.7; }
+    .sheet .btn-row { margin: 4px 0 8px; }
+    .sheet section { margin-top: 46px; padding-top: 36px; }
+    .sheet section:first-of-type { margin-top: 42px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .sheet h2 { margin-bottom: 16px; }
+    .sheet p { margin-bottom: 16px; line-height: 1.78; }
+    .sheet ul, .sheet ol { line-height: 1.78; }
+    .sheet li { margin: 10px 0; }
+    .sheet .guide-grid { gap: 16px; margin: 20px 0; }
+    .sheet .guide-card { padding: 22px; }
+    .sheet .guide-card h3 { margin-bottom: 8px; }
+    .sheet .guide-card p { line-height: 1.65; }
+    .sheet .steps { gap: 14px; margin: 20px 0; }
+    .sheet .steps li { padding: 20px; }
+    .sheet .steps p { line-height: 1.6; }
+
+    .sheet .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 18px; }
+    .sheet table.compare { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+    .sheet table.compare th, .sheet table.compare td { padding: 16px 18px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+    .sheet table.compare thead th { font-size: 14px; letter-spacing: .02em; }
+    .sheet table.compare tbody tr:last-child td { border-bottom: 0; }
+    .sheet table.compare td.mark, .sheet table.compare th.mark { text-align: center; width: 27%; }
+    .sheet table.compare .yes { color: #34d399; display: inline-flex; }
+    .sheet table.compare .no { color: var(--muted); display: inline-flex; opacity: .7; }
+    .sheet table.compare td small { display: block; color: var(--muted); margin-top: 2px; }
+    .sheet .page-nav { margin-top: 46px; }
+
+    /* paket kerja sama */
+    .sheet .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 14px; }
+    .sheet .tier { position: relative; display: flex; flex-direction: column; padding: 22px 18px 18px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); }
+    .sheet .tier.featured { background: linear-gradient(165deg, var(--note-bg), var(--glass) 58%); border-color: var(--note-line); box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16); }
+    .sheet .tier-badge { position: absolute; top: -12px; left: 18px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(180deg, #ffe29a, #ffc94f); color: #2a1c00; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(230, 160, 30, 0.25); }
+    .sheet .tier-kicker { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .sheet .tier h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+    .sheet .tier > p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    .sheet .tier ul { list-style: none; display: grid; gap: 6px; margin: 0 0 16px; padding: 0; font-size: 12.8px; line-height: 1.45; color: var(--soft); }
+    .sheet .tier li { display: flex; align-items: flex-start; gap: 7px; margin: 0; padding: 0; }
+    .sheet .tier li svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; color: var(--gold); }
+    .sheet .tier .btn { width: 100%; margin-top: auto; min-height: 44px; padding: 0 12px; font-size: 12.5px; line-height: 1.25; text-align: center; }
+    .sheet .tier-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--faint); text-align: center; }
+
+    /* pratinjau printable */
+    .sheet .sheet-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 16px; }
+    .sheet .sheet-prev { margin: 0; padding: 12px 12px 10px; border-radius: 22px; background: var(--glass); border: 1px solid var(--line); transition: transform 0.18s ease, border-color 0.18s ease; }
+    .sheet .sheet-prev:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .sheet .sheet-art { border-radius: 13px; overflow: hidden; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18); }
+    .sheet .sheet-art svg { display: block; width: 100%; height: auto; }
+    .sheet .sheet-prev figcaption { padding: 11px 4px 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .sheet .sheet-prev figcaption strong { display: block; margin-bottom: 3px; font-size: 14px; color: var(--ink); }
+    .sheet .print-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 4px; padding: 0; list-style: none; }
+    .sheet .print-tags li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 11px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--soft); }
+    .sheet .print-tags li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+    @media (max-width: 860px) {
+      .sheet .tiers { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+    }
+    @media (max-width: 720px) {
+      .sheet .sheet-previews { grid-template-columns: 1fr; gap: 10px; }
+      .sheet .sheet-prev { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 14px; padding: 11px 14px 11px 11px; }
+      .sheet .sheet-prev:hover { transform: none; }
+      .sheet .sheet-prev figcaption { padding: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sheet .sheet-prev { transition: none; } }
+  </style>
 </head>
 <body data-title-id="Kerja Sama Sekolah · Little Lab" data-title-en="School Partnership · Little Lab" data-desc-id="Kerja Sama Sekolah Little Lab · media belajar bilingual tanpa iklan untuk PAUD, TK, dan SD awal." data-desc-en="Little Lab School Partnership · ad-free bilingual learning media for preschool, kindergarten, and early primary.">
   <div class="stars" aria-hidden="true"></div>
@@ -59,14 +124,17 @@
       <p class="eyebrow" data-lang="id">Kerja Sama Sekolah</p><p class="eyebrow" data-lang="en">School Partnership</p>
       <h1 data-lang="id">Little Lab untuk kelas PAUD, TK, dan SD awal.</h1>
       <h1 data-lang="en">Little Lab for preschool, kindergarten, and early primary classes.</h1>
-      <p class="lead" data-lang="id">Media belajar bilingual yang tenang untuk anak usia dini: tanpa iklan, tanpa akun, tanpa skor. Guru memandu, anak bertanya, lalu mencari tahu bersama.</p>
-      <p class="lead" data-lang="en">Calm bilingual learning media for young children: no ads, no accounts, no scores. The teacher guides, children ask, and everyone finds out together.</p>
-      <div class="btn-row"><a class="btn primary" href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab"><span data-lang="id">Hubungi kami untuk penawaran</span><span data-lang="en">Contact us for a proposal</span></a></div>
+      <p class="lead" data-lang="id">Media belajar bilingual yang tenang untuk anak usia dini. Guru memandu, anak bertanya, lalu mencari tahu bersama.</p>
+      <p class="lead" data-lang="en">Calm bilingual learning media for young children. The teacher guides, children ask, and everyone finds out together.</p>
+      <div class="btn-row">
+        <a class="btn primary" data-lang="id" href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab&body=Halo%20Little%20Lab%2C%0A%0AKami%20dari%20%5Bnama%20sekolah%5D%20(%5Bjenjang%3A%20PAUD%2FTK%2FSD%20awal%5D).%0AJumlah%20kelas%3A%20%5B...%5D%0APaket%20yang%20diminati%3A%20Kelas%20Gratis%20%2F%20Versi%20Sekolah%20%2F%20Sekolah%20Plus%0A%0ATerima%20kasih.">Hubungi kami untuk penawaran</a>
+        <a class="btn primary" data-lang="en" href="mailto:contact@littlelab.my.id?subject=Little%20Lab%20School%20Partnership&body=Hello%20Little%20Lab%2C%0A%0AWe%20are%20from%20%5Bschool%20name%5D%20(%5Bpreschool%2Fkindergarten%2Fearly%20primary%5D).%0ANumber%20of%20classes%3A%20%5B...%5D%0APackage%20of%20interest%3A%20Free%20Classroom%20%2F%20School%20Edition%20%2F%20School%20Plus%0A%0AThank%20you.">Contact us for a proposal</a>
+      </div>
 
       <section>
         <h2 data-lang="id">Apa itu Little Lab</h2><h2 data-lang="en">What Little Lab is</h2>
-        <p data-lang="id">Little Lab adalah kumpulan aktivitas belajar kecil di web: mengenal hewan dengan foto asli, tata surya dan fase bulan, alfabet dan huruf hijaiyah, angka, warna, cuaca, tubuh, buah dan sayur, serta eksperimen mini seperti campur warna dan tenggelam atau mengapung. Awalnya dibuat untuk satu anak, sekarang dipakai banyak keluarga. Semua aktivitas dirancang untuk dimainkan bersama guru atau orang tua, bukan ditinggal sendiri.</p>
-        <p data-lang="en">Little Lab is a collection of small learning activities on the web: animals in real photos, the solar system and moon phases, alphabet and hijaiyah letters, numbers, colors, weather, the body, fruits and vegetables, and mini experiments like color mixing and sink or float. It began for one child and is now used by many families. Every activity is designed to be played together with a teacher or parent, never alone.</p>
+        <p data-lang="id">Little Lab adalah kumpulan aktivitas belajar kecil di web: mengenal hewan dengan foto asli, tata surya dan fase bulan, alfabet dan huruf hijaiyah, angka, warna, cuaca, tubuh, buah dan sayur, serta eksperimen mini seperti campur warna dan tenggelam atau mengapung. Awalnya dibuat untuk satu anak, sekarang dipakai banyak keluarga.</p>
+        <p data-lang="en">Little Lab is a collection of small learning activities on the web: animals in real photos, the solar system and moon phases, alphabet and hijaiyah letters, numbers, colors, weather, the body, fruits and vegetables, and mini experiments like color mixing and sink or float. It began for one child and is now used by many families.</p>
       </section>
 
       <section>
@@ -76,7 +144,7 @@
           <article class="guide-card"><h3>Bilingual Indonesia dan Inggris</h3><p>Nama, fakta, dan suara tersedia dalam dua bahasa. Cocok untuk pengenalan kosakata Inggris sejak dini tanpa terasa seperti les.</p></article>
           <article class="guide-card"><h3>Timer main yang lembut</h3><p>Waktu bermain dibatasi otomatis dan diakhiri dengan layar istirahat yang tenang. Guru dan orang tua memegang kendali lewat gerbang orang tua.</p></article>
           <article class="guide-card"><h3>Siap proyektor kelas</h3><p>Tampilan besar dan sederhana, enak ditampilkan lewat proyektor atau TV kelas untuk belajar bersama satu kelas.</p></article>
-          <article class="guide-card"><h3>Aktivitas cetak pendamping</h3><p>Kartu dan lembar aktivitas siap cetak untuk melanjutkan belajar tanpa layar: mewarnai, menggunting, menempel, dan melengkapi huruf.</p></article>
+          <article class="guide-card"><h3>Aktivitas cetak pendamping</h3><p>Kartu dan lembar aktivitas untuk melanjutkan belajar tanpa layar.</p></article>
           <article class="guide-card"><h3>Ringan dan mudah dibuka</h3><p>Berjalan di browser HP, tablet, dan komputer sekolah. Tidak perlu memasang aplikasi dari toko aplikasi.</p></article>
         </div>
         <div class="guide-grid" data-lang="en">
@@ -84,27 +152,185 @@
           <article class="guide-card"><h3>Bilingual Indonesian and English</h3><p>Names, facts, and audio come in both languages, a gentle first step into English vocabulary.</p></article>
           <article class="guide-card"><h3>A gentle play timer</h3><p>Play time is limited automatically and ends with a calm rest screen. Teachers and parents stay in control through a parent gate.</p></article>
           <article class="guide-card"><h3>Classroom projector ready</h3><p>Large, simple screens that work well on a projector or classroom TV for whole-class learning.</p></article>
-          <article class="guide-card"><h3>Companion printables</h3><p>Ready-to-print cards and activity sheets to continue learning off screen: coloring, cutting, pasting, and completing letters.</p></article>
+          <article class="guide-card"><h3>Companion printables</h3><p>Cards and activity sheets to continue learning off screen.</p></article>
           <article class="guide-card"><h3>Light and easy to open</h3><p>Runs in the browser on phones, tablets, and school computers. No app store install needed.</p></article>
         </div>
       </section>
 
       <section>
         <h2 data-lang="id">Bentuk kerja sama</h2><h2 data-lang="en">Ways to partner</h2>
-        <div class="guide-grid" data-lang="id">
-          <article class="guide-card"><span class="mini-kicker">Mulai gratis</span><h3>Akses gratis untuk kelas</h3><p>Guru langsung memakai Little Lab di kelas seperti keluarga di rumah, gratis. Kami senang mendengar cerita pemakaiannya.</p></article>
-          <article class="guide-card"><span class="mini-kicker">Identitas sekolah</span><h3>Versi sekolah</h3><p>Halaman Little Lab dengan nama dan logo sekolah Anda, siap dibagikan ke orang tua murid sebagai media belajar resmi sekolah.</p></article>
-          <article class="guide-card"><span class="mini-kicker">Untuk guru</span><h3>Pendampingan guru</h3><p>Sesi pendampingan lewat Zoom: cara memakai tiap aktivitas di kelas, ide pertanyaan pemantik, dan menyusun rutinitas belajar mingguan.</p></article>
-          <article class="guide-card"><span class="mini-kicker">Tanpa layar</span><h3>Printable premium</h3><p>Paket lembar aktivitas cetak untuk kelas dan tugas rumah, selaras dengan aktivitas di web.</p></article>
+        <p data-lang="id">Little Lab selalu gratis untuk dipakai di kelas. Kerja sama sekolah menambahkan identitas sekolah, bahan cetak, dan pendampingan — pilih paket yang paling pas dengan kebutuhan sekolah Anda.</p>
+        <p data-lang="en">Little Lab is always free to use in class. A school partnership adds your school identity, printable materials, and support — pick the package that fits your school best.</p>
+        <div class="tiers">
+          <article class="tier">
+            <span class="tier-kicker"><span data-lang="id">Mulai gratis</span><span data-lang="en">Start free</span></span>
+            <h3><span data-lang="id">Kelas Gratis</span><span data-lang="en">Free Classroom</span></h3>
+            <p><span data-lang="id">Guru langsung memakai Little Lab di kelas seperti keluarga di rumah, tanpa syarat.</span><span data-lang="en">Teachers use Little Lab in class just like families at home, with no strings attached.</span></p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Semua app belajar</span><span data-lang="en">All learning apps</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Mode proyektor kelas</span><span data-lang="en">Classroom projector mode</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Bilingual Indonesia dan Inggris</span><span data-lang="en">Bilingual Indonesian and English</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Tanpa iklan, akun, dan skor</span><span data-lang="en">No ads, accounts, or scores</span></li>
+            </ul>
+            <a class="btn" href="/"><span data-lang="id">Buka Little Lab</span><span data-lang="en">Open Little Lab</span></a>
+          </article>
+          <article class="tier featured">
+            <span class="tier-badge"><span data-lang="id">Paling diminati</span><span data-lang="en">Most requested</span></span>
+            <span class="tier-kicker"><span data-lang="id">Identitas sekolah</span><span data-lang="en">School identity</span></span>
+            <h3><span data-lang="id">Versi Sekolah</span><span data-lang="en">School Edition</span></h3>
+            <p><span data-lang="id">Halaman Little Lab dengan nama dan logo sekolah Anda, siap dibagikan ke orang tua murid sebagai media belajar resmi sekolah.</span><span data-lang="en">A Little Lab page carrying your school name and logo, ready to share with parents as your school learning media.</span></p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Semua fitur Kelas Gratis</span><span data-lang="en">Everything in Free Classroom</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Nama, logo, dan halaman sekolah sendiri</span><span data-lang="en">Your own school name, logo, and page</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Siap dibagikan ke orang tua murid</span><span data-lang="en">Ready to share with parents</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Contoh versi sekolah bisa dicoba dulu</span><span data-lang="en">Try the school edition example first</span></li>
+            </ul>
+            <a class="btn primary" href="/contoh-sekolah"><span data-lang="id">Lihat contoh versi sekolah</span><span data-lang="en">See a school edition example</span></a>
+          </article>
+          <article class="tier">
+            <span class="tier-kicker"><span data-lang="id">Untuk satu sekolah</span><span data-lang="en">For the whole school</span></span>
+            <h3><span data-lang="id">Sekolah Plus</span><span data-lang="en">School Plus</span></h3>
+            <p><span data-lang="id">Versi sekolah dilengkapi printable premium dan pendampingan untuk guru.</span><span data-lang="en">The school edition plus premium printables and support for teachers.</span></p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Semua fitur Versi Sekolah</span><span data-lang="en">Everything in School Edition</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Printable premium untuk kelas dan tugas rumah</span><span data-lang="en">Premium printables for class and home</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Prioritas request materi baru</span><span data-lang="en">Priority requests for new material</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span data-lang="id">Dukungan teknis untuk sekolah</span><span data-lang="en">Technical support for your school</span></li>
+            </ul>
+            <a class="btn" data-lang="id" href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab&body=Halo%20Little%20Lab%2C%0A%0AKami%20dari%20%5Bnama%20sekolah%5D%20(%5Bjenjang%3A%20PAUD%2FTK%2FSD%20awal%5D).%0AJumlah%20kelas%3A%20%5B...%5D%0APaket%20yang%20diminati%3A%20Kelas%20Gratis%20%2F%20Versi%20Sekolah%20%2F%20Sekolah%20Plus%0A%0ATerima%20kasih.">Minta penawaran</a>
+            <a class="btn" data-lang="en" href="mailto:contact@littlelab.my.id?subject=Little%20Lab%20School%20Partnership&body=Hello%20Little%20Lab%2C%0A%0AWe%20are%20from%20%5Bschool%20name%5D%20(%5Bpreschool%2Fkindergarten%2Fearly%20primary%5D).%0ANumber%20of%20classes%3A%20%5B...%5D%0APackage%20of%20interest%3A%20Free%20Classroom%20%2F%20School%20Edition%20%2F%20School%20Plus%0A%0AThank%20you.">Ask for a proposal</a>
+          </article>
         </div>
-        <div class="guide-grid" data-lang="en">
-          <article class="guide-card"><span class="mini-kicker">Start free</span><h3>Free classroom access</h3><p>Teachers use Little Lab in class just like families at home, free of charge. We love hearing how it goes.</p></article>
-          <article class="guide-card"><span class="mini-kicker">School identity</span><h3>School edition</h3><p>A Little Lab page carrying your school name and logo, ready to share with parents as your school learning media.</p></article>
-          <article class="guide-card"><span class="mini-kicker">For teachers</span><h3>Teacher mentoring</h3><p>Mentoring sessions over Zoom: how to use each activity in class, starter questions, and building a weekly learning routine.</p></article>
-          <article class="guide-card"><span class="mini-kicker">Off screen</span><h3>Premium printables</h3><p>Printable activity packs for class and home tasks, aligned with the web activities.</p></article>
+        <p class="tier-note" data-lang="id">Semua paket bebas iklan, tanpa akun anak, dan tanpa skor. Butuh kombinasi lain? Kami sesuaikan dengan kebutuhan sekolah Anda.</p>
+        <p class="tier-note" data-lang="en">Every package is free of ads, child accounts, and scores. Need a different mix? We tailor it to your school's needs.</p>
+      </section>
+
+      <section>
+        <h2 data-lang="id">Contoh printable premium</h2><h2 data-lang="en">Inside the premium printables</h2>
+        <p data-lang="id">Paket lembar aktivitas cetak untuk kelas dan tugas rumah, selaras dengan aktivitas di web. Setiap lembar siap cetak dan bisa memakai nama serta logo sekolah Anda.</p>
+        <p data-lang="en">Printable activity packs for class and home tasks, aligned with the web activities. Every sheet is ready to print and can carry your school's name and logo.</p>
+        <div class="sheet-previews">
+          <figure class="sheet-prev">
+            <div class="sheet-art" aria-hidden="true">
+              <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+                <rect width="220" height="280" rx="10" fill="#fdf8ea"/>
+                <circle cx="25" cy="23" r="8" fill="#f6c453"/>
+                <rect x="40" y="17" width="92" height="6" rx="3" fill="#d8cbb0"/>
+                <rect x="40" y="28" width="58" height="4" rx="2" fill="#e9dfc9"/>
+                <rect x="16" y="44" width="188" height="1.5" fill="#e6dcc5"/>
+                <rect x="54" y="56" width="78" height="7" rx="3.5" fill="#e9dfc9"/>
+                <text x="102" y="170" text-anchor="middle" font-size="118" font-weight="800" fill="none" stroke="#2b3358" stroke-width="3" stroke-linejoin="round" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">A</text>
+                <path d="M172 74l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="none" stroke="#e08e0b" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="42" cy="106" r="10" fill="none" stroke="#e05a6d" stroke-width="2.6"/>
+                <path d="M172 160c-6-7-17-2-14 6 2 6 10 10 14 13 4-3 12-7 14-13 3-8-8-13-14-6z" fill="none" stroke="#3f8f7a" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="56" cy="232" r="17" fill="none" stroke="#2b3358" stroke-width="2.4" stroke-dasharray="5 5"/>
+                <rect x="94" y="215" width="34" height="34" rx="6" fill="none" stroke="#2b3358" stroke-width="2.4" stroke-dasharray="5 5"/>
+                <path d="M163 215l20 34h-40z" fill="none" stroke="#2b3358" stroke-width="2.4" stroke-dasharray="5 5" stroke-linejoin="round"/>
+                <rect x="16" y="262" width="188" height="1.5" fill="#e6dcc5"/>
+              </svg>
+            </div>
+            <figcaption><strong><span data-lang="id">Lembar mewarnai</span><span data-lang="en">Coloring sheet</span></strong><span data-lang="id">Huruf dan gambar garis besar untuk diwarnai bebas.</span><span data-lang="en">Big letters and bold line art for free coloring.</span></figcaption>
+          </figure>
+          <figure class="sheet-prev">
+            <div class="sheet-art" aria-hidden="true">
+              <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+                <rect width="220" height="280" rx="10" fill="#f6efdd"/>
+                <rect x="10" y="10" width="200" height="260" rx="8" fill="none" stroke="#d9cdb2" stroke-width="1.2" stroke-dasharray="4 5"/>
+                <g transform="rotate(-8 55 150)">
+                  <rect x="16" y="92" width="78" height="116" rx="12" fill="#fffdf7" stroke="#e3d7bd" stroke-width="1.5"/>
+                  <rect x="28" y="102" width="54" height="10" rx="5" fill="#f6c453" opacity=".9"/>
+                  <text x="55" y="166" text-anchor="middle" font-size="46" font-weight="800" fill="#2b3358" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">A</text>
+                  <circle cx="55" cy="185" r="8" fill="#ef5b5b"/>
+                  <path d="M55 177c1-4 4-5 6-4" fill="none" stroke="#3f8f7a" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+                <g transform="rotate(8 165 150)">
+                  <rect x="126" y="92" width="78" height="116" rx="12" fill="#fffdf7" stroke="#e3d7bd" stroke-width="1.5"/>
+                  <rect x="138" y="102" width="54" height="10" rx="5" fill="#7ec8f2" opacity=".85"/>
+                  <text x="165" y="166" text-anchor="middle" font-size="46" font-weight="800" fill="#2b3358" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">1</text>
+                  <path d="M165 176l2.8 5.8 6.4.8-4.7 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z" fill="#f6c453" stroke="#e08e0b" stroke-width="1.2" stroke-linejoin="round"/>
+                </g>
+                <g>
+                  <rect x="71" y="74" width="78" height="128" rx="12" fill="#fffdf7" stroke="#d9cdb2" stroke-width="1.6"/>
+                  <rect x="83" y="84" width="54" height="10" rx="5" fill="#f59fb0" opacity=".85"/>
+                  <text x="110" y="160" text-anchor="middle" font-size="48" font-weight="800" fill="#2b3358" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">B</text>
+                  <circle cx="110" cy="180" r="9" fill="#4f7fe0"/>
+                  <path d="M101 180h18" stroke="#fff" stroke-width="2.4"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption><strong><span data-lang="id">Kartu huruf &amp; angka</span><span data-lang="en">Letter &amp; number cards</span></strong><span data-lang="id">Kartu potong untuk mengenal huruf dan angka.</span><span data-lang="en">Cut-out cards for getting to know letters and numbers.</span></figcaption>
+          </figure>
+          <figure class="sheet-prev">
+            <div class="sheet-art" aria-hidden="true">
+              <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+                <rect width="220" height="280" rx="10" fill="#fdf8ea"/>
+                <circle cx="25" cy="23" r="8" fill="#7ec8f2"/>
+                <rect x="40" y="17" width="92" height="6" rx="3" fill="#d8cbb0"/>
+                <rect x="40" y="28" width="58" height="4" rx="2" fill="#e9dfc9"/>
+                <rect x="16" y="44" width="188" height="1.5" fill="#e6dcc5"/>
+                <g fill="#f6c453" stroke="#e08e0b" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M0-11l3.2 6.8 7.4.9-5.5 5.1 1.5 7.3L0 5.6l-6.6 3.5 1.5-7.3-5.5-5.1 7.4-.9z" transform="translate(44 74)"/>
+                  <path d="M0-11l3.2 6.8 7.4.9-5.5 5.1 1.5 7.3L0 5.6l-6.6 3.5 1.5-7.3-5.5-5.1 7.4-.9z" transform="translate(74 74)"/>
+                  <path d="M0-11l3.2 6.8 7.4.9-5.5 5.1 1.5 7.3L0 5.6l-6.6 3.5 1.5-7.3-5.5-5.1 7.4-.9z" transform="translate(104 74)"/>
+                </g>
+                <rect x="148" y="58" width="40" height="34" rx="7" fill="#fff" stroke="#cfc2a4" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <g fill="#ef7d7d">
+                  <circle cx="40" cy="124" r="8"/><circle cx="66" cy="124" r="8"/><circle cx="92" cy="124" r="8"/><circle cx="118" cy="124" r="8"/>
+                </g>
+                <rect x="148" y="107" width="40" height="34" rx="7" fill="#fff" stroke="#cfc2a4" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <g fill="#9fd7f5" stroke="#3f8fc4" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M0-10l10 17h-20z" transform="translate(46 176)"/>
+                  <path d="M0-10l10 17h-20z" transform="translate(76 176)"/>
+                  <path d="M0-10l10 17h-20z" transform="translate(106 176)"/>
+                </g>
+                <rect x="148" y="156" width="40" height="34" rx="7" fill="#fff" stroke="#cfc2a4" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M30 230c20-22 36 22 56 0s36 22 56 0 36 22 50 2" fill="none" stroke="#c9bda2" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+                <circle cx="30" cy="230" r="3.5" fill="#2b3358"/>
+              </svg>
+            </div>
+            <figcaption><strong><span data-lang="id">Lembar aktivitas</span><span data-lang="en">Activity sheet</span></strong><span data-lang="id">Menghitung, mencocokkan, dan menebalkan garis.</span><span data-lang="en">Counting, matching, and tracing lines.</span></figcaption>
+          </figure>
         </div>
-        <p data-lang="id">Setiap sekolah berbeda, jadi penawaran kami sesuaikan dengan kebutuhan dan jumlah kelas. Hubungi kami untuk penawaran, tanpa kewajiban apa pun.</p>
-        <p data-lang="en">Every school is different, so proposals are tailored to your needs and number of classes. Contact us for a proposal, with no obligation.</p>
+        <ul class="print-tags">
+          <li><span data-lang="id">Mewarnai</span><span data-lang="en">Coloring</span></li>
+          <li><span data-lang="id">Menebalkan huruf &amp; angka</span><span data-lang="en">Tracing letters &amp; numbers</span></li>
+          <li><span data-lang="id">Mencocokkan gambar</span><span data-lang="en">Picture matching</span></li>
+          <li><span data-lang="id">Menghitung benda</span><span data-lang="en">Counting objects</span></li>
+        </ul>
+        <p class="tier-note" data-lang="id">Pratinjau di atas adalah ilustrasi; isi paket menyesuaikan jenjang dan tema kelas.</p>
+        <p class="tier-note" data-lang="en">The previews above are illustrations; pack contents follow your level and classroom theme.</p>
+      </section>
+
+      <section>
+        <h2 data-lang="id">Perbandingan benefit</h2><h2 data-lang="en">Benefit comparison</h2>
+        <p data-lang="id">Little Lab selalu gratis. Kerja sama menambahkan identitas sekolah dan dukungan untuk kelas Anda.</p>
+        <p data-lang="en">Little Lab is always free. A partnership adds your school identity and support for your classes.</p>
+        <div class="table-wrap" data-lang="id">
+          <table class="compare">
+            <thead><tr><th>Fitur</th><th class="mark">Pakai sendiri (gratis)</th><th class="mark">Kerja sama sekolah</th></tr></thead>
+            <tbody>
+              <tr><td>Akses semua app belajar</td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Nama dan logo sekolah di halaman</td><td class="mark"><span class="no" role="img" aria-label="Tidak"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Mode proyektor kelas</td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Printable premium siap cetak</td><td class="mark"><span class="no" role="img" aria-label="Tidak"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Prioritas request materi baru</td><td class="mark"><span class="no" role="img" aria-label="Tidak"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Dukungan teknis untuk sekolah</td><td class="mark"><span class="no" role="img" aria-label="Tidak"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Ya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" data-lang="en">
+          <table class="compare">
+            <thead><tr><th>Feature</th><th class="mark">On your own (free)</th><th class="mark">School partnership</th></tr></thead>
+            <tbody>
+              <tr><td>Access to all learning apps</td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>School name and logo on the page</td><td class="mark"><span class="no" role="img" aria-label="No"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Classroom projector mode</td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Premium print-ready activity packs</td><td class="mark"><span class="no" role="img" aria-label="No"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Priority requests for new material</td><td class="mark"><span class="no" role="img" aria-label="No"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+              <tr><td>Technical support for your school</td><td class="mark"><span class="no" role="img" aria-label="No"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></td><td class="mark"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
@@ -112,38 +338,41 @@
         <ol class="steps" data-lang="id">
           <li><span class="num">1</span><h3>Coba di kelas</h3><p>Buka littlelab.my.id di proyektor atau tablet kelas, pilih satu aktivitas, dan mainkan bersama anak.</p></li>
           <li><span class="num">2</span><h3>Ceritakan kebutuhan sekolah</h3><p>Kirim email ke contact@littlelab.my.id: nama sekolah, jenjang, jumlah kelas, dan bentuk kerja sama yang diminati.</p></li>
-          <li><span class="num">3</span><h3>Terima penawaran dan mulai</h3><p>Kami balas dengan usulan yang sesuai, lalu sekolah bisa mulai memakai dengan pendampingan kami.</p></li>
+          <li><span class="num">3</span><h3>Terima penawaran dan mulai</h3><p>Kami balas dengan usulan yang sesuai, lalu sekolah bisa mulai memakainya di kelas.</p></li>
         </ol>
         <ol class="steps" data-lang="en">
           <li><span class="num">1</span><h3>Try it in class</h3><p>Open littlelab.my.id on the classroom projector or tablet, pick one activity, and play together.</p></li>
           <li><span class="num">2</span><h3>Tell us about your school</h3><p>Email contact@littlelab.my.id with your school name, level, number of classes, and the partnership you are interested in.</p></li>
-          <li><span class="num">3</span><h3>Receive a proposal and begin</h3><p>We reply with a fitting proposal, and your school starts with our support.</p></li>
+          <li><span class="num">3</span><h3>Receive a proposal and begin</h3><p>We reply with a fitting proposal, and your school can start using it in class.</p></li>
         </ol>
       </section>
 
       <section>
         <h2 data-lang="id">Pertanyaan yang sering diajukan</h2><h2 data-lang="en">Frequently asked questions</h2>
         <ul data-lang="id">
-          <li><strong>Untuk usia berapa?</strong> Dirancang untuk anak usia dini sampai SD awal, dengan pendampingan guru. Anak yang lebih besar tetap bisa memakainya untuk kosakata bilingual dan sains dasar.</li>
-          <li><strong>Perlu memasang aplikasi?</strong> Tidak. Little Lab berjalan di browser dan bisa dipasang ke layar utama seperti aplikasi bila diinginkan.</li>
+
+
           <li><strong>Apakah data anak dikumpulkan?</strong> Tidak ada akun anak dan tidak ada skor yang dikirim ke server. Pengaturan bahasa, tema, dan timer tersimpan di perangkat itu sendiri.</li>
           <li><strong>Bisa dipakai tanpa internet?</strong> Halaman yang sudah pernah dibuka tersimpan di perangkat dan bisa dibuka lagi. Foto dan rekaman suara dimuat dari internet, jadi koneksi tetap dianjurkan.</li>
-          <li><strong>Berapa biayanya?</strong> Memakai Little Lab di kelas gratis. Untuk versi sekolah, pendampingan guru, dan printable premium, hubungi kami untuk penawaran sesuai kebutuhan sekolah.</li>
+          <li><strong>Berapa biayanya?</strong> Memakai Little Lab di kelas selalu gratis lewat paket Kelas Gratis. Paket Versi Sekolah dan Sekolah Plus lewat penawaran sesuai kebutuhan. Mulai dari ratusan ribu per tahun untuk satu sekolah, disesuaikan dengan kebutuhan.</li>
         </ul>
         <ul data-lang="en">
-          <li><strong>What ages is it for?</strong> Designed for early childhood through early primary, with teacher guidance. Older children can still use it for bilingual vocabulary and basic science.</li>
-          <li><strong>Do we need to install an app?</strong> No. Little Lab runs in the browser and can be added to the home screen like an app if desired.</li>
+
+
           <li><strong>Is child data collected?</strong> There are no child accounts and no scores sent to a server. Language, theme, and timer settings stay on the device itself.</li>
           <li><strong>Can it work offline?</strong> Pages that have been opened before are stored on the device and can reopen. Photos and sound recordings load from the internet, so a connection is still recommended.</li>
-          <li><strong>What does it cost?</strong> Using Little Lab in class is free. For the school edition, teacher mentoring, and premium printables, contact us for a proposal tailored to your school.</li>
+          <li><strong>What does it cost?</strong> Using Little Lab in class is always free through the Free Classroom package. School Edition and School Plus come with a tailored proposal, starting from a few hundred thousand rupiah per year for one school, tailored to your needs.</li>
         </ul>
       </section>
 
       <section>
         <h2 data-lang="id">Mari bekerja sama</h2><h2 data-lang="en">Let us work together</h2>
-        <p data-lang="id">Kirim email ke <a href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab">contact@littlelab.my.id</a> dengan subjek Kerja Sama Sekolah. Ceritakan sedikit tentang sekolah Anda, kami balas dengan langkah berikutnya. Lebih nyaman WhatsApp? Tulis nomor Anda di email, kami hubungi balik.</p>
-        <p data-lang="en">Email <a href="mailto:contact@littlelab.my.id?subject=Little%20Lab%20School%20Partnership">contact@littlelab.my.id</a> with the subject School Partnership. Tell us a little about your school and we will reply with next steps. Prefer WhatsApp? Leave your number in the email and we will reach out.</p>
-        <div class="btn-row"><a class="btn primary" href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab"><span data-lang="id">Kirim email kerja sama</span><span data-lang="en">Send a partnership email</span></a></div>
+        <p data-lang="id">Kirim email ke <a href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab&body=Halo%20Little%20Lab%2C%0A%0AKami%20dari%20%5Bnama%20sekolah%5D%20(%5Bjenjang%3A%20PAUD%2FTK%2FSD%20awal%5D).%0AJumlah%20kelas%3A%20%5B...%5D%0APaket%20yang%20diminati%3A%20Kelas%20Gratis%20%2F%20Versi%20Sekolah%20%2F%20Sekolah%20Plus%0A%0ATerima%20kasih.">contact@littlelab.my.id</a> dengan subjek Kerja Sama Sekolah. Ceritakan sedikit tentang sekolah Anda, kami balas dengan langkah berikutnya. Lebih nyaman WhatsApp? Tulis nomor Anda di email, kami hubungi balik.</p>
+        <p data-lang="en">Email <a href="mailto:contact@littlelab.my.id?subject=Little%20Lab%20School%20Partnership&body=Hello%20Little%20Lab%2C%0A%0AWe%20are%20from%20%5Bschool%20name%5D%20(%5Bpreschool%2Fkindergarten%2Fearly%20primary%5D).%0ANumber%20of%20classes%3A%20%5B...%5D%0APackage%20of%20interest%3A%20Free%20Classroom%20%2F%20School%20Edition%20%2F%20School%20Plus%0A%0AThank%20you.">contact@littlelab.my.id</a> with the subject School Partnership. Tell us a little about your school and we will reply with next steps. Prefer WhatsApp? Leave your number in the email and we will reach out.</p>
+        <div class="btn-row">
+          <a class="btn primary" data-lang="id" href="mailto:contact@littlelab.my.id?subject=Kerja%20Sama%20Sekolah%20Little%20Lab&body=Halo%20Little%20Lab%2C%0A%0AKami%20dari%20%5Bnama%20sekolah%5D%20(%5Bjenjang%3A%20PAUD%2FTK%2FSD%20awal%5D).%0AJumlah%20kelas%3A%20%5B...%5D%0APaket%20yang%20diminati%3A%20Kelas%20Gratis%20%2F%20Versi%20Sekolah%20%2F%20Sekolah%20Plus%0A%0ATerima%20kasih.">Kirim email kerja sama</a>
+          <a class="btn primary" data-lang="en" href="mailto:contact@littlelab.my.id?subject=Little%20Lab%20School%20Partnership&body=Hello%20Little%20Lab%2C%0A%0AWe%20are%20from%20%5Bschool%20name%5D%20(%5Bpreschool%2Fkindergarten%2Fearly%20primary%5D).%0ANumber%20of%20classes%3A%20%5B...%5D%0APackage%20of%20interest%3A%20Free%20Classroom%20%2F%20School%20Edition%20%2F%20School%20Plus%0A%0AThank%20you.">Send a partnership email</a>
+        </div>
       </section>
 
       <nav class="page-nav" aria-label="Halaman lainnya">
@@ -156,8 +385,8 @@
     </main>
 
     <footer class="site-footer">
-      <p data-lang="id">© 2026 <strong>Little Lab</strong> · v1.0 · Dibuat untuk Besta 💛</p>
-      <p data-lang="en">© 2026 <strong>Little Lab</strong> · v1.0 · Made for Besta 💛</p>
+      <p data-lang="id">© <span class="copyright-year">2026</span> <strong>Little Lab</strong> · v1.0 · Dibuat untuk Besta 💛</p>
+      <p data-lang="en">© <span class="copyright-year">2026</span> <strong>Little Lab</strong> · v1.0 · Made for Besta 💛</p>
       <ul class="footer-links">
         <li><a href="/panduan"><span data-lang="id">Panduan</span><span data-lang="en">Guide</span></a></li>
         <li><a href="/ketentuan"><span data-lang="id">Ketentuan</span><span data-lang="en">Terms</span></a></li>

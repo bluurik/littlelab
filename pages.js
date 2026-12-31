@@ -83,3 +83,8 @@
 
   applyLang(lang);
 })();
+
+// Tahun copyright otomatis
+document.querySelectorAll('.copyright-year').forEach(function (e) {
+  e.textContent = new Date().getFullYear();
+});
