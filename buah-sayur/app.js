@@ -634,20 +634,33 @@ function stopSpeech() {
   clearSayState();
 }
 
+/* Voice browser terbaik per bahasa (pendekatan pilot Junior A1 Meiword,
+   tanpa file audio/Edge TTS atas keputusan Fahrur 2027-01-02). */
+function bestVoice(code) {
+  if (!canSpeak) return null;
+  const want = code === 'id'
+    ? ['gadis', 'ardi', 'google bahasa indonesia', 'indonesian']
+    : ['aria', 'jenny', 'google us english', 'samantha', 'zira', 'english'];
+  const voices = window.speechSynthesis.getVoices() || [];
+  const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
+  const same = voices.filter((v) => norm(v).startsWith(code));
+  for (const name of want) {
+    const hit = same.find((v) => String(v.name || '').toLowerCase().includes(name));
+    if (hit) return hit;
+  }
+  const tag = code === 'id' ? 'id-id' : 'en-us';
+  return same.find((v) => norm(v) === tag) || same.find((v) => v.default) || same[0] || null;
+}
+
 function speakName(text, code, btn) {
   if (!canSpeak || !text) return false;
   stopSpeech();
   try {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = code === 'id' ? 'id-ID' : 'en-US';
-    utter.rate = 0.82;
+    utter.rate = 0.84;
     utter.pitch = code === 'id' ? 1.04 : 1;
-    const tag = utter.lang.toLowerCase();
-    const voices = window.speechSynthesis.getVoices() || [];
-    const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
-    const voice = voices.find((v) => norm(v) === tag) ||
-      voices.find((v) => norm(v).startsWith(code + '-')) ||
-      voices.find((v) => norm(v).startsWith(code));
+    const voice = bestVoice(code);
     if (voice) utter.voice = voice;
 
     if (btn) {
